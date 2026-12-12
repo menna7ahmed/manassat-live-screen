@@ -125,8 +125,15 @@ const ICONS = {
   person: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
   arrow: '<path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/>',
-  calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>'
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+  wallet: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="17" cy="14.5" r="1.2"/>',
+  home: '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12h18"/>'
 };
+
+/* شرائط لونية وأيقونات بطاقات الأقسام (بحسب ترتيب DEPARTMENTS) */
+const DEPT_ACCENTS = ['#4F8BF7', '#18C4A8', '#F0559B', '#F59B3C', '#35C2C8', '#8E86C9'];
+const DEPT_ICONS = ['chart', 'wallet', 'building', 'home', 'briefcase', 'gavel'];
 
 const SLIDE_ICON = {
   kpi: 'chart', news: 'news', projects: 'building', employee: 'star',
@@ -333,7 +340,7 @@ function currentSlide() {
 /* ---------- بناء البند ---------- */
 
 function slideHead(slide) {
-  return el('div', { class: 's-head' },
+  return el('div', { class: 's-head k-' + slide.kind },
     svgIcon(SLIDE_ICON[slide.kind] || 'star'),
     el('h2', { text: slide.title || '' }),
     el('span', { class: 'hint', text: 'بيانات تجريبية' })
@@ -356,6 +363,8 @@ function kpiBody() {
   }
 
   const total = state.sales.total;
+  const chartIco = svgIcon('chart');
+  chartIco.classList.add('chart-ico');
 
   const big = el('div', { class: 'kpi-big' },
     el('div', { class: 'top' },
@@ -366,22 +375,37 @@ function kpiBody() {
       el('b', { text: formatNumber(total.value) }),
       el('span', { text: total.unit || 'ريال' })
     ),
-    el('div', { class: 'sub' },
-      el('span', { text: 'الشهري: ' + formatShort(state.sales.month) }),
-      el('span', { text: 'التراكمي: ' + formatShort(state.sales.cumulative) })
-    )
+    chartIco
   );
 
   const grid = el('div', { class: 'kpi-grid' });
-  state.sales.departments.forEach(dept => {
-    grid.append(el('div', { class: 'kpi-card' },
-      el('div', { class: 'name' }, el('span', { class: 'dot' }), document.createTextNode(dept.name)),
+  state.sales.departments.forEach((dept, i) => {
+    const card = el('div', { class: 'kpi-card' },
+      el('div', { class: 'name' }, svgIcon(DEPT_ICONS[i % DEPT_ICONS.length]), document.createTextNode(dept.name)),
       el('div', { class: 'val', text: formatNumber(dept.value) }),
       el('div', { class: 'unit', text: dept.unit || '' })
-    ));
+    );
+    card.setAttribute('style', '--accent:' + DEPT_ACCENTS[i % DEPT_ACCENTS.length]);
+    grid.append(card);
   });
 
-  return el('div', { class: 's-body' }, el('div', { class: 'kpi-row' }, big, grid));
+  const extra = el('div', { class: 'kpi-extra' },
+    el('div', { class: 'mini' },
+      svgIcon('calendar'),
+      el('span', { class: 'lbl', text: 'مبيعات الشهر' }),
+      el('span', { class: 'v', text: formatShort(state.sales.month) + ' ريال' })
+    ),
+    el('div', { class: 'mini' },
+      svgIcon('trophy'),
+      el('span', { class: 'lbl', text: 'الإجمالي التراكمي' }),
+      el('span', { class: 'v', text: formatShort(state.sales.cumulative) + ' ريال' })
+    )
+  );
+
+  return el('div', { class: 's-body' },
+    el('div', { class: 'kpi-row' }, big, grid),
+    extra
+  );
 }
 
 function itemsOf(slide) {
@@ -403,7 +427,6 @@ function newsBody(slide) {
 
   return el('div', { class: 's-body' },
     el('div', { class: 'news-layout' },
-      photoBlock('news'),
       el('div', { class: 'news-text' },
         el('h3', { text: item.title || '' }),
         el('p', { text: item.summary || '' }),
@@ -411,7 +434,8 @@ function newsBody(slide) {
           dots,
           el('span', { class: 'more' }, document.createTextNode('المزيد'), svgIcon('arrow'))
         )
-      )
+      ),
+      photoBlock('news')
     )
   );
 }
@@ -424,13 +448,13 @@ function projectsBody(slide) {
 
   return el('div', { class: 's-body' },
     el('div', { class: 'proj-layout' },
-      photoBlock('building'),
       el('div', { class: 'proj-text' },
         el('h3', { text: item.name || '' }),
         el('p', { text: item.note || '' }),
         el('span', { class: 'chip-link' }, document.createTextNode('اكتشف المشروع'), svgIcon('arrow')),
         dots
-      )
+      ),
+      photoBlock('building')
     )
   );
 }
@@ -469,11 +493,11 @@ function ceoBody(slide) {
   const d = slide.data || {};
   return el('div', { class: 's-body' },
     el('div', { class: 'ceo-layout' },
-      el('div', { class: 'avatar' }, svgIcon('person'), el('span', { class: 'ph', text: 'صورة تجريبية' })),
-      el('div', {},
+      el('div', { class: 'ceo-text' },
         el('div', { class: 'ceo-quote', text: d.quote || '' }),
         d.by ? el('div', { class: 'ceo-by', text: '— ' + d.by }) : null
-      )
+      ),
+      el('div', { class: 'avatar' }, svgIcon('person'), el('span', { class: 'ph', text: 'صورة تجريبية' }))
     )
   );
 }
@@ -491,7 +515,7 @@ function splitBody(slide, iconName, chipLabel) {
   }
 
   return el('div', { class: 's-body' },
-    el('div', { class: 'split-layout' }, photoBlock(iconName), textCol)
+    el('div', { class: 'split-layout' }, textCol, photoBlock(iconName))
   );
 }
 
@@ -1082,7 +1106,7 @@ function route() {
     closePreview();
     syncDisplay({ refresh: true });
   }
-  document.body.style.background = isAdmin ? '#F1EEE7' : '#0D1B25';
+  document.body.style.background = isAdmin ? '#F3F6FD' : '#D9E3FD';
   window.scrollTo(0, 0);
 }
 
