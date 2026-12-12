@@ -19,7 +19,7 @@ const DEPARTMENTS = [
 const WORK = {
   timeZone: 'Asia/Riyadh',
   days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'],
-  startMinutes: 8 * 60,        // 08:00
+  startMinutes: 8 * 60 + 30,   // 08:30
   endMinutes: 16 * 60 + 30     // 16:30
 };
 
@@ -552,7 +552,7 @@ function buildAdmin() {
     el('button', { class: 'chip', id: 'tUnpin', type: 'button', onclick: () => { state.pinned = null; commit(); } }),
     el('button', { class: 'chip', id: 'btnPreview', type: 'button', text: 'معاينة', onclick: openPreview })
   ));
-  quick.append(el('p', { class: 'hint', text: 'وضع الضيوف يستبدل الأرقام برسالة ترحيب ويخفي البنود الحساسة. «عرض تجريبي» يتجاهل ساعات العمل (الأحد–الخميس، ٨:٠٠ ص – ٤:٣٠ م).' }));
+  quick.append(el('p', { class: 'hint', text: 'وضع الضيوف يستبدل الأرقام برسالة ترحيب ويخفي البنود الحساسة. «عرض تجريبي» يتجاهل ساعات العمل (الأحد–الخميس، ٨:٣٠ ص – ٤:٣٠ م).' }));
   root.append(quick);
 
   /* الأرقام */
