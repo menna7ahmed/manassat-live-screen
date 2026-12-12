@@ -1,28 +1,29 @@
 /* ============================================================
    شاشة منصات الحيّة — الأنماط
-   هوية منصات: كريمي #F1EEE7 · حبر #1B1D1C · تركواز #18B8B0 · كحلي #0D1B25
+   هوية منصات: كريمي #F1EEE7 · حبر #1B1D1C · تركواز #18B8B0 · ذهبي #C9A227 · كحلي #0D1B25
+   الشاشة: كحلي متدرّج، بطاقات بيضاء، ظلال ناعمة، لمسات تركواز وذهبي
    ============================================================ */
 
 :root {
   --cream: #F1EEE7;
   --ink: #1B1D1C;
   --teal: #18B8B0;
-  --teal-soft: #7FD8D2;
+  --teal-dark: #0E8F89;
+  --teal-soft: #5FD3CB;
+  --gold: #C9A227;
   --navy: #0D1B25;
-  --navy-2: #10242F;
   --muted: #5F6B6A;
-  --line: #DCD7CB;
-  --card: #FFFFFF;
-  --display-font: "IBM Plex Sans Arabic", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
-  box-sizing: border-box;
+  --line: #E4DFD2;
+  --card-soft: #F6F3EA;
+  --font: "IBM Plex Sans Arabic", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
 }
 
-*, *::before, *::after { box-sizing: inherit; }
+*, *::before, *::after { box-sizing: border-box; }
 
 html, body { margin: 0; padding: 0; }
 
 body {
-  font-family: var(--display-font);
+  font-family: var(--font);
   background: var(--navy);
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
@@ -39,11 +40,12 @@ body {
   height: 100dvh;
   min-height: 100vh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
+  gap: clamp(8px, 1.2vh, 18px);
+  padding: clamp(12px, 1.6vh, 26px) clamp(16px, 1.7vw, 36px) clamp(14px, 1.6vh, 26px);
   overflow: hidden;
-  font-size: clamp(13px, 1.05vw, 24px);
   background:
-    radial-gradient(120% 90% at 100% 0%, #16323f 0%, rgba(22, 50, 63, 0) 55%),
+    radial-gradient(120% 90% at 100% 0%, #17323f 0%, rgba(23, 50, 63, 0) 55%),
     linear-gradient(165deg, #0D1B25 0%, #0A1620 60%, #08131B 100%);
   color: #EEF5F5;
 }
@@ -52,307 +54,696 @@ body {
 .hd {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5em;
-  padding: clamp(12px, 1.5vh, 26px) clamp(16px, 1.8vw, 40px) clamp(8px, 1vh, 16px);
+  gap: clamp(10px, 1vw, 22px);
 }
 
-.brand { display: flex; align-items: center; gap: clamp(10px, 0.9vw, 20px); min-width: 0; }
+.brand { flex: none; }
 
 .logo {
   display: grid;
   place-items: center;
   background: var(--cream);
-  border-radius: clamp(10px, 0.8vw, 18px);
-  padding: clamp(6px, 0.55vw, 12px) clamp(8px, 0.7vw, 16px);
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
-  flex: none;
+  border-radius: clamp(9px, 0.7vw, 16px);
+  padding: clamp(5px, 0.5vw, 11px) clamp(7px, 0.65vw, 14px);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
 }
 
 .logo img {
   display: block;
-  height: clamp(36px, 5vh, 68px);
+  height: clamp(30px, 4.2vh, 58px);
   width: auto;
 }
 
-.brand-txt { display: flex; flex-direction: column; min-width: 0; }
-
-.brand-txt b {
-  font-size: clamp(19px, 1.85vw, 42px);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-
-.brand-txt small {
-  font-size: clamp(11px, 0.95vw, 21px);
-  color: #8FB3B6;
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-.clock { text-align: left; flex: none; }
-
-.clock b {
-  display: block;
-  font-size: clamp(26px, 2.7vw, 62px);
+.tagline {
+  flex: 1;
+  text-align: center;
+  font-size: clamp(15px, 1.65vw, 34px);
   font-weight: 500;
-  line-height: 1.05;
-  font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
-}
-
-.clock span {
-  display: block;
-  font-size: clamp(12px, 1.05vw, 24px);
-  color: #9DC0C3;
-  margin-top: 0.25em;
-}
-
-/* ---------- الجسم ---------- */
-.body {
-  display: grid;
-  grid-template-columns: minmax(15em, 19em) 1fr;
-  gap: clamp(12px, 1.2vw, 26px);
-  padding: 0 clamp(16px, 1.8vw, 40px) clamp(10px, 1.2vh, 20px);
-  min-height: 0;
-}
-
-/* ---------- لوحة المبيعات ---------- */
-.panel {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035));
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: clamp(14px, 1vw, 24px);
-  padding: clamp(14px, 1.15vw, 26px);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(2px, 0.2vh, 6px);
-  min-height: 0;
-  overflow: hidden;
-}
-
-.panel h2 {
-  margin: 0 0 clamp(4px, 0.6vh, 12px);
-  font-size: clamp(13px, 1.05vw, 23px);
-  font-weight: 500;
-  color: var(--teal-soft);
-  letter-spacing: 0.02em;
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-}
-
-.panel h2::before {
-  content: "";
-  width: 0.45em;
-  height: 0.45em;
-  border-radius: 50%;
-  background: var(--teal);
-  box-shadow: 0 0 0 0.25em rgba(24, 184, 176, 0.18);
-}
-
-.dept {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.7em;
-  padding: clamp(4px, 0.85vh, 14px) 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.dept:last-of-type { border-bottom: 0; }
-
-.dept .name {
-  font-size: clamp(12px, 1.1vw, 25px);
-  color: #CBDCDD;
+  color: #F2F8F8;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.dept .val {
-  font-size: clamp(15px, 1.5vw, 34px);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+.when {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  align-items: flex-start;
+}
+
+.when .row {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
   white-space: nowrap;
+}
+
+.when svg {
+  width: clamp(13px, 1.05vw, 22px);
+  height: clamp(13px, 1.05vw, 22px);
+  fill: none;
+  stroke: #8FB3B6;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.when span { font-size: clamp(11px, 0.95vw, 20px); color: #C6DCDD; }
+
+.when b {
+  font-size: clamp(16px, 1.5vw, 32px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: #FFFFFF;
 }
 
-.dept .val i {
-  font-style: normal;
-  font-size: 0.62em;
-  font-weight: 400;
-  color: #93B5B8;
-  margin-inline-start: 0.3em;
-}
+.when small { font-size: clamp(9px, 0.72vw, 14px); color: #86ACAF; }
 
-.totals {
-  margin-top: auto;
-  padding-top: clamp(8px, 1.2vh, 18px);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(6px, 0.7vh, 12px);
-}
-
-.tot {
-  border-radius: clamp(10px, 0.75vw, 18px);
-  padding: clamp(8px, 1vh, 18px) clamp(10px, 0.9vw, 20px);
-  background: var(--teal);
-  color: #04231F;
-}
-
-.tot small {
-  display: block;
-  font-size: clamp(11px, 0.85vw, 18px);
-  font-weight: 500;
-  opacity: 0.8;
-  margin-bottom: 0.15em;
-}
-
-.tot b {
-  display: block;
-  font-size: clamp(20px, 2.1vw, 48px);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-.tot b i {
-  font-style: normal;
-  font-size: 0.55em;
-  font-weight: 400;
-  margin-inline-start: 0.25em;
-  opacity: 0.8;
-}
-
-.tot.cumulative {
-  background: rgba(13, 27, 37, 0.55);
-  border: 1px solid rgba(24, 184, 176, 0.45);
-  color: #EAF6F5;
-}
-
-.tot.cumulative small { color: #8FC2C2; opacity: 1; }
-
-/* لوحة وضع الضيوف */
-.guest {
-  margin: auto;
-  text-align: center;
-  padding: 1em 0.4em;
-}
-
-.guest b {
-  display: block;
-  font-size: clamp(22px, 2.2vw, 50px);
-  font-weight: 500;
-  color: #EAF6F5;
-  line-height: 1.4;
-}
-
-.guest span {
-  display: block;
-  margin-top: 0.7em;
-  font-size: clamp(14px, 1.3vw, 28px);
-  color: #93B5B8;
-  line-height: 1.6;
-}
-
-/* ---------- منطقة البنود ---------- */
+/* ---------- المسرح ---------- */
 .stage {
   position: relative;
   display: flex;
   flex-direction: column;
+  gap: clamp(6px, 0.9vh, 12px);
   min-height: 0;
-  border-radius: clamp(14px, 1vw, 24px);
-  padding: clamp(18px, 2vw, 44px) clamp(18px, 2.2vw, 52px) clamp(14px, 1.6vw, 34px);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  overflow: hidden;
 }
 
-.slide {
+.slide-card {
+  flex: 1;
+  min-height: 0;
+  background: #FFFFFF;
+  color: var(--ink);
+  border-radius: clamp(14px, 1.1vw, 26px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32), 0 2px 0 rgba(255, 255, 255, 0.06) inset;
+  padding: clamp(16px, 1.6vw, 34px) clamp(18px, 1.9vw, 42px) clamp(14px, 1.5vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.2vh, 18px);
+  overflow: hidden;
+  position: relative;
+}
+
+.slide-card.in { animation: slideIn 0.55s cubic-bezier(0.22, 0.7, 0.2, 1); }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(0.7em); }
+  to { opacity: 1; transform: none; }
+}
+
+/* عنوان البند داخل البطاقة */
+.s-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex: none;
+}
+
+.s-head svg {
+  width: clamp(16px, 1.25vw, 26px);
+  height: clamp(16px, 1.25vw, 26px);
+  fill: none;
+  stroke: var(--teal-dark);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.s-head h2 {
+  margin: 0;
+  font-size: clamp(15px, 1.35vw, 28px);
+  font-weight: 600;
+  color: #12202A;
+  letter-spacing: -0.005em;
+}
+
+.s-head .hint {
+  margin-inline-start: auto;
+  font-size: clamp(10px, 0.8vw, 15px);
+  color: #8B9492;
+  font-weight: 400;
+}
+
+.s-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.1vh, 16px);
+}
+
+/* ---------- بند مبيعات اليوم ---------- */
+.kpi-row {
+  flex: 1;
+  display: flex;
+  gap: clamp(8px, 0.75vw, 16px);
+  min-height: 0;
+}
+
+.kpi-big {
+  flex: 1.85 1 0;
+  min-width: 0;
+  border-radius: clamp(12px, 0.95vw, 20px);
+  padding: clamp(14px, 1.35vw, 28px);
+  background: linear-gradient(135deg, #1AC4BB 0%, #0E8F89 100%);
+  color: #04231F;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5em;
+  box-shadow: 0 10px 26px rgba(14, 143, 137, 0.28);
+}
+
+.kpi-big .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6em; }
+
+.kpi-big .name { font-size: clamp(13px, 1.05vw, 22px); font-weight: 500; color: #06342F; }
+
+.kpi-big .delta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  background: #0B2E2A;
+  color: #8CF0E5;
+  border-radius: 99em;
+  padding: 0.22em 0.75em;
+  font-size: clamp(11px, 0.85vw, 17px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-big .amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  flex-wrap: wrap;
+}
+
+.kpi-big .amount b {
+  font-size: clamp(34px, 4.4vw, 92px);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.kpi-big .amount span { font-size: clamp(14px, 1.3vw, 28px); font-weight: 500; color: #06403A; }
+
+.kpi-big .sub {
+  font-size: clamp(10px, 0.82vw, 16px);
+  color: #07564E;
+  display: flex;
+  gap: 0.9em;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-grid {
+  flex: 3.1 1 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: clamp(8px, 0.75vw, 16px);
+}
+
+.kpi-card {
+  min-width: 0;
+  border-radius: clamp(10px, 0.8vw, 18px);
+  background: var(--card-soft);
+  border: 1px solid var(--line);
+  padding: clamp(10px, 1vw, 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25em;
+}
+
+.kpi-card .name {
+  font-size: clamp(11px, 0.95vw, 19px);
+  color: #5F6B6A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kpi-card .val {
+  font-size: clamp(20px, 2.35vw, 48px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #12202A;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kpi-card .unit {
+  font-size: clamp(10px, 0.8vw, 16px);
+  color: #7C8786;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kpi-card .dot {
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+  background: var(--gold);
+  display: inline-block;
+  margin-inline-end: 0.4em;
+  vertical-align: middle;
+}
+
+/* ---------- أخبار اليوم ---------- */
+.news-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: clamp(10px, 1vw, 22px);
+  min-height: 0;
+}
+
+.photo {
+  position: relative;
+  border-radius: clamp(10px, 0.85vw, 18px);
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(24, 184, 176, 0.18), rgba(13, 27, 37, 0.08)),
+    repeating-linear-gradient(45deg, #EDE9DE 0 12px, #E7E2D5 12px 24px);
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.photo .ph {
+  font-size: clamp(10px, 0.8vw, 15px);
+  color: #8A928F;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 99em;
+  padding: 0.3em 0.9em;
+  border: 1px dashed #C7C0AE;
+}
+
+.photo svg {
+  width: clamp(30px, 3vw, 62px);
+  height: clamp(30px, 3vw, 62px);
+  fill: none;
+  stroke: #A9B2AE;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 0.4em;
+}
+
+.photo .ph-wrap { display: grid; place-items: center; gap: 0.3em; }
+
+.news-text {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.9vh, 14px);
+  min-height: 0;
+}
+
+.news-text h3 {
+  margin: 0;
+  font-size: clamp(19px, 2.05vw, 44px);
+  font-weight: 600;
+  line-height: 1.32;
+  color: #12202A;
+}
+
+.news-text p {
+  margin: 0;
+  font-size: clamp(13px, 1.1vw, 23px);
+  line-height: 1.7;
+  color: #4C5654;
+  font-weight: 300;
+}
+
+.news-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+  padding-top: clamp(4px, 0.6vh, 10px);
+}
+
+.dots { display: flex; gap: 0.35em; }
+
+.dots i {
+  width: clamp(7px, 0.55vw, 11px);
+  height: clamp(7px, 0.55vw, 11px);
+  border-radius: 50%;
+  background: #D8D2C4;
+  display: block;
+}
+
+.dots i.on { background: var(--teal); }
+
+.more {
+  font-size: clamp(11px, 0.9vw, 18px);
+  color: var(--teal-dark);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+/* ---------- مشاريعنا الجديدة ---------- */
+.proj-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: clamp(10px, 1vw, 22px);
+  min-height: 0;
+}
+
+.proj-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(6px, 0.9vh, 14px);
+  min-height: 0;
+}
+
+.proj-text h3 {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 48px);
+  font-weight: 600;
+  color: #12202A;
+  line-height: 1.3;
+}
+
+.proj-text p {
+  margin: 0;
+  font-size: clamp(13px, 1.1vw, 23px);
+  line-height: 1.7;
+  color: #4C5654;
+  font-weight: 300;
+}
+
+.chip-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  background: var(--teal);
+  color: #04231F;
+  border-radius: 99em;
+  padding: 0.4em 1.1em;
+  font-size: clamp(11px, 0.95vw, 19px);
+  font-weight: 500;
+  margin-top: clamp(4px, 0.5vh, 10px);
+}
+
+.chip-link svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- موظف الأسبوع ---------- */
+.emp-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: clamp(12px, 1.4vw, 30px);
+  align-items: center;
+  min-height: 0;
+}
+
+.avatar {
+  border-radius: clamp(12px, 1vw, 22px);
+  background:
+    radial-gradient(circle at 50% 32%, rgba(24, 184, 176, 0.22), rgba(24, 184, 176, 0.06) 60%),
+    repeating-linear-gradient(45deg, #F1EDE2 0 12px, #EBE6D9 12px 24px);
+  border: 1px dashed #CFC7B4;
+  display: grid;
+  place-items: center;
+  gap: 0.4em;
+  min-height: 0;
+  padding: 1em;
+}
+
+.avatar svg {
+  width: clamp(46px, 6vw, 120px);
+  height: clamp(46px, 6vw, 120px);
+  fill: none;
+  stroke: #7FA9A4;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.avatar .ph {
+  font-size: clamp(10px, 0.8vw, 15px);
+  color: #8A928F;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 99em;
+  padding: 0.25em 0.85em;
+  border: 1px dashed #C7C0AE;
+}
+
+.emp-info { display: flex; flex-direction: column; gap: clamp(6px, 0.9vh, 14px); min-width: 0; }
+
+.emp-info .nm {
+  font-size: clamp(24px, 2.7vw, 60px);
+  font-weight: 600;
+  color: #12202A;
+  line-height: 1.2;
+}
+
+.emp-info .dp {
+  font-size: clamp(13px, 1.15vw, 24px);
+  color: var(--teal-dark);
+  font-weight: 500;
+}
+
+.emp-info .note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  align-self: flex-start;
+  background: #FBF3E2;
+  border: 1px solid #EEDFB8;
+  color: #7A5A12;
+  border-radius: 99em;
+  padding: 0.4em 1.1em;
+  font-size: clamp(12px, 1vw, 20px);
+}
+
+.emp-info .note svg {
+  width: 1em;
+  height: 1em;
+  fill: #C9A227;
+  stroke: none;
+  flex: none;
+}
+
+/* ---------- المزاد القادم ---------- */
+.auction-layout {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(6px, 1vh, 18px);
+  gap: clamp(10px, 1.6vh, 24px);
   min-height: 0;
 }
 
-.slide h2 {
-  margin: 0;
-  font-size: clamp(24px, 3.2vw, 74px);
+.auction-top {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 20px);
+  flex-wrap: wrap;
+}
+
+.auction-top .aname {
+  font-size: clamp(22px, 2.4vw, 52px);
   font-weight: 600;
+  color: #12202A;
   line-height: 1.25;
-  color: var(--teal-soft);
-  letter-spacing: -0.005em;
 }
 
-.slide p {
-  margin: 0;
-  font-size: clamp(16px, 2.05vw, 48px);
-  font-weight: 300;
-  line-height: 1.65;
-  color: #F2F7F7;
-  max-width: 22em;
+.auction-top .adate {
+  font-size: clamp(12px, 1vw, 20px);
+  color: #6C7573;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
 }
 
-.slide.empty h2 { color: #8FB3B6; font-size: clamp(18px, 1.8vw, 38px); }
-
-.slide.in { animation: slideIn 0.65s cubic-bezier(0.22, 0.7, 0.2, 1); }
-
-@keyframes slideIn {
-  from { opacity: 0; transform: translateY(0.9em); }
-  to { opacity: 1; transform: none; }
+.auction-top .adate svg {
+  width: 1.05em;
+  height: 1.05em;
+  fill: none;
+  stroke: #C9A227;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* العدّاد */
 .countdown {
   display: flex;
-  gap: clamp(6px, 0.65vw, 14px);
-  margin-top: clamp(4px, 0.8vh, 12px);
+  gap: clamp(8px, 0.9vw, 18px);
   flex-wrap: wrap;
 }
 
 .cd-cell {
-  background: var(--teal);
-  color: #04231F;
-  border-radius: clamp(8px, 0.7vw, 16px);
-  padding: clamp(6px, 0.8vh, 14px) clamp(10px, 1vw, 22px);
-  min-width: clamp(52px, 4.6vw, 100px);
+  flex: 1 1 0;
+  min-width: clamp(78px, 8vw, 160px);
+  background: var(--card-soft);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--teal);
+  border-radius: clamp(10px, 0.85vw, 18px);
+  padding: clamp(10px, 1.4vh, 22px) 0.5em;
   text-align: center;
 }
 
 .cd-cell b {
   display: block;
-  font-size: clamp(22px, 2.8vw, 64px);
+  font-size: clamp(34px, 5vw, 104px);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1;
+  color: #12202A;
   font-variant-numeric: tabular-nums;
 }
 
 .cd-cell small {
   display: block;
-  font-size: clamp(10px, 0.75vw, 16px);
-  opacity: 0.75;
-  margin-top: 0.15em;
+  margin-top: 0.35em;
+  font-size: clamp(11px, 0.9vw, 18px);
+  color: #6C7573;
 }
 
-.cd-note {
-  font-size: clamp(13px, 1.15vw, 26px);
-  color: #B9D3D4;
-  margin: 0;
+/* ---------- نصيحة الرئيس التنفيذي ---------- */
+.ceo-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: clamp(12px, 1.4vw, 30px);
+  align-items: center;
+  min-height: 0;
 }
 
-/* شريط التقدّم */
+.ceo-quote {
+  font-size: clamp(22px, 2.7vw, 60px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: #12202A;
+}
+
+.ceo-by {
+  margin-top: clamp(8px, 1vh, 16px);
+  font-size: clamp(12px, 1vw, 20px);
+  color: var(--teal-dark);
+  font-weight: 500;
+}
+
+/* ---------- الفريق / AI / شكر العملاء ---------- */
+.split-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(12px, 1.4vw, 30px);
+  align-items: center;
+  min-height: 0;
+}
+
+.split-text {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1vh, 16px);
+  justify-content: center;
+  min-width: 0;
+}
+
+.big-line {
+  font-size: clamp(24px, 2.8vw, 62px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #12202A;
+}
+
+.soft-line {
+  font-size: clamp(13px, 1.15vw, 24px);
+  line-height: 1.7;
+  color: #4C5654;
+  font-weight: 300;
+}
+
+/* ---------- إنجازات وأرقام قياسية ---------- */
+.record-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.2vh, 18px);
+  text-align: center;
+  min-height: 0;
+}
+
+.record-value {
+  font-size: clamp(46px, 7vw, 150px);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--teal-dark);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.record-unit { font-size: clamp(14px, 1.2vw, 26px); color: #6C7573; }
+
+.record-text {
+  font-size: clamp(14px, 1.25vw, 26px);
+  color: #4C5654;
+  max-width: 30em;
+  line-height: 1.7;
+}
+
+/* ---------- بند فارغ ---------- */
+.empty-line {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  font-size: clamp(16px, 1.5vw, 30px);
+  color: #8B9492;
+}
+
+/* ---------- وضع الضيوف داخل بند المبيعات ---------- */
+.guest-card {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  gap: 0.4em;
+  background: linear-gradient(135deg, #1AC4BB 0%, #0E8F89 100%);
+  border-radius: clamp(12px, 0.95vw, 20px);
+  color: #04231F;
+  padding: 2em;
+}
+
+.guest-card b { font-size: clamp(24px, 2.6vw, 56px); font-weight: 600; display: block; }
+.guest-card span { font-size: clamp(14px, 1.15vw, 24px); color: #06403A; display: block; margin-top: 0.5em; }
+
+/* ---------- شريط التقدّم ---------- */
 .progress {
-  height: clamp(3px, 0.22vw, 5px);
+  flex: none;
+  height: clamp(4px, 0.28vw, 6px);
   background: rgba(255, 255, 255, 0.12);
   border-radius: 99em;
   overflow: hidden;
-  margin-top: clamp(10px, 1.4vh, 22px);
-  flex: none;
 }
 
 .progress i {
@@ -363,44 +754,14 @@ body {
   border-radius: inherit;
 }
 
-@keyframes fill {
-  from { width: 0; }
-  to { width: 100%; }
-}
-
-/* الشريط السفلي */
-.ticker {
-  background: #06121A;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  padding: clamp(6px, 0.9vh, 14px) 0;
-  overflow: hidden;
-  white-space: nowrap;
-  font-size: clamp(12px, 0.95vw, 20px);
-  color: #C6DEDE;
-  font-weight: 300;
-}
-
-.ticker span {
-  display: inline-block;
-  padding-inline-start: 100%;
-  animation: marquee 45s linear infinite;
-}
-
-.ticker span.still { padding-inline-start: 0; animation: none; text-align: center; width: 100%; }
-
-@keyframes marquee {
-  from { transform: translateX(100%); }
-  to { transform: translateX(-100%); }
-}
-
-/* شارة البيانات التجريبية */
+/* ---------- شارة البيانات التجريبية ---------- */
 .badge {
   position: absolute;
   top: 0;
   left: 50%;
-  transform: translate(-50%, 0);
+  transform: translateX(-50%);
   font-size: clamp(9px, 0.62vw, 13px);
-  background: rgba(241, 238, 231, 0.9);
+  background: rgba(241, 238, 231, 0.92);
   color: #5B4A16;
   padding: 0.2em 1em 0.25em;
   border-radius: 0 0 0.7em 0.7em;
@@ -408,7 +769,7 @@ body {
   z-index: 4;
 }
 
-/* خارج ساعات العمل */
+/* ---------- خارج ساعات العمل ---------- */
 .offscreen {
   position: absolute;
   inset: 0;
@@ -447,7 +808,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* أدوات الشاشة */
+/* ---------- أدوات الشاشة ---------- */
 .display-tools {
   position: absolute;
   bottom: 0.35em;
@@ -455,7 +816,7 @@ body {
   display: flex;
   gap: 0.5em;
   z-index: 7;
-  opacity: 0.35;
+  opacity: 0.32;
   transition: opacity 0.25s ease;
 }
 
@@ -478,60 +839,72 @@ body {
    ============================================================ */
 
 @media (max-width: 860px) {
-  .display { height: auto; min-height: 100dvh; overflow: visible; font-size: 15px; }
-
-  .hd {
-    padding: 12px 14px 6px;
-    gap: 8px;
-    align-items: center;
+  .display {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    padding: 10px 12px 16px;
+    gap: 10px;
   }
 
-  .brand { gap: 8px; min-width: 0; }
+  .hd { flex-wrap: wrap; gap: 8px; align-items: center; }
   .logo img { height: 28px; }
-  .brand-txt { min-width: 0; }
-  .brand-txt b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
-  .brand-txt small { display: none; }
-  .clock b { font-size: 19px; }
-  .clock span { font-size: 9.5px; margin-top: 1px; max-width: 11em; white-space: normal; line-height: 1.3; }
+  .tagline {
+    order: 3;
+    flex: 1 1 100%;
+    text-align: center;
+    font-size: 14px;
+    white-space: normal;
+  }
+  .when { margin-inline-start: auto; flex-direction: column; align-items: flex-end; }
+  .when span { font-size: 10px; }
+  .when b { font-size: 15px; }
+  .when small { font-size: 8.5px; }
 
-  .body {
+  .stage { min-height: 0; }
+  .slide-card { padding: 14px 14px 16px; border-radius: 16px; gap: 10px; min-height: 62vh; }
+  .s-head h2 { font-size: 16px; }
+  .s-head svg { width: 18px; height: 18px; }
+
+  .kpi-row { flex-direction: column; }
+  .kpi-big { flex: none; padding: 16px; }
+  .kpi-big .amount b { font-size: 44px; }
+  .kpi-big .name { font-size: 13px; }
+  .kpi-big .delta { font-size: 12px; }
+  .kpi-big .sub { font-size: 10.5px; }
+
+  .kpi-grid { flex: none; grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+  .kpi-card { padding: 10px 12px; }
+  .kpi-card .name { font-size: 11.5px; }
+  .kpi-card .val { font-size: 21px; }
+  .kpi-card .unit { font-size: 10px; }
+
+  .news-layout, .proj-layout, .emp-layout, .ceo-layout, .split-layout {
     grid-template-columns: 1fr;
     gap: 10px;
-    padding: 0 12px 10px;
   }
+  .photo { min-height: 130px; }
+  .news-text h3 { font-size: 19px; }
+  .news-text p { font-size: 13px; }
+  .proj-text h3 { font-size: 21px; }
+  .proj-text p { font-size: 13px; }
+  .avatar { min-height: 140px; }
+  .emp-info .nm { font-size: 22px; }
+  .emp-info .dp { font-size: 13px; }
+  .emp-info .note { font-size: 12px; }
+  .auction-top .aname { font-size: 21px; }
+  .cd-cell { min-width: 0; flex: 1 1 30%; padding: 10px 4px; }
+  .cd-cell b { font-size: 30px; }
+  .cd-cell small { font-size: 10px; }
+  .ceo-quote { font-size: 21px; }
+  .big-line { font-size: 22px; }
+  .soft-line { font-size: 13px; }
+  .record-value { font-size: 54px; }
+  .record-text { font-size: 13.5px; }
+  .guest-card b { font-size: 22px; }
+  .guest-card span { font-size: 13px; }
 
-  .stage { order: 1; padding: 16px 16px 12px; min-height: 38vh; }
-  .panel { order: 2; padding: 12px 14px 14px; }
-
-  .slide h2 { font-size: 22px; }
-  .slide p { font-size: 15px; line-height: 1.6; }
-  .slide { gap: 6px; }
-
-  .panel h2 { font-size: 12px; margin-bottom: 4px; }
-
-  .depts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 14px;
-  }
-
-  .dept { padding: 6px 0; }
-  .dept .name { font-size: 11.5px; }
-  .dept .val { font-size: 14px; }
-
-  .totals { flex-direction: row; padding-top: 10px; }
-  .tot { flex: 1; padding: 8px 10px; }
-  .tot small { font-size: 10px; }
-  .tot b { font-size: 17px; }
-
-  .cd-cell { min-width: 46px; padding: 6px 9px; }
-  .cd-cell b { font-size: 20px; }
-  .cd-cell small { font-size: 9px; }
-
-  .ticker { font-size: 12px; padding: 7px 0; }
-  .badge { font-size: 9px; }
-
-  .display-tools { position: static; opacity: 1; padding: 0 12px 12px; justify-content: center; }
+  .display-tools { position: static; opacity: 1; justify-content: center; padding-top: 4px; }
   .offscreen b { font-size: 20px; }
   .offscreen span { font-size: 13px; }
 }
@@ -550,8 +923,6 @@ body {
   font-size: 15px;
 }
 
-.admin * { box-sizing: border-box; }
-
 .admin .top {
   display: flex;
   align-items: center;
@@ -569,10 +940,8 @@ body {
   line-height: 1.6;
 }
 
-.admin .status b { color: #0E7C76; font-weight: 500; }
-
 .card {
-  background: var(--card);
+  background: #FFFFFF;
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 13px;
@@ -722,6 +1091,16 @@ textarea { resize: vertical; min-height: 62px; line-height: 1.6; }
 .dur-wrap input { width: 92px; flex: none; }
 .dur-wrap span { font-size: 11.5px; color: var(--muted); }
 
+.sub-block {
+  border-top: 1px dashed var(--line);
+  margin-top: 10px;
+  padding-top: 8px;
+  display: grid;
+  gap: 7px;
+}
+
+.sub-block .sub-title { font-size: 11px; color: var(--muted); }
+
 .footer-note {
   font-size: 11px;
   color: var(--muted);
@@ -734,20 +1113,20 @@ textarea { resize: vertical; min-height: 62px; line-height: 1.6; }
 .preview {
   position: fixed;
   inset: 0;
-  background: rgba(6, 18, 26, 0.72);
+  background: rgba(6, 18, 26, 0.78);
   z-index: 50;
   display: grid;
   place-items: center;
-  padding: 14px;
+  padding: 12px;
 }
 
 .preview-box {
   background: var(--navy);
   border-radius: 16px;
   width: 100%;
-  max-width: 720px;
+  max-width: 860px;
   overflow: hidden;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
 }
@@ -763,42 +1142,16 @@ textarea { resize: vertical; min-height: 62px; line-height: 1.6; }
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.preview-stage {
-  padding: 22px 20px;
-  min-height: 210px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
+.preview-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #08131B;
 }
 
-.preview-stage h2 {
-  margin: 0;
-  color: var(--teal-soft);
-  font-size: 22px;
-  font-weight: 600;
-}
+.preview-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-.preview-stage p {
-  margin: 0;
-  color: #EAF1F1;
-  font-size: 15px;
-  line-height: 1.7;
-  font-weight: 300;
-}
-
-.preview-nav {
-  display: flex;
-  gap: 8px;
-  padding: 10px 14px 14px;
-}
-
-.preview-nav .btn {
-  flex: 1;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #EAF6F5;
-}
+.preview-box .btn { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); color: #EAF6F5; }
 
 @media (min-width: 640px) {
   .admin { padding: 22px 22px 64px; }
