@@ -41,6 +41,7 @@ body {
   display: grid;
   grid-template-rows: auto 1fr auto;
   overflow: hidden;
+  font-size: clamp(13px, 1.05vw, 24px);
   background:
     radial-gradient(120% 90% at 100% 0%, #16323f 0%, rgba(22, 50, 63, 0) 55%),
     linear-gradient(165deg, #0D1B25 0%, #0A1620 60%, #08131B 100%);
@@ -70,14 +71,14 @@ body {
 
 .logo img {
   display: block;
-  height: clamp(34px, 4.4vh, 62px);
+  height: clamp(36px, 5vh, 68px);
   width: auto;
 }
 
 .brand-txt { display: flex; flex-direction: column; min-width: 0; }
 
 .brand-txt b {
-  font-size: clamp(18px, 1.7vw, 38px);
+  font-size: clamp(19px, 1.85vw, 42px);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.01em;
@@ -85,7 +86,7 @@ body {
 }
 
 .brand-txt small {
-  font-size: clamp(11px, 0.85vw, 19px);
+  font-size: clamp(11px, 0.95vw, 21px);
   color: #8FB3B6;
   font-weight: 400;
   white-space: nowrap;
@@ -95,7 +96,7 @@ body {
 
 .clock b {
   display: block;
-  font-size: clamp(24px, 2.5vw, 58px);
+  font-size: clamp(26px, 2.7vw, 62px);
   font-weight: 500;
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
@@ -104,7 +105,7 @@ body {
 
 .clock span {
   display: block;
-  font-size: clamp(12px, 0.95vw, 22px);
+  font-size: clamp(12px, 1.05vw, 24px);
   color: #9DC0C3;
   margin-top: 0.25em;
 }
@@ -112,7 +113,7 @@ body {
 /* ---------- الجسم ---------- */
 .body {
   display: grid;
-  grid-template-columns: minmax(18em, 24em) 1fr;
+  grid-template-columns: minmax(15em, 19em) 1fr;
   gap: clamp(12px, 1.2vw, 26px);
   padding: 0 clamp(16px, 1.8vw, 40px) clamp(10px, 1.2vh, 20px);
   min-height: 0;
@@ -133,7 +134,7 @@ body {
 
 .panel h2 {
   margin: 0 0 clamp(4px, 0.6vh, 12px);
-  font-size: clamp(13px, 1vw, 22px);
+  font-size: clamp(13px, 1.05vw, 23px);
   font-weight: 500;
   color: var(--teal-soft);
   letter-spacing: 0.02em;
@@ -163,7 +164,7 @@ body {
 .dept:last-of-type { border-bottom: 0; }
 
 .dept .name {
-  font-size: clamp(12px, 1vw, 21px);
+  font-size: clamp(12px, 1.1vw, 25px);
   color: #CBDCDD;
   white-space: nowrap;
   overflow: hidden;
@@ -171,7 +172,7 @@ body {
 }
 
 .dept .val {
-  font-size: clamp(14px, 1.35vw, 30px);
+  font-size: clamp(15px, 1.5vw, 34px);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -203,7 +204,7 @@ body {
 
 .tot small {
   display: block;
-  font-size: clamp(11px, 0.78vw, 16px);
+  font-size: clamp(11px, 0.85vw, 18px);
   font-weight: 500;
   opacity: 0.8;
   margin-bottom: 0.15em;
@@ -211,7 +212,7 @@ body {
 
 .tot b {
   display: block;
-  font-size: clamp(18px, 1.9vw, 42px);
+  font-size: clamp(20px, 2.1vw, 48px);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
@@ -243,7 +244,7 @@ body {
 
 .guest b {
   display: block;
-  font-size: clamp(20px, 1.9vw, 40px);
+  font-size: clamp(22px, 2.2vw, 50px);
   font-weight: 500;
   color: #EAF6F5;
   line-height: 1.4;
@@ -252,7 +253,7 @@ body {
 .guest span {
   display: block;
   margin-top: 0.7em;
-  font-size: clamp(13px, 1.1vw, 24px);
+  font-size: clamp(14px, 1.3vw, 28px);
   color: #93B5B8;
   line-height: 1.6;
 }
@@ -270,6 +271,20 @@ body {
   overflow: hidden;
 }
 
+/* علامة مائية خفيفة لشعار منصات داخل مساحة البنود */
+.stage::after {
+  content: "";
+  position: absolute;
+  bottom: -1.2em;
+  left: -1.5em;
+  width: 13em;
+  height: 9.4em;
+  background: url(logo.png) no-repeat center / contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.05;
+  pointer-events: none;
+}
+
 .slide {
   flex: 1;
   display: flex;
@@ -281,7 +296,7 @@ body {
 
 .slide h2 {
   margin: 0;
-  font-size: clamp(22px, 2.9vw, 64px);
+  font-size: clamp(24px, 3.2vw, 74px);
   font-weight: 600;
   line-height: 1.25;
   color: var(--teal-soft);
@@ -290,7 +305,7 @@ body {
 
 .slide p {
   margin: 0;
-  font-size: clamp(15px, 1.75vw, 40px);
+  font-size: clamp(16px, 2.05vw, 48px);
   font-weight: 300;
   line-height: 1.65;
   color: #F2F7F7;
@@ -325,7 +340,7 @@ body {
 
 .cd-cell b {
   display: block;
-  font-size: clamp(20px, 2.5vw, 56px);
+  font-size: clamp(22px, 2.8vw, 64px);
   font-weight: 600;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
@@ -477,7 +492,7 @@ body {
    ============================================================ */
 
 @media (max-width: 860px) {
-  .display { height: auto; min-height: 100dvh; overflow: visible; }
+  .display { height: auto; min-height: 100dvh; overflow: visible; font-size: 15px; }
 
   .hd {
     padding: 12px 14px 6px;
