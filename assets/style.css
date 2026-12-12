@@ -271,20 +271,6 @@ body {
   overflow: hidden;
 }
 
-/* علامة مائية خفيفة لشعار منصات داخل مساحة البنود */
-.stage::after {
-  content: "";
-  position: absolute;
-  bottom: -1.2em;
-  left: -1.5em;
-  width: 13em;
-  height: 9.4em;
-  background: url(logo.png) no-repeat center / contain;
-  filter: brightness(0) invert(1);
-  opacity: 0.05;
-  pointer-events: none;
-}
-
 .slide {
   flex: 1;
   display: flex;
