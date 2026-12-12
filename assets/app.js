@@ -342,8 +342,7 @@ function currentSlide() {
 function slideHead(slide) {
   return el('div', { class: 's-head k-' + slide.kind },
     svgIcon(SLIDE_ICON[slide.kind] || 'star'),
-    el('h2', { text: slide.title || '' }),
-    el('span', { class: 'hint', text: 'بيانات تجريبية' })
+    el('h2', { text: slide.title || '' })
   );
 }
 
@@ -351,6 +350,60 @@ function photoBlock(iconName) {
   return el('div', { class: 'photo' },
     el('div', { class: 'ph-wrap' }, svgIcon(iconName || 'image'), el('span', { class: 'ph', text: 'صورة تجريبية' }))
   );
+}
+
+function skylineSVG() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 400 120');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.classList.add('sky');
+  const heights = [38, 60, 28, 78, 50, 96, 42, 68, 32, 56, 86, 44, 64, 36, 72];
+  let x = 0;
+  heights.forEach((h, i) => {
+    const r = document.createElementNS(ns, 'rect');
+    r.setAttribute('x', x); r.setAttribute('y', 120 - h);
+    r.setAttribute('width', 21); r.setAttribute('height', h);
+    r.setAttribute('rx', 1.5);
+    r.setAttribute('opacity', String(0.16 + (i % 3) * 0.07));
+    svg.append(r);
+    x += 24;
+  });
+  for (let i = 0; i < 15; i++) {
+    const r = document.createElementNS(ns, 'rect');
+    r.setAttribute('x', i * 24 + 5); r.setAttribute('y', 120 - heights[i] + 8);
+    r.setAttribute('width', 11); r.setAttribute('height', 2.5);
+    r.setAttribute('opacity', '0.22');
+    svg.append(r);
+  }
+  return svg;
+}
+
+/* صور المشاريع: مقتطعة من منشورات منصات العامة، بلا نصوص أو شعارات مدمجة */
+const PHOTOS = {
+  hero: 'assets/img/villa.jpg',
+  projects: 'assets/img/project.jpg',
+  auction: 'assets/img/farmland.jpg',
+  ceo: 'assets/img/aali.jpg',
+  team: 'assets/img/interior.jpg',
+  ai: 'assets/img/offices.jpg',
+  thanks: 'assets/img/showroom.jpg'
+};
+
+function photoBlock(cls, src) {
+  if (!src) return phBlock(cls);
+  return el('div', { class: 'ph-img ph-photo ' + (cls || '') },
+    el('img', { src: src, alt: '', loading: 'lazy' })
+  );
+}
+
+function phBlock(cls) {
+  const box = el('div', { class: 'ph-img ' + (cls || '') },
+    svgIcon('image'),
+    el('span', { class: 'ph', text: 'صورة تجريبية' })
+  );
+  box.append(skylineSVG());
+  return box;
 }
 
 function kpiBody() {
@@ -362,7 +415,18 @@ function kpiBody() {
     );
   }
 
+  const dataOf = kind => ((state.slides.find(s => s.kind === kind) || {}).data) || {};
   const total = state.sales.total;
+  const newsItem = (dataOf('news').items || [])[0] || {};
+  const projItem = (dataOf('projects').items || [])[0] || {};
+  const emp = dataOf('employee');
+  const auc = dataOf('auction');
+  const ceo = dataOf('ceo');
+  const team = dataOf('team');
+  const ai = dataOf('ai');
+  const thx = dataOf('thanks');
+
+  /* ---------- الشريط العلوي: بطاقة الإجمالي + ستة أقسام ---------- */
   const chartIco = svgIcon('chart');
   chartIco.classList.add('chart-ico');
 
@@ -389,22 +453,85 @@ function kpiBody() {
     grid.append(card);
   });
 
-  const extra = el('div', { class: 'kpi-extra' },
-    el('div', { class: 'mini' },
-      svgIcon('calendar'),
-      el('span', { class: 'lbl', text: 'مبيعات الشهر' }),
-      el('span', { class: 'v', text: formatShort(state.sales.month) + ' ريال' })
-    ),
-    el('div', { class: 'mini' },
-      svgIcon('trophy'),
-      el('span', { class: 'lbl', text: 'الإجمالي التراكمي' }),
-      el('span', { class: 'v', text: formatShort(state.sales.cumulative) + ' ريال' })
+  /* ---------- الشريط الأوسط ---------- */
+  const cd = el('div', { class: 'countdown', 'data-countdown': '1' });
+  fillCountdown(cd);
+
+  const auctionCard = el('div', { class: 'm-card auc-card' },
+    el('div', { class: 'mc-head' }, svgIcon('calendar'), el('span', { text: 'المزاد القادم' })),
+    el('div', { class: 'auc-body' }, cd, photoBlock('gavel-ph', PHOTOS.auction))
+  );
+
+  const projCard = el('div', { class: 'm-card proj-card' },
+    el('div', { class: 'mc-head' }, svgIcon('building'), el('span', { text: 'مشاريعنا الجديدة' })),
+    el('div', { class: 'proj-body' },
+      photoBlock('proj-ph', PHOTOS.projects),
+      el('div', { class: 'proj-txt' },
+        el('b', { text: projItem.name || '' }),
+        el('span', { class: 'link', text: 'اكتشف المشروع ←' })
+      )
     )
   );
 
-  return el('div', { class: 's-body' },
-    el('div', { class: 'kpi-row' }, big, grid),
-    extra
+  const hero = el('div', { class: 'news-hero' },
+    photoBlock('hero-ph', PHOTOS.hero),
+    el('div', { class: 'hero-body' },
+      el('div', { class: 'hero-head' }, svgIcon('news'), el('span', { text: 'أخبار اليوم' })),
+      el('h3', { class: 'hero-title', text: newsItem.title || '' }),
+      el('p', { class: 'hero-sum', text: newsItem.summary || '' }),
+      el('span', { class: 'more', text: 'المزيد ←' })
+    ),
+    el('div', { class: 'dots' }, el('i', { class: 'on' }), el('i', {}), el('i', {}), el('i', {}), el('i', {}))
+  );
+
+  const empCard = el('div', { class: 'm-card emp-card' },
+    el('div', { class: 'mc-head' }, el('span', { text: 'موظف الأسبوع' }), svgIcon('star')),
+    el('div', { class: 'emp-photo' }, svgIcon('person'), el('span', { class: 'ph', text: 'صورة تجريبية' })),
+    el('div', { class: 'emp-name', text: emp.name || '' }),
+    el('div', { class: 'emp-dept', text: emp.dept || '' }),
+    emp.note ? el('span', { class: 'emp-note' }, svgIcon('heart'), document.createTextNode(emp.note)) : null
+  );
+
+  /* ---------- الشريط السفلي ---------- */
+  const ceoCard = el('div', { class: 'bot-card' },
+    el('div', { class: 'bc-col' },
+      el('div', { class: 'bc-head' }, svgIcon('bulb'), el('span', { text: 'نصيحة الرئيس التنفيذي' })),
+      el('p', { class: 'bc-text', text: ceo.quote || '' }),
+      ceo.by ? el('span', { class: 'bc-by', text: '— ' + ceo.by }) : null
+    ),
+    photoBlock('ceo-ph', PHOTOS.ceo)
+  );
+
+  const teamCard = el('div', { class: 'bot-card' },
+    el('div', { class: 'bc-col' },
+      el('div', { class: 'bc-head' }, svgIcon('users'), el('span', { text: 'الفريق' })),
+      el('p', { class: 'bc-text', text: team.text || '' }),
+      el('span', { class: 'bc-badge' }, svgIcon('trophy'))
+    ),
+    photoBlock('team-ph', PHOTOS.team)
+  );
+
+  const aiCard = el('div', { class: 'bot-card' },
+    el('div', { class: 'bc-col' },
+      el('div', { class: 'bc-head' }, svgIcon('sparkle'), el('span', { text: 'Menssat AI' })),
+      el('p', { class: 'bc-text', text: ai.text || '' }),
+      el('span', { class: 'bc-btn', text: 'اكتشف المزيد +' })
+    ),
+    photoBlock('ai-ph', PHOTOS.ai)
+  );
+
+  const thxCard = el('div', { class: 'bot-card' },
+    el('div', { class: 'bc-col' },
+      el('div', { class: 'bc-head' }, svgIcon('heart'), el('span', { text: 'شكرًا لعملائنا' })),
+      el('p', { class: 'bc-text', text: thx.text || '' })
+    ),
+    photoBlock('thx-ph', PHOTOS.thanks)
+  );
+
+  return el('div', { class: 's-body dash' },
+    el('div', { class: 'band b-top' }, big, grid),
+    el('div', { class: 'band b-mid' }, el('div', { class: 'mcol' }, auctionCard, projCard), hero, empCard),
+    el('div', { class: 'band b-bot' }, ceoCard, teamCard, aiCard, thxCard)
   );
 }
 
@@ -556,7 +683,7 @@ function renderSlideInto(container, slide, animate) {
     return;
   }
 
-  container.append(slideHead(slide));
+  if (slide.kind !== 'kpi') container.append(slideHead(slide));
   container.append(slideBody(slide));
 
   if (animate) {

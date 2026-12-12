@@ -10,8 +10,8 @@
   --navy-deep: #071F55;
   --navy-2: #123A96;
   --navy-3: #1B46A8;
-  --bg-1: #EFF4FF;
-  --bg-2: #D9E3FD;
+  --bg-1: #0E2E86;
+  --bg-2: #06183F;
   --card: #FFFFFF;
   --card-tint: #F5F8FF;
   --line: #E2E9F8;
@@ -49,12 +49,14 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 
 .display {
   position: relative;
-  min-height: 100dvh;
+  height: 100dvh;
+  height: 100vh;
+  min-height: 100vh;
   display: grid;
   grid-template-rows: auto 1fr auto;
   background:
-    radial-gradient(90% 60% at 100% 0%, #F7FAFF 0%, rgba(247, 250, 255, 0) 60%),
-    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    radial-gradient(85% 55% at 50% -10%, #1B47AE 0%, rgba(27, 71, 174, 0) 62%),
+    linear-gradient(165deg, #0E2E86 0%, #071C4E 55%, #05122F 100%);
   overflow: hidden;
 }
 
@@ -132,7 +134,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   position: relative;
   display: flex;
   min-height: 0;
-  padding: clamp(10px, 1.7vh, 24px) clamp(12px, 1.8vw, 38px) clamp(10px, 1.4vh, 18px);
+  padding: clamp(6px, 1vh, 14px) clamp(12px, 1.8vw, 38px) clamp(10px, 1.4vh, 18px);
 }
 
 .slide-card {
@@ -140,7 +142,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, 1.3vh, 18px);
+  gap: clamp(4px, 0.8vh, 10px);
   opacity: 1;
 }
 
@@ -157,9 +159,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   display: flex;
   align-items: center;
   gap: clamp(6px, 0.6vw, 12px);
-  color: var(--ink);
+  color: #FFFFFF;
   font-weight: 800;
-  font-size: clamp(13px, 1.3vw, 24px);
+  font-size: clamp(15px, 1.45vw, 27px);
   line-height: 1.2;
 }
 
@@ -167,7 +169,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   width: 1.35em;
   height: 1.35em;
   flex: none;
-  color: var(--navy);
+  color: #5FD3CB;
 }
 
 .s-head h2 { margin: 0; font: inherit; }
@@ -176,8 +178,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   margin-inline-start: auto;
   font-size: clamp(9px, 0.72vw, 13px);
   font-weight: 700;
-  color: #5B6C93;
-  background: #E7EDFC;
+  color: #D6E2FF;
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 999px;
   padding: 4px 12px;
   white-space: nowrap;
@@ -197,8 +199,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(10px, 1.6vh, 22px);
+  justify-content: flex-start;
+  gap: clamp(8px, 1.2vh, 16px);
 }
 
 /* ============================================================
@@ -209,12 +211,14 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   display: flex;
   align-items: stretch;
   gap: clamp(7px, 0.7vw, 15px);
-  height: clamp(180px, 30vh, 300px);
+  flex: 2 1 0;
+  height: auto;
+  min-height: clamp(220px, 30vh, 380px);
   flex: none;
 }
 
 .kpi-big {
-  flex: 0 0 26%;
+  flex: 0 0 27%;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -223,9 +227,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   gap: clamp(4px, 0.8vh, 10px);
   padding: clamp(12px, 1.4vw, 26px);
   border-radius: var(--radius);
-  background: linear-gradient(150deg, #10328C 0%, #0A2A7F 55%, #071F55 100%);
-  color: #fff;
-  box-shadow: var(--shadow-lg);
+  background: #FFFFFF;
+  color: var(--navy);
+  box-shadow: 0 22px 46px rgba(0, 12, 45, 0.34);
 }
 
 .kpi-big .top {
@@ -237,16 +241,16 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 
 .kpi-big .name {
   font-weight: 700;
-  font-size: clamp(12px, 1.2vw, 23px);
-  opacity: 0.95;
+  font-size: clamp(13px, 1.3vw, 26px);
+  color: #5B6C93;
 }
 
 .kpi-big .delta {
   flex: none;
   font-weight: 800;
   font-size: clamp(10px, 0.95vw, 18px);
-  color: #4ADE80;
-  background: rgba(34, 197, 94, 0.16);
+  color: #16A34A;
+  background: #E7F8EE;
   border-radius: 999px;
   padding: 4px 12px;
   direction: ltr;
@@ -261,14 +265,15 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 
 .kpi-big .amount b {
   font-weight: 800;
-  font-size: clamp(40px, 4.6vw, 96px);
+  font-size: clamp(36px, 3.9vw, 84px);
+  color: var(--navy);
   line-height: 1;
   letter-spacing: -0.01em;
 }
 
 .kpi-big .amount span {
-  font-size: clamp(11px, 1vw, 20px);
-  opacity: 0.85;
+  font-size: clamp(12px, 1.1vw, 24px);
+  color: #8794B4;
 }
 
 .kpi-big .chart-ico {
@@ -277,7 +282,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   bottom: clamp(10px, 1.1vw, 22px);
   width: clamp(30px, 3.2vw, 62px);
   height: auto;
-  color: #2FE3C8;
+  color: #12B5A6;
   stroke-width: 2.2;
   opacity: 0.95;
 }
@@ -298,20 +303,20 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   align-items: center;
   justify-content: center;
   gap: clamp(3px, 0.6vh, 9px);
-  padding: clamp(8px, 0.9vw, 18px) clamp(6px, 0.6vw, 12px) clamp(14px, 1.2vw, 24px);
+  padding: clamp(14px, 1.2vw, 26px) clamp(6px, 0.6vw, 12px) clamp(10px, 0.9vw, 18px);
   border-radius: clamp(10px, 0.85vw, 18px);
-  background: linear-gradient(165deg, #0C3190 0%, #092463 100%);
-  color: #fff;
+  background: #FFFFFF;
+  color: var(--navy);
   text-align: center;
-  box-shadow: 0 10px 22px rgba(10, 42, 127, 0.18);
+  box-shadow: 0 18px 36px rgba(0, 12, 45, 0.30);
 }
 
 .kpi-card::after {
   content: "";
   position: absolute;
   inset-inline: 0;
-  bottom: 0;
-  height: clamp(4px, 0.5vh, 7px);
+  top: 0;
+  height: clamp(5px, 0.6vh, 9px);
   background: var(--accent, var(--teal));
 }
 
@@ -320,29 +325,35 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   align-items: center;
   gap: 5px;
   font-weight: 700;
-  font-size: clamp(10px, 0.94vw, 18px);
+  font-size: clamp(12px, 1.05vw, 21px);
   line-height: 1.25;
-  opacity: 0.95;
+  color: #5B6C93;
 }
 
-.kpi-card .name svg { width: 1.15em; height: 1.15em; flex: none; opacity: 0.9; }
+.kpi-card .name svg { width: 1.15em; height: 1.15em; flex: none; color: var(--accent, var(--teal)); }
 
 .kpi-card .val {
   font-weight: 800;
-  font-size: clamp(26px, 2.7vw, 60px);
+  font-size: clamp(26px, 2.55vw, 64px);
   line-height: 1;
+  color: var(--navy);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
 }
 
 .kpi-card .unit {
-  font-size: clamp(8px, 0.74vw, 14px);
-  opacity: 0.8;
+  font-size: clamp(9px, 0.8vw, 16px);
+  color: #8794B4;
 }
 
 .kpi-extra {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(7px, 0.7vw, 15px);
-  height: clamp(88px, 16vh, 156px);
+  flex: 1 1 0;
+  height: auto;
+  min-height: clamp(96px, 14vh, 170px);
+  max-height: clamp(130px, 20vh, 240px);
   flex: none;
 }
 
@@ -382,8 +393,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   display: flex;
   overflow: hidden;
   border-radius: var(--radius);
-  background: linear-gradient(140deg, #10328C 0%, #0A2A7F 60%, #071F55 100%);
-  box-shadow: var(--shadow-lg);
+  background: #FFFFFF;
+  box-shadow: 0 22px 46px rgba(0, 12, 45, 0.34);
 }
 
 .news-text {
@@ -393,7 +404,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   flex-direction: column;
   gap: clamp(8px, 1.2vh, 18px);
   padding: clamp(14px, 1.9vw, 42px);
-  color: #fff;
+  color: var(--navy);
 }
 
 .news-text h3 {
@@ -407,7 +418,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   margin: 0;
   font-size: clamp(11px, 1.08vw, 22px);
   line-height: 1.65;
-  opacity: 0.88;
+  color: #5B6C93;
 }
 
 .news-foot {
@@ -428,18 +439,18 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   background: rgba(255, 255, 255, 0.34);
 }
 
-.dots i.on { background: #fff; }
+.dots i.on { background: var(--navy); }
 
 .more {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: clamp(5px, 0.6vh, 10px) clamp(12px, 1.2vw, 24px);
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(10, 42, 127, 0.28);
   border-radius: 999px;
   font-size: clamp(10px, 0.95vw, 18px);
   font-weight: 700;
-  color: #fff;
+  color: var(--navy);
 }
 
 .more svg { width: 1.1em; height: 1.1em; }
@@ -872,6 +883,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 /* ---------- شريط التقدّم ---------- */
 
 .progress {
+  display: none;
   position: absolute;
   inset-inline: clamp(12px, 1.8vw, 38px);
   bottom: clamp(2px, 0.4vh, 8px);
@@ -892,6 +904,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 /* ---------- شارة البيانات التجريبية ---------- */
 
 .badge {
+  display: none;
   position: absolute;
   inset-inline-start: clamp(12px, 1.8vw, 38px);
   bottom: clamp(14px, 2vh, 26px);
@@ -908,6 +921,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 /* ---------- أدوات أسفل الشاشة ---------- */
 
 .display-tools {
+  display: none;
   position: absolute;
   inset-inline-end: clamp(12px, 1.8vw, 38px);
   bottom: clamp(14px, 2vh, 24px);
@@ -1278,3 +1292,282 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   .badge { display: none; }
   .display-tools { opacity: 0.85; }
 }
+
+/* داخل البطاقات البيضاء على خلفية كحلية */
+.news-layout .photo { background: linear-gradient(135deg, #E8EFFE 0%, #D7E2FC 100%); color: var(--navy); }
+.news-layout .ph-wrap { border-color: rgba(10, 42, 127, 0.3); background: rgba(255, 255, 255, 0.6); }
+.dots i { background: #C9D6F2; }
+
+/* --- fill the 16:9 stage: body absorbs leftover height, row + totals grow --- */
+.s-body { flex: 1 1 auto; min-height: 0; }
+.kpi-row { flex: 1.7 1 0; min-height: clamp(240px, 34vh, 430px); }
+.kpi-extra { flex: 1 1 0; min-height: clamp(90px, 12vh, 170px); max-height: none; }
+.kpi-card .val { font-size: clamp(30px, 2.9vw, 74px); }
+.kpi-big .big { font-size: clamp(34px, 3.6vw, 92px); }
+
+/* --- density pass: mockup proportions --- */
+.kpi-row { flex: 1.45 1 0; }
+.kpi-card { justify-content: space-between; padding-top: clamp(18px, 1.6vw, 34px); }
+.kpi-card .val { font-size: clamp(34px, 3.35vw, 82px); }
+.kpi-big .amount b { font-size: clamp(40px, 4.4vw, 100px); }
+.kpi-extra { flex: 0 0 auto; min-height: clamp(96px, 12.5vh, 150px); }
+
+/* --- fit: numbers must never overflow their card --- */
+.kpi-card { justify-content: center; gap: clamp(4px, 0.7vh, 10px); padding-top: clamp(16px, 1.4vw, 28px); }
+.kpi-card .val { font-size: clamp(22px, 1.95vw, 46px); white-space: nowrap; }
+.kpi-big .amount b { font-size: clamp(32px, 3.2vw, 74px); }
+
+/* ============================================================
+   لوحة الأرقام المركّبة — ثلاث شرائط كما في الموك أب
+   ============================================================ */
+.dash { display: flex; flex-direction: column; gap: clamp(8px, 1.1vh, 16px); flex: 1 1 auto; min-height: 0; }
+.band { min-height: 0; display: flex; gap: clamp(7px, .7vw, 14px); }
+.b-top { flex: 0 0 23%; }
+.b-mid { flex: 1 1 auto; }
+.b-bot { flex: 0 0 21%; }
+
+/* بطاقة الإجمالي */
+.kpi-big { flex: 0 0 23.5%; justify-content: center; gap: clamp(3px, .6vh, 8px); padding: clamp(12px, 1.2vw, 26px) clamp(14px, 1.3vw, 28px);
+  background: linear-gradient(155deg, #1B47AE 0%, #0C2A6E 100%); color: #fff; border-radius: clamp(12px, 1vw, 20px); box-shadow: 0 18px 38px rgba(0, 10, 40, .42); }
+.kpi-big .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.kpi-big .name { font-weight: 700; font-size: clamp(15px, 1.15vw, 24px); color: #fff; }
+.kpi-big .delta { font-weight: 800; font-size: clamp(11px, .85vw, 17px); color: #25E08B; background: rgba(37, 224, 139, .14); border-radius: 999px; padding: 3px 11px; direction: ltr; }
+.kpi-big .amount { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.kpi-big .amount b { font-weight: 800; font-size: clamp(32px, 3vw, 70px); line-height: 1; color: #fff; }
+.kpi-big .amount span { font-size: clamp(12px, .9vw, 18px); color: rgba(255, 255, 255, .78); }
+.kpi-big .chart-ico { inset-inline-start: auto; inset-inline-end: clamp(12px, 1.2vw, 26px); bottom: clamp(10px, 1vw, 20px); width: clamp(34px, 3vw, 58px); color: #2FE3C4; }
+
+/* بطاقات الأقسام */
+.kpi-grid { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(6px, .6vw, 13px); }
+.kpi-card { justify-content: center; gap: clamp(3px, .55vh, 8px); padding: clamp(12px, 1vw, 20px) clamp(5px, .5vw, 10px) clamp(14px, 1.1vw, 22px);
+  background: linear-gradient(158deg, #1B47AE 0%, #0B2A72 100%); color: #fff; border-radius: clamp(10px, .85vw, 17px); box-shadow: 0 14px 30px rgba(0, 10, 40, .38); }
+.kpi-card::after { top: auto; bottom: 0; height: clamp(4px, .5vh, 7px); background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+.kpi-card .name { font-size: clamp(12px, .9vw, 18px); font-weight: 600; color: rgba(255, 255, 255, .92); gap: 5px; }
+.kpi-card .name svg { width: clamp(13px, .95vw, 19px); height: auto; color: var(--accent); stroke-width: 2.4; }
+.kpi-card .val { font-size: clamp(20px, 1.75vw, 40px); font-weight: 800; color: #fff; white-space: nowrap; line-height: 1.05; }
+.kpi-card .unit { font-size: clamp(10px, .75vw, 14px); color: rgba(255, 255, 255, .62); }
+
+/* صور تجريبية */
+.ph-img { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; overflow: hidden;
+  background: linear-gradient(140deg, #C9D8F5 0%, #9FB6E4 100%); border-radius: clamp(8px, .7vw, 14px); color: #5A6E96; }
+.ph-img svg { width: clamp(16px, 1.3vw, 26px); height: auto; opacity: .7; }
+.ph-img .ph { font-size: clamp(8px, .62vw, 12px); font-weight: 600; color: #4C5F86; opacity: .9; }
+
+/* الشريط الأوسط */
+.mcol { flex: 0 0 27%; display: flex; flex-direction: column; gap: clamp(7px, .7vw, 14px); min-height: 0; }
+.m-card { background: #fff; border-radius: clamp(11px, .9vw, 18px); box-shadow: 0 14px 30px rgba(0, 10, 40, .3);
+  padding: clamp(9px, .8vw, 18px); display: flex; flex-direction: column; gap: clamp(5px, .6vh, 10px); min-height: 0; overflow: hidden; color: var(--navy); }
+.mc-head { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: clamp(12px, .95vw, 19px); color: var(--navy); }
+.mc-head svg { width: clamp(14px, 1.05vw, 21px); height: auto; color: #C9A227; stroke-width: 2.2; }
+.auc-card { flex: 0 0 45%; }
+.auc-body { display: flex; align-items: stretch; gap: clamp(6px, .6vw, 12px); min-height: 0; flex: 1 1 auto; }
+.countdown { display: flex; gap: clamp(4px, .4vw, 9px); flex: 1 1 auto; }
+.cd-cell { flex: 1 1 0; background: #F2F6FF; border: 1px solid #DCE6FB; border-radius: 10px; padding: clamp(4px, .5vh, 9px) 4px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.cd-cell b { display: block; font-size: clamp(16px, 1.5vw, 34px); font-weight: 800; color: var(--navy); line-height: 1; }
+.cd-cell small { display: block; font-size: clamp(9px, .65vw, 12px); color: #7A87A6; margin-top: 2px; }
+.gavel-ph { flex: 0 0 26%; }
+.proj-card { flex: 1 1 auto; }
+.proj-body { display: flex; gap: clamp(6px, .6vw, 12px); flex: 1 1 auto; min-height: 0; }
+.proj-ph { flex: 0 0 38%; }
+.proj-txt { flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; justify-content: center; min-width: 0; }
+.proj-txt b { font-size: clamp(11px, .9vw, 18px); font-weight: 800; color: var(--navy); }
+.proj-txt .link { font-size: clamp(9px, .7vw, 13px); color: #1B47AE; font-weight: 700; }
+
+/* أخبار اليوم */
+.news-hero { flex: 1 1 auto; position: relative; border-radius: clamp(11px, .9vw, 18px); overflow: hidden; min-width: 0; display: flex;
+  background: linear-gradient(150deg, #1A429F 0%, #0B2464 100%); box-shadow: 0 18px 36px rgba(0, 10, 40, .4); }
+.news-hero .hero-ph { position: absolute; inset: 0; border-radius: 0; background: linear-gradient(150deg, rgba(70, 130, 225, .5), rgba(8, 24, 70, .92)); }
+.hero-body { position: relative; z-index: 2; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: clamp(5px, .7vh, 12px);
+  padding: clamp(12px, 1.2vw, 28px) clamp(14px, 1.4vw, 32px); color: #fff; max-width: 82%; }
+.hero-head { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: clamp(12px, .95vw, 19px); color: #fff; }
+.hero-head svg { width: clamp(14px, 1.05vw, 21px); height: auto; color: #7FD8FF; }
+.hero-title { margin: 0; font-size: clamp(16px, 1.5vw, 32px); font-weight: 800; line-height: 1.3; color: #fff; }
+.hero-sum { margin: 0; font-size: clamp(11px, .85vw, 17px); line-height: 1.55; color: rgba(255, 255, 255, .82); }
+.more { align-self: flex-start; margin-top: auto; font-size: clamp(10px, .78vw, 15px); font-weight: 700; color: #0A2A6E; background: #fff; border-radius: 999px; padding: 5px 14px; }
+.dots { position: absolute; z-index: 2; bottom: clamp(8px, .8vw, 14px); inset-inline-start: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .4); }
+.dots i.on { background: #fff; }
+
+/* موظف الأسبوع */
+.emp-card { flex: 0 0 24%; align-items: center; text-align: center; justify-content: center; gap: clamp(3px, .5vh, 8px); }
+.emp-card .mc-head { width: 100%; justify-content: space-between; }
+.emp-card .mc-head svg { color: #E8B923; }
+.emp-photo { width: clamp(56px, 5vw, 110px); aspect-ratio: 1; border-radius: 50%; border: 3px solid #E7EEFB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: linear-gradient(140deg, #C9D8F5, #9FB6E4); color: #5A6E96; }
+.emp-photo svg { width: 42%; height: auto; opacity: .8; }
+.emp-photo .ph { font-size: clamp(6px, .5vw, 9px); }
+.emp-name { font-weight: 800; font-size: clamp(13px, 1.05vw, 20px); color: var(--navy); }
+.emp-dept { font-size: clamp(10px, .8vw, 15px); color: #7A87A6; }
+.emp-note { display: inline-flex; align-items: center; gap: 5px; background: #FDEBF3; color: #C2185B; border-radius: 999px; padding: 4px 12px;
+  font-size: clamp(9px, .72vw, 14px); font-weight: 600; margin-top: 2px; }
+.emp-note svg { width: 1em; height: auto; }
+
+/* الشريط السفلي */
+.bot-card { flex: 1 1 0; min-width: 0; background: #fff; border-radius: clamp(11px, .9vw, 18px); box-shadow: 0 14px 30px rgba(0, 10, 40, .3);
+  padding: clamp(9px, .8vw, 18px); display: flex; gap: clamp(7px, .7vw, 14px); align-items: stretch; overflow: hidden; color: var(--navy); }
+.bc-col { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: clamp(4px, .5vh, 9px); }
+.bc-head { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: clamp(11px, .9vw, 18px); }
+.bc-head svg { width: clamp(13px, 1vw, 20px); height: auto; color: #C9A227; }
+.bc-text { margin: 0; font-size: clamp(10px, .78vw, 15px); line-height: 1.5; color: #31405F; }
+.bc-by { font-size: clamp(9px, .7vw, 13px); color: #8C99B6; }
+.bc-btn { align-self: flex-start; margin-top: auto; background: #122F7A; color: #fff; border-radius: 999px; padding: 4px 12px; font-size: clamp(9px, .72vw, 13px); font-weight: 700; }
+.bc-badge { margin-top: auto; }
+.bc-badge svg { width: clamp(14px, 1.1vw, 22px); color: #C9A227; }
+.ceo-ph { flex: 0 0 30%; }
+.team-ph { flex: 0 0 28%; }
+.ai-ph { flex: 0 0 28%; }
+.thx-ph { flex: 0 0 26%; }
+
+/* --- تصحيحات المقارنة مع الموك أب --- */
+.hd .brand { order: 3; }
+.hd .tagline { order: 2; }
+.hd .when { order: 1; }
+.hd { padding: clamp(10px, 1.6vh, 22px) clamp(16px, 2.2vw, 46px); }
+.countdown { display: flex !important; flex-wrap: nowrap !important; }
+.countdown .cd-cell { min-width: 0; }
+.emp-photo { width: clamp(84px, 7.4vw, 160px); }
+.emp-name { font-size: clamp(15px, 1.25vw, 24px); }
+.emp-dept { font-size: clamp(11px, .9vw, 17px); }
+.emp-note { font-size: clamp(10px, .8vw, 15px); padding: 5px 14px; }
+.bc-text { font-size: clamp(11px, .85vw, 16px); }
+.bc-head { font-size: clamp(12px, .98vw, 19px); }
+
+/* --- توزيع المحتوى داخل البطاقات كما في الموك أب --- */
+.kpi-card { justify-content: space-between; padding-top: clamp(14px, 1.2vw, 24px); padding-bottom: clamp(16px, 1.3vw, 26px); }
+.hero-body { justify-content: center; }
+.hero-body .more { margin-top: clamp(4px, .8vh, 12px); }
+.bc-col { justify-content: center; }
+.ceo-ph, .team-ph, .ai-ph, .thx-ph { flex: 0 0 26%; }
+.emp-card { justify-content: center; gap: clamp(6px, .9vh, 14px); }
+
+/* --- صور تجريبية مقروءة + نسب الشرائط --- */
+.ph-img .sky { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 58%; fill: #fff; pointer-events: none; }
+.ph-img .ph { position: relative; z-index: 2; }
+.hero-ph .ph { position: absolute; inset-inline-start: 14px; bottom: 12px; z-index: 3; color: rgba(255, 255, 255, .6); }
+.hero-ph .ph svg { width: 1em; }
+.news-hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(270deg, rgba(6, 20, 58, .18) 0%, rgba(6, 20, 58, .62) 52%, rgba(6, 20, 58, .92) 100%); }
+.b-top { flex: 0 0 21%; }
+.b-bot { flex: 0 0 25%; }
+
+/* ============================================================
+   المعالجة الموحّدة للصور التجريبية + حجم الشعار
+   ============================================================ */
+.logo img { height: clamp(52px, 9vh, 104px); filter: none; opacity: 1; }
+.ph-img {
+  background:
+    radial-gradient(115% 95% at 84% -6%, rgba(47, 227, 196, .42) 0%, rgba(47, 227, 196, 0) 58%),
+    radial-gradient(90% 80% at 8% 106%, rgba(79, 139, 247, .40) 0%, rgba(79, 139, 247, 0) 62%),
+    linear-gradient(152deg, #1B47AE 0%, #0C2C74 58%, #061743 100%);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10);
+}
+.ph-img::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(120% 100% at 78% 0%, #000 0%, transparent 72%);
+          mask-image: radial-gradient(120% 100% at 78% 0%, #000 0%, transparent 72%);
+}
+.ph-img .sky { height: 62%; fill: #fff; opacity: .85; }
+.ph-img > svg:not(.sky) { position: relative; z-index: 2; color: #fff; opacity: .5; }
+.ph-img .ph {
+  position: relative; z-index: 3; color: rgba(255, 255, 255, .82);
+  background: rgba(255, 255, 255, .13); border-radius: 999px; padding: 2px 9px;
+  font-weight: 600; font-size: clamp(8px, .6vw, 12px);
+}
+.ph-img:not(.hero-ph) { flex-direction: column; justify-content: flex-start; padding-top: clamp(6px, .8vw, 14px); gap: 5px; }
+.emp-photo {
+  background:
+    radial-gradient(110% 90% at 80% 0%, rgba(47, 227, 196, .38) 0%, rgba(47, 227, 196, 0) 60%),
+    linear-gradient(150deg, #1B47AE 0%, #0B2568 100%);
+  color: #fff; border-color: rgba(255, 255, 255, .35);
+}
+.emp-photo svg { opacity: .85; }
+.emp-photo .ph { color: rgba(255, 255, 255, .78); }
+
+/* --- تثبيت الطبقات: السماء فوق الشبكة، النص فوق الصورة --- */
+.ph-img .sky { z-index: 2; }
+.ph-img::before { z-index: 1; }
+.news-hero .hero-ph .ph { position: absolute; inset-inline-start: clamp(10px, 1vw, 18px); bottom: clamp(8px, .8vw, 14px); z-index: 4; }
+.news-hero::after { background: linear-gradient(90deg, rgba(6, 20, 58, .12) 0%, rgba(6, 20, 58, .58) 46%, rgba(6, 20, 58, .94) 100%); }
+.emp-card { justify-content: space-between; padding-bottom: clamp(14px, 1.2vw, 24px); }
+.emp-card .mc-head { margin-bottom: clamp(2px, .4vh, 6px); }
+.proj-txt b { font-size: clamp(12px, 1vw, 20px); }
+.proj-txt .link { font-size: clamp(10px, .78vw, 15px); }
+
+/* --- إصلاحات ما بعد الفحص --- */
+.emp-card { justify-content: center; gap: clamp(6px, .9vh, 14px); }
+.emp-card .mc-head { margin-bottom: 0; }
+.ph-img:not(.hero-ph) { justify-content: center; gap: 6px; padding: 8px; }
+
+/* --- تخفيف رسم المدينة داخل الصور التجريبية --- */
+.ph-img .sky {
+  height: 42%; opacity: .30; fill: #D6E4FF;
+  -webkit-mask-image: linear-gradient(to top, #000 18%, transparent 94%);
+          mask-image: linear-gradient(to top, #000 18%, transparent 94%);
+}
+.news-hero .hero-ph .sky { height: 34%; opacity: .22; }
+.news-hero .hero-ph .ph { inset-inline-start: auto; inset-inline-end: clamp(12px, 1.1vw, 20px); }
+
+/* --- ضبط بطاقتي المشاريع والموظف --- */
+.proj-ph { flex: 0 0 46%; }
+.proj-txt { justify-content: center; padding-inline-start: clamp(2px, .4vw, 8px); }
+.emp-photo { width: clamp(96px, 8.2vw, 172px); }
+.emp-card { gap: clamp(8px, 1.1vh, 16px); }
+.hero-title { font-size: clamp(18px, 1.75vw, 38px); }
+.hero-sum { font-size: clamp(12px, .95vw, 19px); }
+
+/* ============================================================
+   الهاتف: الشرائط تُرصّ عموديًا والشاشة تُمرَّر
+   ============================================================ */
+@media (max-width: 860px) {
+  .display { height: auto; min-height: 100dvh; overflow: visible; }
+  .hd { flex-wrap: wrap; gap: 6px 10px; padding: 10px 14px; }
+  .hd .brand { order: 1; }
+  .hd .when { order: 2; }
+  .hd .tagline { order: 3; flex: 1 1 100%; text-align: center; font-size: 15px; }
+  .logo img { height: 44px; }
+  .stage { padding: 10px 12px 18px; }
+  .dash { gap: 10px; }
+  .band { flex-direction: column; gap: 10px; }
+  .b-top, .b-mid, .b-bot { flex: 0 0 auto; }
+  .kpi-big { flex: 0 0 auto; padding: 14px 16px; }
+  .kpi-big .amount b { font-size: 40px; }
+  .kpi-big .chart-ico { width: 34px; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .kpi-card { min-height: 92px; padding: 12px 8px 16px; }
+  .kpi-card .name { font-size: 12px; }
+  .kpi-card .val { font-size: 24px; }
+  .kpi-card .unit { font-size: 10px; }
+  .mcol { flex: 0 0 auto; }
+  .m-card, .bot-card, .emp-card { flex: 0 0 auto; padding: 12px 14px; }
+  .news-hero { min-height: 250px; }
+  .hero-body { max-width: 100%; padding: 16px; }
+  .hero-title { font-size: 19px; }
+  .hero-sum { font-size: 12px; }
+  .emp-photo { width: 104px; }
+  .emp-name { font-size: 17px; }
+  .auc-card .gavel-ph { flex: 0 0 26%; min-height: 70px; }
+  .proj-body { min-height: 96px; }
+  .bc-text { font-size: 12px; }
+  .bc-head { font-size: 13px; }
+  .ceo-ph, .team-ph, .ai-ph, .thx-ph { flex: 0 0 30%; min-height: 84px; }
+}
+
+/* --- صور المشاريع الحقيقية في نفس الخانات --- */
+.ph-photo { padding: 0 !important; background: #0B2A72; }
+.ph-photo::before { display: none; }
+.ph-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; border-radius: inherit; }
+.ph-photo .sky { display: none; }
+
+/* --- قراءة النص فوق صورة الأخبار --- */
+.news-hero::after { background: linear-gradient(90deg, rgba(6, 20, 58, .10) 0%, rgba(6, 20, 58, .62) 44%, rgba(6, 20, 58, .96) 100%); }
+
+/* --- كثافة بطاقات الأرقام: لا فراغ تحت الرقم --- */
+.kpi-card { justify-content: center; gap: clamp(4px, .7vh, 11px); padding-top: clamp(12px, 1vw, 20px); padding-bottom: clamp(16px, 1.4vw, 28px); }
+.kpi-card .name { margin-bottom: 0; }
+.kpi-card .val { font-size: clamp(24px, 2.05vw, 44px); }
+.kpi-card .unit { font-size: clamp(11px, .82vw, 16px); color: rgba(255,255,255,.7); }
+.kpi-big { gap: clamp(4px, .7vh, 10px); }
