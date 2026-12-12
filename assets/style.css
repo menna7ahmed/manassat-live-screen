@@ -94,7 +94,7 @@ body {
   align-items: flex-start;
 }
 
-.when .row {
+.when .when-row {
   display: flex;
   align-items: center;
   gap: 0.45em;
@@ -205,7 +205,7 @@ body {
 }
 
 .kpi-big {
-  flex: 1.85 1 0;
+  flex: 1.55 1 0;
   min-width: 0;
   border-radius: clamp(12px, 0.95vw, 20px);
   padding: clamp(14px, 1.35vw, 28px);
@@ -263,11 +263,11 @@ body {
 }
 
 .kpi-grid {
-  flex: 3.1 1 0;
+  flex: 2.9 1 0;
   min-width: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, 1fr);
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
   gap: clamp(8px, 0.75vw, 16px);
 }
 
@@ -292,7 +292,7 @@ body {
 }
 
 .kpi-card .val {
-  font-size: clamp(20px, 2.35vw, 48px);
+  font-size: clamp(20px, 2.1vw, 42px);
   font-weight: 600;
   line-height: 1.1;
   color: #12202A;
