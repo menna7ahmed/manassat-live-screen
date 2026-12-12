@@ -331,6 +331,7 @@ body {
 
 .photo {
   position: relative;
+  height: 100%;
   border-radius: clamp(10px, 0.85vw, 18px);
   overflow: hidden;
   background:
@@ -479,11 +480,12 @@ body {
   display: grid;
   grid-template-columns: 1fr 1.35fr;
   gap: clamp(12px, 1.4vw, 30px);
-  align-items: center;
+  align-items: stretch;
   min-height: 0;
 }
 
 .avatar {
+  height: 100%;
   border-radius: clamp(12px, 1vw, 22px);
   background:
     radial-gradient(circle at 50% 32%, rgba(24, 184, 176, 0.22), rgba(24, 184, 176, 0.06) 60%),
@@ -632,8 +634,15 @@ body {
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: clamp(12px, 1.4vw, 30px);
-  align-items: center;
+  align-items: stretch;
   min-height: 0;
+}
+
+.ceo-layout > div:last-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
 }
 
 .ceo-quote {
@@ -656,7 +665,7 @@ body {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: clamp(12px, 1.4vw, 30px);
-  align-items: center;
+  align-items: stretch;
   min-height: 0;
 }
 
@@ -666,6 +675,7 @@ body {
   gap: clamp(8px, 1vh, 16px);
   justify-content: center;
   min-width: 0;
+  padding-block: 0.5em;
 }
 
 .big-line {

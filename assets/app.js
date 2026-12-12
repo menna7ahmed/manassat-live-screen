@@ -478,17 +478,20 @@ function ceoBody(slide) {
   );
 }
 
-function splitBody(slide, iconName, bigText, chipLabel) {
+function splitBody(slide, iconName, chipLabel) {
   const d = slide.data || {};
-  const text = String(d.text || '').split('\n').filter(Boolean);
+  const lines = String(d.text || '').split('\n').filter(Boolean);
+
+  const textCol = el('div', { class: 'split-text' });
+  lines.forEach((line, i) => {
+    textCol.append(el(i === 0 ? 'div' : 'p', { class: i === 0 ? 'big-line' : 'soft-line', text: line }));
+  });
+  if (chipLabel) {
+    textCol.append(el('span', { class: 'chip-link' }, document.createTextNode(chipLabel), svgIcon('arrow')));
+  }
+
   return el('div', { class: 's-body' },
-    el('div', { class: 'split-layout' },
-      photoBlock(iconName),
-      el('div', { class: 'split-text' },
-        text.map((line, i) => el(i === 0 ? 'div' : 'p', { class: i === 0 ? 'big-line' : 'soft-line', text: line })),
-        chipLabel ? el('span', { class: 'chip-link' }, document.createTextNode(chipLabel), svgIcon('arrow')) : null
-      )
-    )
+    el('div', { class: 'split-layout' }, photoBlock(iconName), textCol)
   );
 }
 
@@ -511,10 +514,10 @@ function slideBody(slide) {
     case 'employee': return employeeBody(slide);
     case 'auction': return auctionBody(slide);
     case 'ceo': return ceoBody(slide);
-    case 'team': return splitBody(slide, 'users', null, null);
-    case 'ai': return splitBody(slide, 'sparkle', null, 'اكتشف المزيد');
-    case 'thanks': return splitBody(slide, 'heart', null, null);
-    case 'welcome': return splitBody(slide, 'heart', null, null);
+    case 'team': return splitBody(slide, 'users', null);
+    case 'ai': return splitBody(slide, 'sparkle', 'اكتشف المزيد');
+    case 'thanks': return splitBody(slide, 'heart', null);
+    case 'welcome': return splitBody(slide, 'heart', null);
     case 'records': return recordsBody(slide);
     default: return el('div', { class: 's-body' }, el('div', { class: 'empty-line', text: 'بند بدون محتوى' }));
   }
