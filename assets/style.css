@@ -209,7 +209,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   display: flex;
   align-items: stretch;
   gap: clamp(7px, 0.7vw, 15px);
-  height: clamp(200px, 37vh, 380px);
+  height: clamp(180px, 30vh, 300px);
   flex: none;
 }
 
@@ -329,7 +329,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 
 .kpi-card .val {
   font-weight: 800;
-  font-size: clamp(26px, 2.85vw, 64px);
+  font-size: clamp(26px, 2.7vw, 60px);
   line-height: 1;
 }
 
@@ -342,7 +342,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(7px, 0.7vw, 15px);
-  height: clamp(80px, 14.5vh, 140px);
+  height: clamp(88px, 16vh, 156px);
   flex: none;
 }
 
@@ -1130,7 +1130,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 .row {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 8px;
   padding: 10px;
   border: 1px solid var(--line);
@@ -1215,6 +1215,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round
 }
 
 .sub-title { width: 100%; font-size: 11px; font-weight: 800; color: var(--navy); }
+.sub-block .f { flex: 1 1 180px; min-width: 0; }
 
 .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin: 4px 0 12px; }
 
