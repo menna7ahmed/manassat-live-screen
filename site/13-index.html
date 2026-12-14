@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>شاشة منصات الحيّة — شاشة المقر ولوحة التحكم</title>
+<meta name="description" content="شاشة منصات الحيّة: شاشة داخلية تعرض حركة الشركة اليومية في المقر، ولوحة تحكم واحدة تدير المحتوى والاعتماد والنشر ووضع الضيوف.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A2350">
+<link rel="icon" href="logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+
+<header class="site-head" id="head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="منصات — شاشة المقر">
+      <img src="logo-white.png" alt="شعار منصات" width="309" height="220">
+      <span class="brand-txt"><b>منصات</b><small>شاشة المقر</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="أقسام الصفحة">
+      <a href="#shows">ما تعرضه</a>
+      <a href="#how">كيف تُدار</a>
+      <a href="#roles">الأدوار</a>
+      <a href="#guest">وضع الضيوف</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-ghost" href="../panel/">الشاشة</a>
+      <a class="btn btn-primary" href="../panel/#admin">افتح الداشبورد</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="القائمة">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== الواجهة ===================== -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">منصات · شاشة داخلية للمقر</p>
+        <h1>شاشة منصات <span class="u">الحيّة</span></h1>
+        <p class="lead">
+          كل حركة الشركة في شاشة واحدة داخل المقر: مبيعات الأقسام، الأخبار، المشاريع، الفريق.
+          تُدار من لوحة تحكم واحدة، ولا يظهر بند على الشاشة قبل اعتماده.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="../panel/#admin">افتح الداشبورد</a>
+          <a class="btn btn-outline btn-lg" href="../panel/">شاهد الشاشة</a>
+        </div>
+        <ul class="chips" aria-label="مواعيد العرض">
+          <li>الأحد – الخميس</li>
+          <li>8:00 ص – 4:30 م</li>
+          <li>بتوقيت السعودية</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="tv" id="tv">
+          <div class="tv-frame">
+            <div class="tv-screen">
+              <div class="tv-top">
+                <img src="logo-white.png" alt="" aria-hidden="true">
+                <div class="tv-clock">
+                  <span id="tvTime">--:--</span>
+                  <small>الرياض</small>
+                </div>
+              </div>
+
+              <div class="tv-body">
+                <div class="scene scene-sales on" data-scene="0">
+                  <div class="tiles">
+                    <div class="tile"><span>البيع المباشر</span><b>12</b></div>
+                    <div class="tile"><span>التمويل</span><b>8</b></div>
+                    <div class="tile"><span>على الخارطة</span><b>5</b></div>
+                    <div class="tile"><span>تأجير سكني</span><b>9</b></div>
+                    <div class="tile"><span>تأجير تجاري</span><b>4</b></div>
+                    <div class="tile"><span>المزادات</span><b>3</b></div>
+                  </div>
+                  <div class="total"><span>إجمالي اليوم</span><b>41</b></div>
+                </div>
+
+                <div class="scene scene-news" data-scene="1">
+                  <p class="kicker">خبر اليوم</p>
+                  <h3>مزاد مصايف الطائف</h3>
+                  <p>اكتمل بيع الوحدات بالكامل، بإشراف إنفاذ. التفاصيل الكاملة في تقرير المزادات.</p>
+                  <span class="by">منصات · المزادات</span>
+                </div>
+
+                <div class="scene scene-emp" data-scene="2">
+                  <div class="av">س</div>
+                  <p class="kicker">موظف الأسبوع</p>
+                  <h3>سارة العتيبي</h3>
+                  <p class="by">البيع المباشر · 6 صفقات هذا الأسبوع</p>
+                </div>
+              </div>
+
+              <div class="tv-ticker" aria-hidden="true">
+                <div class="tk">
+                  <span>مزاد جديد قريبًا في الطائف</span><i></i>
+                  <span>افتتاح معرض الرياض · الأربعاء</span><i></i>
+                  <span>مزاد جديد قريبًا في الطائف</span><i></i>
+                  <span>افتتاح معرض الرياض · الأربعاء</span><i></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tv-dots" role="tablist" aria-label="مشاهد الشاشة">
+            <button class="dot on" data-go="0" role="tab" aria-selected="true" aria-label="مؤشرات المبيعات"></button>
+            <button class="dot" data-go="1" role="tab" aria-selected="false" aria-label="أخبار اليوم"></button>
+            <button class="dot" data-go="2" role="tab" aria-selected="false" aria-label="موظف الأسبوع"></button>
+          </div>
+          <p class="tv-note">عرض تجريبي بأرقام توضيحية</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== أرقام ===================== -->
+  <section class="facts" aria-label="أرقام النظام">
+    <div class="wrap facts-in">
+      <div class="fact"><b>10</b><span>شاشات تتبدّل تلقائيًا</span></div>
+      <div class="fact"><b>6</b><span>أقسام مبيعات</span></div>
+      <div class="fact"><b>4</b><span>حالات اعتماد</span></div>
+      <div class="fact"><b>3</b><span>أدوار مستخدمين</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== ما تعرضه ===================== -->
+  <section class="section" id="shows">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">المحتوى</p>
+        <h2>ما تعرضه الشاشة</h2>
+        <p class="sec-lead">
+          عشر شاشات تتبدّل على الشاشة الواحدة، ولكل واحدة مدة عرض تحدّدها من اللوحة.
+          الترتيب والتفعيل بيدك، والإيقاف بضغطة.
+        </p>
+      </header>
+
+      <div class="grid-cards">
+        <article class="card reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <h3>مؤشرات المبيعات</h3>
+          <p>اليوم والشهر لكل قسم: البيع المباشر، التمويل، البيع على الخارطة، التأجير السكني والتجاري، المزادات.</p>
+        </article>
+        <article class="card reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h10M7 17h7"/></svg></span>
+          <h3>أخبار اليوم</h3>
+          <p>خبر أو إعلان داخلي بعنوان وتفاصيل، يظهر بمدته ثم يفسح الدور لبقية الشاشات.</p>
+        </article>
+        <article class="card reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V8l6-4 6 4v13"/><path d="M10 21v-6h4v6"/></svg></span>
+          <h3>مشاريعنا الجديدة</h3>
+          <p>المشاريع التي تُفتح حديثًا، مع سطر تعريفي وموقع المشروع.</p>
+        </article>
+        <article class="card reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
+          <h3>موظف الأسبوع</h3>
+          <p>اسم الموظف وقسمه، ومساحة للصورة. يُختار من اللوحة ويمكن تثبيته على الشاشة.</p>
+        </article>
+        <article class="card reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <h3>المزاد القادم</h3>
+          <p>عدّاد تنازلي حتى موعد المزاد، مع اسمه ومدينته.</p>
+        </article>
+        <article class="card reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7H6a3 3 0 0 0 0 6h3M15 7h3a3 3 0 0 1 0 6h-3"/><path d="M9 11h6M9 15h6"/></svg></span>
+          <h3>نصيحة الرئيس التنفيذي</h3>
+          <p>نصيحة دورية تظهر خلال اليوم، وتُحدَّث من اللوحة.</p>
+        </article>
+        <article class="card reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M2 19c0-3 2.7-4.5 6-4.5s6 1.5 6 4.5M14 19c0-2.4 1.6-3.6 4-3.6s4 1.2 4 3.6"/></svg></span>
+          <h3>الفريق</h3>
+          <p>عدد الفريق والأقسام، وصورة جماعية عند الحاجة.</p>
+        </article>
+        <article class="card reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg></span>
+          <h3>شكرًا لعملائنا</h3>
+          <p>رسالة شكر تظهر في نهاية الدوران.</p>
+        </article>
+        <article class="card reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <h3>نظرة عامة</h3>
+          <p>شاشة تجمع كل البطاقات في مشهد واحد، لمن يريد الصورة كاملة.</p>
+        </article>
+        <article class="card reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+          <h3>منصات AI</h3>
+          <p>شاشة مخصّصة لملخص آلي لأرقام اليوم.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== كلمة الرئيس التنفيذي ===================== -->
+  <section class="ceo-band" id="ceo">
+    <div class="wrap ceo-band-in">
+      <div class="ceo-copy reveal">
+        <p class="eyebrow light">منصات في كلمات</p>
+        <blockquote class="ceo-quote">
+          في ظل هذه الثورة الهائلة في تكنولوجيا المعلومات والتي جعلت من العالم قرية صغيرة ورفعت من المستوى المعرفي والادراكي للمستثمر مما جعل امر تقديم الخدمات العقارية لهم أكثر صعوبة ويتطلب رفع مستوى المنافسة لتجاوز المنافسين المحليين الى المنافسين العالميين مما جعلنا نطبق أعلى معايير الجودة في تقديم الخدمات العقارية مستخدمين أحدث وسائل التكنولوجيا الحديثة التي يحتاجها عملائنا بدقة عالية وجودة وتطور مستمر.
+        </blockquote>
+      </div>
+      <figure class="ceo-fig reveal">
+        <div class="ceo-frame">
+          <img src="ceo-khaled.jpg" alt="خالد بن شاكر المبيض — الرئيس التنفيذي لمنصات" width="570" height="600" loading="lazy">
+        </div>
+        <figcaption>
+          <b>خالد بن شاكر المبيض</b>
+          <span>KHALED SHAKER ALMOBID</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== المبدأ ===================== -->
+  <section class="section section-alt" id="why">
+    <div class="wrap why-in">
+      <div class="why-copy reveal">
+        <p class="eyebrow">المبدأ</p>
+        <h2>الشاشة جزء من نظام، لا صورة معلّقة</h2>
+        <p class="sec-lead">
+          ما يظهر على الشاشة مكتوب في مكان واحد، وله مالك، ويمر على اعتماد قبل أن يراه أحد.
+          هذا ما يجعل تحديث الشاشة يومًا بيوم أمرًا ممكنًا بدل أن يبقى مهمة أحدهم.
+        </p>
+        <a class="link-arrow" href="../panel/#admin">افتح لوحة التحكم <span aria-hidden="true">←</span></a>
+      </div>
+      <ol class="principles">
+        <li class="reveal">
+          <span class="n">01</span>
+          <h3>محتوى محكوم</h3>
+          <p>كل بند له نوع ومدة عرض ويوم. لا شيء يُكتب داخل الشاشة نفسها.</p>
+        </li>
+        <li class="reveal">
+          <span class="n">02</span>
+          <h3>اعتماد قبل الظهور</h3>
+          <p>المحرر يكتب ويرسل، والأدمن يعتمد ويجدول وينشر.</p>
+        </li>
+        <li class="reveal">
+          <span class="n">03</span>
+          <h3>أثر واضح</h3>
+          <p>كل تعديل يُسجَّل باسم صاحبه ووقته في سجل التغييرات.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== كيف تُدار ===================== -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">التحكم</p>
+        <h2>من مسودة إلى شاشة، في أربع خطوات</h2>
+        <p class="sec-lead">حالة كل بند واضحة، ولا يظهر شيء على الشاشة قبل أن يعتمد.</p>
+      </header>
+
+      <ol class="flow">
+        <li class="reveal"><div class="flow-top"><span class="step">1</span><span class="st st-draft">مسودة</span></div><p>المحرر يكتب البند ويحدّد نوعه ومدة عرضه.</p></li>
+        <li class="reveal"><div class="flow-top"><span class="step">2</span><span class="st st-pending">بانتظار الموافقة</span></div><p>يُرسل للمراجعة، ولا يظهر على الشاشة.</p></li>
+        <li class="reveal"><div class="flow-top"><span class="step">3</span><span class="st st-scheduled">مجدول</span></div><p>يعتمده الأدمن ويحدّد له يوم العرض.</p></li>
+        <li class="reveal"><div class="flow-top"><span class="step">4</span><span class="st st-published">منشور</span></div><p>يظهر في يومه، ويُنشر تلقائيًا عند مجيء اليوم.</p></li>
+      </ol>
+
+      <div class="dash-wrap reveal">
+        <div class="dashmock" aria-hidden="true">
+          <aside class="dm-side">
+            <div class="dm-brand">
+              <img src="logo-white.png" alt="">
+              <div><b>منصات</b><small>لوحة التحكم</small></div>
+            </div>
+            <ul class="dm-nav">
+              <li class="on">نظرة عامة</li>
+              <li>المحتوى</li>
+              <li>جدول الأسبوع</li>
+              <li>الشاشات والمدة</li>
+              <li>المبيعات</li>
+              <li>وضع الضيوف</li>
+              <li>المستخدمون والصلاحيات</li>
+              <li>السجل</li>
+            </ul>
+            <div class="dm-user">
+              <b>منة أحمد</b>
+              <span>أدمن · كل الصلاحيات</span>
+            </div>
+          </aside>
+          <div class="dm-main">
+            <div class="dm-head">
+              <h3>نظرة عامة</h3>
+              <div class="dm-btns"><span>معاينة الشاشة</span><span class="solid">+ عنصر جديد</span></div>
+            </div>
+            <div class="dm-stats">
+              <div><small>عناصر اليوم</small><b>7</b></div>
+              <div><small>بانتظار الاعتماد</small><b>2</b></div>
+              <div><small>مجدول هذا الأسبوع</small><b>4</b></div>
+              <div><small>مدة الدوران</small><b>2:15</b></div>
+            </div>
+            <div class="dm-list">
+              <div class="dm-row">
+                <span class="dm-type">خبر</span>
+                <span class="dm-txt">مزاد مصايف الطائف · اكتمل بيع الوحدات</span>
+                <span class="st st-published">منشور</span>
+              </div>
+              <div class="dm-row">
+                <span class="dm-type">موظف</span>
+                <span class="dm-txt">سارة العتيبي · البيع المباشر</span>
+                <span class="st st-published">منشور</span>
+              </div>
+              <div class="dm-row">
+                <span class="dm-type">خبر</span>
+                <span class="dm-txt">تحديث أسعار التمويل العقاري</span>
+                <span class="st st-pending">بانتظار الموافقة</span>
+              </div>
+              <div class="dm-row">
+                <span class="dm-type">مشروع</span>
+                <span class="dm-txt">افتتاح معرض الرياض · الأربعاء</span>
+                <span class="st st-scheduled">مجدول</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="dash-note">
+          لوحة التحكم نفسها: نظرة عامة، المحتوى، جدول الأسبوع، الشاشات والمدة، المبيعات، وضع الضيوف، المستخدمون، والسجل.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== الأدوار ===================== -->
+  <section class="section section-alt" id="roles">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">الصلاحيات</p>
+        <h2>كل واحد يشوف اللي يخصه</h2>
+        <p class="sec-lead">ثلاثة أدوار، وكل دور يفتح الشاشات اللي يحتاجها فقط.</p>
+      </header>
+      <div class="roles">
+        <article class="role reveal">
+          <h3>أدمن</h3>
+          <p class="role-sub">الاعتماد والنشر</p>
+          <ul>
+            <li>يعتمد ويجدول وينشر</li>
+            <li>يُدخل أرقام المبيعات</li>
+            <li>يشغّل وضع الضيوف</li>
+            <li>يضيف المستخدمين ويعدّل صلاحياتهم</li>
+          </ul>
+        </article>
+        <article class="role reveal">
+          <h3>محرر</h3>
+          <p class="role-sub">المحتوى</p>
+          <ul>
+            <li>يكتب البنود ويحدّد مدتها</li>
+            <li>يرسلها للاعتماد</li>
+            <li>يعدّل مسوداته</li>
+            <li>لا يعتمد ولا ينشر</li>
+          </ul>
+        </article>
+        <article class="role reveal">
+          <h3>مشاهد</h3>
+          <p class="role-sub">القراءة فقط</p>
+          <ul>
+            <li>يقرأ اللوحة وجدول الأسبوع</li>
+            <li>يطّلع على السجل</li>
+            <li>لا يعدّل شيئًا</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== وضع الضيوف ===================== -->
+  <section class="guest-band" id="guest">
+    <div class="wrap guest-in">
+      <div class="guest-copy reveal">
+        <p class="eyebrow light">وضع الضيوف</p>
+        <h2>زر واحد يخفي الأرقام</h2>
+        <p>
+          عند دخول زائر إلى المقر، اضغط الزر فتختفي أرقام المبيعات وتظهر رسالة ترحيب.
+          اضغطه مرة أخرى لتعود الأرقام. جربه هنا:
+        </p>
+        <button class="switch" id="guestBtn" role="switch" aria-checked="false">
+          <span class="knob" aria-hidden="true"></span>
+          <span class="sw-txt">وضع الضيوف</span>
+        </button>
+      </div>
+
+      <div class="guest-demo reveal" id="guestDemo">
+        <div class="gd-head">
+          <span>مؤشرات المبيعات</span>
+          <small>اليوم</small>
+        </div>
+        <div class="gd-tiles">
+          <div><span>البيع المباشر</span><b class="n">12</b><b class="h">•••</b></div>
+          <div><span>التمويل</span><b class="n">8</b><b class="h">•••</b></div>
+          <div><span>المزادات</span><b class="n">3</b><b class="h">•••</b></div>
+        </div>
+        <div class="gd-hello">
+          <b>أهلًا بكم في منصات</b>
+          <span>نشارك أرقامنا مع فريقنا، ويسعدنا وجودكم معنا اليوم.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="cta">
+    <div class="wrap cta-in">
+      <div class="reveal">
+        <h2>جاهزة للتجربة الآن</h2>
+        <p>افتح اللوحة، اكتب بندًا، اعتمده، وشاهده يظهر على الشاشة.</p>
+      </div>
+      <div class="cta-actions reveal">
+        <a class="btn btn-primary btn-lg" href="../panel/#admin">افتح الداشبورد</a>
+        <a class="btn btn-outline btn-lg" href="../panel/">شاهد الشاشة</a>
+      </div>
+    </div>
+    <div class="wrap"><p class="cta-note">النسخة الحالية تجريبية: الحسابات والبيانات تُحفظ في المتصفح، وتحتاج قاعدة بيانات مشتركة لتتحدّث الشاشة من جهاز آخر.</p></div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="logo-white.png" alt="شعار منصات" width="309" height="220">
+      <div>
+        <b>منصات</b>
+        <span>معًا.. نصنع مستقبل العقار</span>
+      </div>
+    </div>
+    <nav class="foot-links" aria-label="روابط">
+      <a href="../panel/">الشاشة</a>
+      <a href="../panel/#admin">لوحة التحكم</a>
+      <a href="../">شاشة المقر</a>
+    </nav>
+    <p class="foot-copy">© 2026 منصات العقارية</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
