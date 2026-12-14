@@ -38,9 +38,20 @@ const CEO = {
 /* الدوران داخل البند الواحد (الأخبار والمشاريع) كل ٨ ثوانٍ */
 const INNER_ROTATE_MS = 8000;
 
+/* صور جاهزة داخل المشروع: كارت الترحيب ومنشور منصات على X.
+   تُعرض كصور بنود، ونصوصها لا تُعاد كتابتها. */
+const WELCOME_IMAGE = 'assets/img/welcome-card.jpg';
+const XP_KEY = 'x-post-2130651015883976934';
+const X_POST_ITEM = {
+  key: XP_KEY,
+  title: 'منشور منصات عن تل الربوة',
+  summary: 'تل الربوة.. قيمة تسكنها، ومستقبل تستثمر فيه.',
+  image: 'assets/img/x-post.jpg'
+};
+
 /* كل الأرقام والنصوص تجريبية */
 const DEFAULTS = {
-  version: 2,
+  version: 3,
   updatedAt: null,
   guest: false,
   demoOverride: true,
@@ -64,6 +75,12 @@ const DEFAULTS = {
       id: 'news', kind: 'news', title: 'أخبار اليوم', visible: true, hideForDate: null, duration: 22, sensitive: false,
       data: {
         items: [
+          {
+            key: XP_KEY,
+            title: 'منشور منصات عن تل الربوة',
+            summary: 'تل الربوة.. قيمة تسكنها، ومستقبل تستثمر فيه.',
+            image: 'assets/img/x-post.jpg'
+          },
           { title: 'عنوان خبر عقاري (تجريبي)', summary: 'ملخص قصير من سطرين يشرح الفكرة الأساسية للخبر، ويُكتب من لوحة التحكم.' },
           { title: 'عنوان خبر ثانٍ (تجريبي)', summary: 'ملخص قصير للخبر الثاني، ويُكتب من لوحة التحكم.' },
           { title: 'عنوان خبر ثالث (تجريبي)', summary: 'ملخص قصير للخبر الثالث، ويُكتب من لوحة التحكم.' }
@@ -89,7 +106,7 @@ const DEFAULTS = {
     { id: 'team', kind: 'team', title: 'الفريق', visible: true, hideForDate: null, duration: 20, sensitive: false, data: { text: 'مبارك لفريق المبيعات تحقيقه أهداف الشهر، وكل الشكر لكل من ساهم في هذا الإنجاز.' } },
     { id: 'ai', kind: 'ai', title: 'Menssat AI', visible: true, hideForDate: null, duration: 20, sensitive: false, data: { text: 'شريكك الذكي في العمل: تقارير أسرع وقرارات أدق.' } },
     { id: 'thanks', kind: 'thanks', title: 'شكرًا لعملائنا', visible: true, hideForDate: null, duration: 15, sensitive: false, data: { text: 'معكم.. نحقق المزيد.' } },
-    { id: 'welcome', kind: 'welcome', title: 'تهنئة وترحيب', visible: true, hideForDate: null, duration: 20, sensitive: false, data: { text: 'نرحّب بالزملاء الجدد في فريق منصات.\nكل عام وزميلتنا بخير بمناسبة عيد ميلادها.' } },
+    { id: 'welcome', kind: 'welcome', title: 'تهنئة وترحيب', visible: true, hideForDate: null, duration: 20, sensitive: false, data: { text: 'نرحّب بالزملاء الجدد في فريق منصات.\nكل عام وزميلتنا بخير بمناسبة عيد ميلادها.', image: WELCOME_IMAGE } },
     { id: 'records', kind: 'records', title: 'إنجازات وأرقام قياسية', visible: true, hideForDate: null, duration: 20, sensitive: true, data: { value: '12', unit: 'صفقة', text: 'أعلى مبيعات يومية هذا الشهر (رقم تجريبي).' } }
   ]
 };
@@ -240,7 +257,14 @@ const Storage = {
   },
 
   async save(state) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      if (err && err.name === 'QuotaExceededError') {
+        throw new Error('مساحة المتصفح امتلأت — استخدمي صورًا أصغر أو احذفي صورة قديمة');
+      }
+      throw err;
+    }
   },
 
   watch(callback) {
@@ -341,6 +365,18 @@ function normalize(raw) {
     if (!ceoSlide.data.eyebrow) ceoSlide.data.eyebrow = CEO.eyebrow;
   }
 
+
+  /* ترقية البيانات المحفوظة قبل نسخة ٣: منشور منصات على X وصورة كارت الترحيب */
+  if ((Number(raw.version) || 0) < 3) {
+    const news = s.slides.find(x => x.kind === 'news');
+    if (news) {
+      const items = Array.isArray(news.data.items) ? news.data.items : (news.data.items = []);
+      if (!items.some(i => i && i.key === XP_KEY)) items.unshift(clone(X_POST_ITEM));
+    }
+    const welcome = s.slides.find(x => x.kind === 'welcome');
+    if (welcome && !welcome.data.image) welcome.data.image = WELCOME_IMAGE;
+  }
+  s.version = 3;
   return s;
 }
 
@@ -434,6 +470,27 @@ function phBlock(cls) {
   );
   box.append(skylineSVG());
   return box;
+}
+
+/* صورة البند: مسار داخل المشروع أو صورة رفعتها الإدارة (data URL) */
+function imgOf(slide) {
+  return slide && slide.data && typeof slide.data.image === 'string' ? slide.data.image : '';
+}
+
+function avatarBlock(cls, src) {
+  if (src) return el('div', { class: 'avatar photo ' + (cls || '') }, el('img', { src: src, alt: '' }));
+  return el('div', { class: 'avatar ' + (cls || '') }, svgIcon('person'), el('span', { class: 'ph', text: 'صورة تجريبية' }));
+}
+
+/* بند يعرض صورته كبيرة بدل النص (كارت الترحيب مثلًا) */
+function imageOnlyBody(src) {
+  return el('div', { class: 's-body' },
+    el('div', { class: 'big-img' }, el('img', { src: src, alt: '' }))
+  );
+}
+
+function sideImageBlock(src) {
+  return el('div', { class: 'side-img' }, el('img', { src: src, alt: '' }));
 }
 
 function kpiBody() {
@@ -583,16 +640,16 @@ function newsBody(slide) {
   items.forEach((_, i) => dots.append(el('i', { class: i === rotIndex(slide) ? 'on' : '' })));
 
   return el('div', { class: 's-body' },
-    el('div', { class: 'news-layout' },
+    el('div', { class: 'news-layout' + (item.summary ? '' : ' solo') },
       el('div', { class: 'news-text' },
         el('h3', { text: item.title || '' }),
-        el('p', { text: item.summary || '' }),
+        item.summary ? el('p', { text: item.summary }) : null,
         el('div', { class: 'news-foot' },
           dots,
           el('span', { class: 'more' }, document.createTextNode('المزيد'), svgIcon('arrow'))
         )
       ),
-      photoBlock('news')
+      photoBlock('news', item.image)
     )
   );
 }
@@ -611,7 +668,7 @@ function projectsBody(slide) {
         el('span', { class: 'chip-link' }, document.createTextNode('اكتشف المشروع'), svgIcon('arrow')),
         dots
       ),
-      photoBlock('building')
+      photoBlock('building', item.image)
     )
   );
 }
@@ -620,7 +677,7 @@ function employeeBody(slide) {
   const d = slide.data || {};
   return el('div', { class: 's-body' },
     el('div', { class: 'emp-layout' },
-      el('div', { class: 'avatar' }, svgIcon('person'), el('span', { class: 'ph', text: 'صورة تجريبية' })),
+      avatarBlock('', d.image),
       el('div', { class: 'emp-info' },
         el('div', { class: 'nm', text: d.name || '' }),
         el('div', { class: 'dp', text: d.dept || '' }),
@@ -649,15 +706,17 @@ function auctionBody(slide) {
 function ceoBody(slide) {
   const d = slide.data || {};
 
+  /* صورة البند (لو رفعتها الإدارة) تسبق الصورة الافتراضية للرئيس */
+  const portraitSrc = d.image || d.photo;
+
   const portrait = el('div', { class: 'ceo-portrait' });
-  if (d.photo) portrait.append(el('img', { src: d.photo, alt: d.by || 'الرئيس التنفيذي', loading: 'eager' }));
+  if (portraitSrc) portrait.append(el('img', { src: portraitSrc, alt: d.by || 'الرئيس التنفيذي', loading: 'eager' }));
   else portrait.append(svgIcon('person'), el('span', { class: 'ph', text: 'صورة الرئيس' }));
 
   const figure = el('div', { class: 'ceo-figure' },
     portrait,
     d.by ? el('div', { class: 'ceo-name', text: d.by }) : null,
-    d.byEn ? el('div', { class: 'ceo-name-en', text: d.byEn }) : null
-  );
+    d.byEn ? el('div', { class: 'ceo-name-en', text: d.byEn }) : null  );
 
   const textCol = el('div', { class: 'ceo-text' });
   if (d.eyebrow) {
@@ -690,7 +749,10 @@ function fitCeoQuote(scope) {
 
 function splitBody(slide, iconName, chipLabel) {
   const d = slide.data || {};
-  const lines = String(d.text || '').split('\n').filter(Boolean);
+  const body = String(d.text || '').trim();
+  /* بند بلا نص وصورته موجودة: الصورة تملأ البند */
+  if (d.image && !body) return imageOnlyBody(d.image);
+  const lines = body.split('\n').filter(Boolean);
 
   const textCol = el('div', { class: 'split-text' });
   lines.forEach((line, i) => {
@@ -701,7 +763,7 @@ function splitBody(slide, iconName, chipLabel) {
   }
 
   return el('div', { class: 's-body' },
-    el('div', { class: 'split-layout' }, textCol, photoBlock(iconName))
+    el('div', { class: 'split-layout' }, textCol, photoBlock(iconName, d.image))
   );
 }
 
@@ -717,18 +779,28 @@ function recordsBody(slide) {
 }
 
 function slideBody(slide) {
+  const img = imgOf(slide);
   switch (slide.kind) {
-    case 'kpi': return kpiBody();
+    case 'kpi': {
+      const body = kpiBody();
+      return img ? el('div', { class: 's-body with-side' }, sideImageBlock(img), body) : body;
+    }
     case 'news': return newsBody(slide);
     case 'projects': return projectsBody(slide);
     case 'employee': return employeeBody(slide);
-    case 'auction': return auctionBody(slide);
+    case 'auction': {
+      const body = auctionBody(slide);
+      return img ? el('div', { class: 's-body with-side' }, sideImageBlock(img), body) : body;
+    }
     case 'ceo': return ceoBody(slide);
     case 'team': return splitBody(slide, 'users', null);
     case 'ai': return splitBody(slide, 'sparkle', 'اكتشف المزيد');
     case 'thanks': return splitBody(slide, 'heart', null);
-    case 'welcome': return splitBody(slide, 'heart', null);
-    case 'records': return recordsBody(slide);
+    case 'welcome': return img ? imageOnlyBody(img) : splitBody(slide, 'heart', null);
+    case 'records': {
+      const body = recordsBody(slide);
+      return img ? el('div', { class: 's-body with-side' }, sideImageBlock(img), body) : body;
+    }
     default: return el('div', { class: 's-body' }, el('div', { class: 'empty-line', text: 'بند بدون محتوى' }));
   }
 }
@@ -996,31 +1068,99 @@ function areaField(label, value, oninput, opts) {
   );
 }
 
+/* ---------- صورة البند: رفع / معاينة / إزالة ---------- */
+
+const IMG_MAX_EDGE = 1200;
+
+function readImageFile(file, done) {
+  if (!file) return;
+  if (!/^image\//.test(file.type || '')) { window.alert('اختاري ملف صورة (JPG أو PNG).'); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, IMG_MAX_EDGE / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      try { done(cv.toDataURL('image/jpeg', 0.82)); }
+      catch (err) { window.alert('تعذّر تجهيز الصورة: ' + err.message); }
+    };
+    img.onerror = () => window.alert('تعذّر قراءة الصورة.');
+    img.src = String(reader.result);
+  };
+  reader.onerror = () => window.alert('تعذّر قراءة الملف.');
+  reader.readAsDataURL(file);
+}
+
+function imageField(label, getSrc, setSrc) {
+  const src = getSrc() || '';
+  const box = el('div', { class: 'img-box' });
+
+  if (src) box.append(el('img', { class: 'img-prev', src: src, alt: '' }));
+  else box.append(el('span', { class: 'img-empty', text: 'بدون صورة' }));
+
+  box.append(el('input', {
+    type: 'file', accept: 'image/*', 'aria-label': label,
+    onchange: e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      readImageFile(file, dataUrl => { setSrc(dataUrl); commit(); buildAdmin(); });
+    }
+  }));
+
+  if (src) {
+    box.append(el('button', {
+      class: 'btn ghost', type: 'button', text: 'إزالة الصورة',
+      onclick: () => { setSrc(''); commit(); buildAdmin(); }
+    }));
+  }
+
+  return el('label', { class: 'f wide img-field' }, document.createTextNode(label), box);
+}
+
 function slideFields(slide) {
   const d = slide.data || (slide.data = {});
   const parts = [];
+  const ownImage = () => imageField('صورة البند', () => d.image, v => { d.image = v; commit(); });
 
   if (slide.kind === 'kpi') {
     parts.push(el('p', { class: 'hint', style: 'margin:0', text: 'أرقام هذا البند تُعدَّل من قسم «مبيعات اليوم» بالأعلى.' }));
+    parts.push(ownImage());
     return parts;
   }
 
   if (slide.kind === 'news' || slide.kind === 'projects') {
+    const isNews = slide.kind === 'news';
     const items = Array.isArray(d.items) ? d.items : (d.items = []);
     const block = el('div', { class: 'sub-block' },
-      el('div', { class: 'sub-title', text: slide.kind === 'news' ? 'عناصر الخبر — تتبدّل داخل البند' : 'المشاريع — تتبدّل داخل البند' })
+      el('div', { class: 'sub-title', text: isNews ? 'عناصر الخبر — تتبدّل داخل البند' : 'المشاريع — تتبدّل داخل البند' })
     );
-    for (let i = 0; i < 3; i++) {
-      if (!items[i]) items[i] = slide.kind === 'news' ? { title: '', summary: '' } : { name: '', note: '' };
-      const item = items[i];
-      if (slide.kind === 'news') {
-        block.append(field('عنوان الخبر ' + (i + 1), item.title, v => { item.title = v; commit(); }));
-        block.append(areaField('ملخص الخبر ' + (i + 1), item.summary, v => { item.summary = v; commit(); }, { wide: true }));
+
+    items.forEach((item, i) => {
+      const card = el('div', { class: 'sub-item' });
+      card.append(el('div', { class: 'sub-head' },
+        el('span', { class: 'sub-num', text: '#' + (i + 1) }),
+        el('span', { class: 'sp' }),
+        el('button', { class: 'btn ghost', type: 'button', text: 'حذف العنصر',
+          onclick: () => { items.splice(i, 1); commit(); buildAdmin(); } })
+      ));
+      if (isNews) {
+        card.append(field('عنوان الخبر ' + (i + 1), item.title, v => { item.title = v; commit(); }));
+        card.append(areaField('ملخص الخبر ' + (i + 1), item.summary, v => { item.summary = v; commit(); }, { wide: true }));
       } else {
-        block.append(field('اسم المشروع ' + (i + 1), item.name, v => { item.name = v; commit(); }));
-        block.append(areaField('سطر المشروع ' + (i + 1), item.note, v => { item.note = v; commit(); }, { wide: true }));
+        card.append(field('اسم المشروع ' + (i + 1), item.name, v => { item.name = v; commit(); }));
+        card.append(areaField('سطر المشروع ' + (i + 1), item.note, v => { item.note = v; commit(); }, { wide: true }));
       }
-    }
+      card.append(imageField('صورة العنصر ' + (i + 1), () => item.image, v => { item.image = v; commit(); }));
+      block.append(card);
+    });
+
+    block.append(el('button', { class: 'btn ghost', type: 'button', text: '+ إضافة عنصر',
+      onclick: () => { items.push(isNews ? { title: '', summary: '' } : { name: '', note: '' }); commit(); buildAdmin(); } }));
+
     parts.push(block);
     return parts;
   }
@@ -1029,18 +1169,21 @@ function slideFields(slide) {
     parts.push(field('اسم الموظف', d.name, v => { d.name = v; commit(); }));
     parts.push(field('القسم', d.dept, v => { d.dept = v; commit(); }));
     parts.push(field('سطر الشكر', d.note, v => { d.note = v; commit(); }, { wide: true }));
+    parts.push(ownImage());
     return parts;
   }
 
   if (slide.kind === 'auction') {
     parts.push(field('اسم المزاد', d.name, v => { d.name = v; commit(); }, { wide: true }));
     parts.push(field('موعد المزاد', d.at, v => { if (v) { d.at = v; commit(); } }, { type: 'datetime-local' }));
+    parts.push(ownImage());
     return parts;
   }
 
   if (slide.kind === 'ceo') {
     parts.push(areaField('النص', d.quote, v => { d.quote = v; commit(); }, { wide: true, rows: 3 }));
     parts.push(field('التوقيع', d.by, v => { d.by = v; commit(); }));
+    parts.push(imageField('صورة الرئيس', () => d.image || d.photo, v => { d.image = v; commit(); }));
     return parts;
   }
 
@@ -1048,10 +1191,19 @@ function slideFields(slide) {
     parts.push(field('الرقم', d.value, v => { d.value = v; commit(); }));
     parts.push(field('الوحدة', d.unit, v => { d.unit = v; commit(); }));
     parts.push(areaField('السطر التوضيحي', d.text, v => { d.text = v; commit(); }, { wide: true }));
+    parts.push(ownImage());
+    return parts;
+  }
+
+  if (slide.kind === 'welcome') {
+    parts.push(areaField('النص', d.text, v => { d.text = v; commit(); }, { wide: true, rows: 3 }));
+    parts.push(ownImage());
+    parts.push(el('p', { class: 'hint', style: 'margin:0', text: 'لو في صورة، الشاشة تعرض الصورة وحدها بدل النص.' }));
     return parts;
   }
 
   parts.push(areaField('النص', d.text, v => { d.text = v; commit(); }, { wide: true, rows: 3 }));
+  parts.push(ownImage());
   return parts;
 }
 
