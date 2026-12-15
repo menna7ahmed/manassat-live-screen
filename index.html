@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/2-style.css?v=16">
+<link rel="stylesheet" href="assets/2-style.css?v=18">
 <style>
 /* ============================================================
    شريط «من نحن» المتحرك — أسفل شاشة منصات الحيّة
@@ -157,6 +157,34 @@
      ============================================================ -->
 <main id="display" class="display">
 
+  <!-- خط أفق الرياض: رسم خطي خفيف جدًا أسفل الخلفية (حركة الصفر: لا يتحرك) -->
+  <svg class="skyline" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 240V196h54v44"/>
+    <path d="M74 240v-26a30 30 0 0 1 60 0v26"/>
+    <path d="M148 240v-96M142 148h12M148 140v-8"/>
+    <path d="M170 240v-58h46v58"/>
+    <path d="M250 240V70h58v170"/>
+    <path d="M266 240V120q13-18 26 0v120"/>
+    <path d="M360 240V150l26-84 26 84v90"/>
+    <path d="M386 66v-16"/>
+    <circle cx="386" cy="44" r="4"/>
+    <path d="M440 240V110h40v130M470 240v-40h10v40"/>
+    <path d="M500 240V140h30v100"/>
+    <path d="M548 240V124h64v116M556 140h48M556 160h48M556 180h48"/>
+    <path d="M630 240V88h34v152M640 100v130M654 100v130"/>
+    <path d="M684 240V150h52v90"/>
+    <path d="M752 240V60h26v180"/>
+    <path d="M765 60V44"/>
+    <path d="M794 240V130h44v110"/>
+    <path d="M856 240V96h36v144M866 108v120M882 108v120"/>
+    <path d="M908 240V160h60v80"/>
+    <path d="M984 240V112h30v128"/>
+    <path d="M1030 240V144h48v96M1040 156h28"/>
+    <path d="M1094 240V120h34v120"/>
+    <path d="M1144 240V170h56v70"/>
+    <path d="M0 240h1200"/>
+  </svg>
+
   <header class="hd">
     <div class="brand">
       <span class="logo"><img src="assets/logo-white.png" alt="شعار منصات"></span>
@@ -169,6 +197,7 @@
       </div>
       <div class="when-row">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <i class="live-dot" aria-hidden="true"></i>
         <b id="clockTime">--:--</b>
         <small>بتوقيت السعودية</small>
       </div>
@@ -217,7 +246,7 @@
      ============================================================ -->
 <main id="admin" class="admin" hidden></main>
 
-<script src="assets/3-app.js?v=19"></script>
+<script src="assets/3-app.js?v=21"></script>
 
 <script>
 /* شريط «من نحن»: نكرر المحتوى مرتين لحركة متصلة، والسرعة ثابتة بالبكسل */
