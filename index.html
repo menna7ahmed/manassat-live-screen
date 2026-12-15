@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/2-style.css?v=30">
+<link rel="stylesheet" href="assets/2-style.css?v=32">
 <style>
 /* ============================================================
    شريط «من نحن» المتحرك — أسفل شاشة منصات الحيّة
@@ -147,6 +147,56 @@
   .hd .tagline { order: 2; }
   .hd .when { order: 3; }
 }
+/* ============================================================
+   شريط البيانات أسفل الشاشة — بنفس لغة بطاقات لوحة الأرقام:
+   بلاطة بيضاء، تسمية صغيرة رمادية، رقم كحلي كبير،
+   وقسم اليوم بإطار ذهبي (طلب منّة: بشكل اللوحة اللي بعتتها)
+   ============================================================ */
+.about-strip .about-marquee { padding-block: 6px; }
+
+.about-strip .about-item,
+.about-strip .about-seq .about-item {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  padding: clamp(4px, .55vh, 9px) clamp(9px, .8vw, 18px);
+  background: #FFFFFF;
+  border-radius: clamp(8px, .8vw, 15px);
+  box-shadow: 0 6px 18px rgba(3, 12, 36, 0.30);
+  border-top: clamp(2px, .22vw, 5px) solid #17C3B2;
+  line-height: 1.2;
+}
+
+.about-strip .about-item b,
+.about-strip .about-seq .about-item b {
+  font-size: clamp(9px, .8vw, 15px);
+  color: #5B6B8C;
+  font-weight: 700;
+}
+
+.about-strip .about-item .num {
+  font-size: clamp(13px, 1.3vw, 26px);
+  color: #0A2A7F;
+  font-weight: 800;
+}
+
+.about-strip .about-item:last-child,
+.about-strip .about-seq .about-item:last-child {
+  border-top-color: #F5B301;
+  box-shadow: 0 6px 18px rgba(245, 179, 1, 0.35);
+}
+
+.about-strip .about-dot { opacity: .55; }
+
+/* الشاشة العريضة: الشريط أعلى شوية عشان البلاطات تبان كاملة */
+@media (min-width: 861px) {
+  .about-strip { --strip-h: clamp(78px, 9.8vh, 118px); }
+  .about-strip .about-item { padding: clamp(4px, .45vh, 7px) clamp(9px, .75vw, 16px); }
+  .about-strip .about-item .num { font-size: clamp(14px, 1.05vw, 21px); }
+  .about-strip .about-item b { font-size: clamp(10px, .66vw, 13px); }
+}
+
 </style>
 </head>
 <body>
@@ -213,26 +263,14 @@
     <article class="slide-card" id="slide"></article>
   </section>
 
-  <!-- شريط «من نحن» المتحرك: سطر واحد هادي أسفل الشاشة -->
-  <footer class="about-strip" id="aboutStrip" aria-label="عن منصات">
+  <!-- شريط أرقام اليوم المتحرك: أرقام لوحة الأرقام في سطر واحد أسفل الشاشة -->
+  <footer class="about-strip" id="aboutStrip" aria-label="أرقام اليوم">
     <span class="about-label">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.6"/></svg>
-      من نحن
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+      أرقام اليوم
     </span>
     <div class="about-marquee">
-      <div class="about-track" id="aboutTrack">
-        <div class="about-seq">
-          <span class="about-item"><b>شركة منصات العقارية</b> — مستقبل الخدمات العقارية</span>
-          <span class="about-dot"></span>
-          <span class="about-item">شركة سعودية متخصصة في تقديم خدمات وحلول عقارية متكاملة</span>
-          <span class="about-dot"></span>
-          <span class="about-item">خدماتنا: التسويق العقاري · الدراسات العقارية · إدارة الأملاك · التقييم العقاري</span>
-          <span class="about-dot"></span>
-          <span class="about-item">فروعنا: الرياض · الدمام · جدة</span>
-          <span class="about-dot"></span>
-          <span class="about-item">معًا.. نصنع مستقبل العقار</span>
-        </div>
-      </div>
+      <div class="about-track" id="aboutTrack"><div class="about-seq"></div></div>
     </div>
   </footer>
 
@@ -251,28 +289,8 @@
      ============================================================ -->
 <main id="admin" class="admin" hidden></main>
 
-<script src="assets/3-app.js?v=26"></script>
+<script src="assets/3-app.js?v=27"></script>
 
-<script>
-/* شريط «من نحن»: نكرر المحتوى مرتين لحركة متصلة، والسرعة ثابتة بالبكسل */
-(function () {
-  var track = document.getElementById('aboutTrack');
-  if (!track) return;
-  var seq = track.querySelector('.about-seq');
-  if (!seq) return;
-  var copy = seq.cloneNode(true);
-  copy.setAttribute('aria-hidden', 'true');
-  track.appendChild(copy);
-  function setSpeed() {
-    var half = seq.getBoundingClientRect().width || 1;
-    var speed = Math.max(38, Math.min(70, half / 90));
-    track.style.setProperty('--about-duration', (half / speed).toFixed(1) + 's');
-  }
-  setSpeed();
-  window.addEventListener('resize', setSpeed);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setSpeed);
-})();
-</script>
 
 </body>
 </html>
