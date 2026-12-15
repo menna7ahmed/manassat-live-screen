@@ -256,7 +256,8 @@ const DEFAULTS = {
           { text: 'بدأ تطبيق نظام تملّك غير السعوديين للعقار في المملكة، ويفتح فرصًا استثمارية جديدة.', source: 'مدونة منصات · 29 يونيو 2026' }
         ]
       }
-    }
+    },
+    { id: 'occasion', kind: 'occasion', title: 'مناسبة اليوم', visible: true, hideForDate: null, duration: 6, sensitive: false, data: {} }
   ]
 };
 
@@ -320,7 +321,7 @@ const SLIDE_ICON = {
   thanks: 'heart', welcome: 'heart', records: 'trophy',
   numbers: 'chart', branches: 'building', services: 'briefcase',
   licenses: 'star', profile: 'image', vision: 'sparkle', fact: 'bulb',
-  dashboard: 'chart'
+  dashboard: 'chart', occasion: 'sparkle'
 };
 
 /* حقول عناصر البطاقات الجديدة داخل لوحة التحكم */
@@ -652,7 +653,13 @@ const view = {
 
 function activeSlides() {
   const today = todayKey();
-  return state.slides.filter(s => s.visible && s.hideForDate !== today && !(state.guest && s.sensitive));
+  return state.slides.filter(s => {
+    if (!s.visible || s.hideForDate === today) return false;
+    if (state.guest && s.sensitive) return false;
+    /* بطاقة المناسبة تظهر في يومها بس، وتبقى بره الدوران باقي الأيام */
+    if (s.kind === 'occasion' && !occasionToday(s)) return false;
+    return true;
+  });
 }
 
 function currentSlide() {
@@ -1165,6 +1172,88 @@ function dashboardBody() {
   );
 }
 
+/* ---------- بطاقة المناسبة: تظهر في يومها بس ---------- */
+
+/* التواريخ الميلادية ثابتة، والأعياد بالتقويم الهجري (أم القرى) */
+const OCCASIONS = [
+  {
+    id: 'founding',
+    name: 'يوم التأسيس',
+    line: 'نعتز بجذور الوطن ومسيرته',
+    dateLabel: '22 فبراير',
+    match: g => g.month === 2 && g.day === 22
+  },
+  {
+    id: 'national',
+    name: 'اليوم الوطني السعودي',
+    line: 'نحتفل معًا بيوم الوطن',
+    dateLabel: '23 سبتمبر',
+    match: g => g.month === 9 && g.day === 23
+  },
+  {
+    id: 'fitr',
+    name: 'عيد الفطر المبارك',
+    line: 'كل عام وأنتم بخير',
+    dateLabel: '١ شوال',
+    match: (g, h) => h.month === 10 && h.day === 1
+  },
+  {
+    id: 'adha',
+    name: 'عيد الأضحى المبارك',
+    line: 'كل عام وأنتم بخير',
+    dateLabel: '١٠ ذو الحجة',
+    match: (g, h) => h.month === 12 && h.day === 10
+  }
+];
+
+function riyadhGregorianParts(now) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: WORK.timeZone, year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(now || new Date());
+  const out = {};
+  parts.forEach(p => { out[p.type] = Number(p.value); });
+  return { year: out.year, month: out.month, day: out.day };
+}
+
+function riyadhHijriParts(now) {
+  try {
+    const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {
+      timeZone: WORK.timeZone, day: 'numeric', month: 'numeric', year: 'numeric'
+    }).formatToParts(now || new Date());
+    const out = {};
+    parts.forEach(p => { if (p.type !== 'literal') out[p.type] = Number(p.value); });
+    return { year: out.year, month: out.month, day: out.day };
+  } catch (err) { return { year: 0, month: 0, day: 0 }; }
+}
+
+/* المناسبة النهارده، أو null لو يوم عادي */
+function occasionToday(slide) {
+  const force = slide && slide.data && slide.data.force;
+  if (force && force !== 'auto') {
+    const picked = OCCASIONS.find(o => o.id === force);
+    if (picked) return picked;
+  }
+  const now = new Date();
+  const g = riyadhGregorianParts(now);
+  const h = riyadhHijriParts(now);
+  return OCCASIONS.find(o => o.match(g, h)) || null;
+}
+
+function occasionBody(slide) {
+  const occ = occasionToday(slide);
+  if (!occ) return el('div', { class: 's-body' }, el('div', { class: 'empty-line', text: 'لا توجد مناسبة اليوم' }));
+
+  return el('div', { class: 's-body' },
+    el('div', { class: 'occ-card' },
+      el('div', { class: 'occ-mark' }, svgIcon('sparkle')),
+      el('div', { class: 'occ-name', text: occ.name }),
+      el('div', { class: 'occ-date', text: occ.dateLabel }),
+      el('div', { class: 'occ-line', text: occ.line }),
+      el('div', { class: 'occ-brand', text: 'منصات العقارية' })
+    )
+  );
+}
+
 function slideBody(slide, index) {
   const img = imgOf(slide);
   switch (slide.kind) {
@@ -1190,6 +1279,7 @@ function slideBody(slide, index) {
       return img ? el('div', { class: 's-body with-side' }, sideImageBlock(img), body) : body;
     }
     case 'dashboard': return dashboardBody();
+    case 'occasion': return occasionBody(slide);
     case 'numbers': return statsBody(slide);
     case 'branches': return branchesBody(slide);
     case 'services': return servicesBody(slide);
@@ -1680,6 +1770,23 @@ function slideFields(slide) {
     const i = Number(d.index) || 0;
     const dept = state.sales.departments[i] || {};
     parts.push(el('p', { class: 'hint', style: 'margin:0', text: 'بند القسم «' + (dept.name || '') + '»: الاسم والرقم والوحدة تُعدَّل من قسم «مبيعات اليوم» بالأعلى.' }));
+    return parts;
+  }
+
+  if (slide.kind === 'occasion') {
+    const current = (d.force && d.force !== 'auto') ? d.force : 'auto';
+    const select = el('select', {
+      onchange: e => { d.force = e.target.value; commit(); }
+    });
+    [['auto', 'تلقائي — تظهر في يوم المناسبة بس'],
+     ['founding', 'معاينة: يوم التأسيس'],
+     ['national', 'معاينة: اليوم الوطني'],
+     ['fitr', 'معاينة: عيد الفطر'],
+     ['adha', 'معاينة: عيد الأضحى']].forEach(([value, label]) => {
+      select.append(el('option', { value: value, text: label, selected: value === current }));
+    });
+    parts.push(el('label', { class: 'f wide' }, document.createTextNode('حالة البطاقة'), select));
+    parts.push(el('p', { class: 'hint', style: 'margin:0', text: 'على «تلقائي» البطاقة تظهر في يومها فقط: 22 فبراير (يوم التأسيس)، 23 سبتمبر (اليوم الوطني)، 1 شوال (الفطر)، 10 ذو الحجة (الأضحى). باقي الأيام ما تدخلش الدوران خالص. وضع المعاينة يخليها تظهر النهارده للتجربة.' }));
     return parts;
   }
 
