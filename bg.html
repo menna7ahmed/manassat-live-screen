@@ -148,8 +148,73 @@
   .hd .when { order: 3; }
 }
 /* ============================================================
-   نسخة الخلفية الجديدة: صورة منّة كخلفية للشاشة، والبطاقات شفافة
-   عشان الصورة تبان من وراها، مع الحفاظ على قراءة النصوص.
+   تنبيه الصلاة: كارت يطلع لحطة دخول الوقت ويختفي لوحده
+   ============================================================ */
+.prayer-alarm {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: rgba(4, 12, 32, 0.62);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.prayer-alarm.on { opacity: 1; }
+
+.prayer-alarm .pa-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1vh, 16px);
+  padding: clamp(26px, 4.4vh, 64px) clamp(34px, 5vw, 96px);
+  border-radius: clamp(18px, 1.8vw, 34px);
+  background: linear-gradient(165deg, #0B2E86 0%, #0A2A7F 55%, #071C4E 100%);
+  border: 1px solid rgba(23, 195, 178, 0.55);
+  border-bottom: clamp(4px, 0.4vw, 8px) solid #F5B301;
+  box-shadow: 0 26px 70px rgba(2, 8, 24, 0.65);
+  color: #EAF1FF;
+  text-align: center;
+  transform: translateY(10px) scale(0.985);
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.prayer-alarm.on .pa-inner { transform: none; }
+
+.prayer-alarm .pa-icon svg {
+  width: clamp(30px, 3.4vw, 58px);
+  height: clamp(30px, 3.4vw, 58px);
+  stroke: #7FE7DA;
+  fill: none;
+  stroke-width: 1.6;
+}
+.prayer-alarm .pa-cap {
+  font-size: clamp(13px, 1.25vw, 26px);
+  font-weight: 700;
+  color: #9FD9D2;
+}
+.prayer-alarm .pa-name {
+  font-size: clamp(34px, 4.4vw, 96px);
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+.prayer-alarm .pa-meta {
+  font-size: clamp(13px, 1.15vw, 24px);
+  font-weight: 700;
+  color: #FFD75E;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 860px) {
+  .prayer-alarm .pa-inner { padding: 22px 26px; gap: 6px; }
+  .prayer-alarm .pa-name { font-size: 40px; }
+}
+
+/* ============================================================
+   نسخة الخلفية الجديدة: صورة منّة كخلفية، والبطاقات شفافة.
    ============================================================ */
 :root {
   --card: rgba(255, 255, 255, 0.62);
@@ -175,7 +240,6 @@
   box-shadow: none;
 }
 
-/* البطاقات شفافة (مربعات شفافة) والصورة تبان من وراها */
 .dash-hero,
 .dash-target,
 .dash-dept,
@@ -197,11 +261,9 @@
   border: 1px solid rgba(255, 255, 255, 0.55);
 }
 
-/* حدود داخلية كانت بتفصل الرقم عن الحلقة */
 .dash-hero { border-bottom-color: rgba(23, 195, 178, 0.85); }
 
 @media (max-width: 860px) {
-  /* على الهاتف الصورة أعرض من الشاشة: نثبّت الأبراج على الشمال بدل قصّها في النص */
   .display { background-position: center center, 26% center; }
 }
 
@@ -266,6 +328,9 @@
       <div class="when-row prayer-row" id="prayerRow"></div>
     </div>
   </header>
+
+  <!-- تنبيه الصلاة: يظهر لوحده لحطة دخول وقت الصلاة ثم يختفي -->
+  <div class="prayer-alarm" id="prayerAlarm" hidden aria-live="polite"></div>
 
   <section class="stage">
     <article class="slide-card" id="slide"></article>
