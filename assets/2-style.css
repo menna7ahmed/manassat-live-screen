@@ -2742,21 +2742,10 @@ html.no-motion .slide-card.in { animation-duration: 0.01s; }
 }
 
 @media (max-width: 860px) {
-  /* على الهاتف: سطر واحد ثابت يظهر كامل بدل الشريط المتحرك المقطوع */
-  .about-strip { --strip-h: auto; padding: 8px 12px; align-items: center; }
-  .about-strip .about-track { animation: none !important; transform: none !important; width: 100%; }
-  .about-strip .about-track > .about-seq + .about-seq { display: none; }
-  .about-strip .about-seq { display: block; width: 100%; }
-  .about-strip .about-seq .about-item { display: none; }
-  .about-strip .about-seq .about-item:first-child {
-    display: inline;
-    padding: 0;
-    white-space: normal;
-    font-size: clamp(12px, 3.3vw, 15px);
-    line-height: 1.35;
-  }
-  .about-strip .about-dot { display: none; }
-  .about-strip .about-label { font-size: clamp(11px, 3.1vw, 14px); padding: 0.32em 0.7em; }
+  /* على الهاتف: الشريط يتحرك زي الشاشة الكبيرة، من غير قصّ ولا دخول تحت الزر */
+  .about-strip { padding: 0 10px; gap: 8px; }
+  .about-strip .about-label { font-size: clamp(11px, 3vw, 14px); padding: 0.3em 0.65em; }
+  .about-strip .about-item { font-size: clamp(12px, 3.2vw, 15px); padding: 0 0.9em; }
 
   /* الأرقام: كل صف يمتلئ بالرقم بدل فراغ أبيض تحته */
   .stat-tile { padding: 0 clamp(12px, 4vw, 18px); }
@@ -2772,4 +2761,137 @@ html.no-motion .slide-card.in { animation-duration: 0.01s; }
   .dash-hero { padding: 10px; }
   .dash-amount b { font-size: clamp(40px, 12.5vw, 62px); }
   .dash-target { padding: 10px; }
+}
+
+
+/* ============================================================
+   الهاتف: خلفية ساكنة (الحركة للشاشة الكبيرة فقط) + شريط متحرك
+   ============================================================ */
+
+@media (max-width: 860px) {
+  .display::before,
+  .skyline,
+  .slide-card::after,
+  .live-dot {
+    animation: none !important;
+  }
+  .slide-card.in { animation: none; }
+
+  /* الشريط المتحرك: النص يبدأ بعد الزر، وما يدخلش تحته ولا يتلاشى */
+  .about-strip .about-label { position: relative; z-index: 3; }
+  .about-strip .about-marquee {
+    position: relative;
+    z-index: 2;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    overflow: hidden;
+  }
+  .about-strip .about-track {
+    animation: about-scroll var(--about-duration, 60s) linear infinite !important;
+    transform: none !important;
+    width: max-content !important;
+  }
+  .about-strip .about-seq { display: flex !important; width: auto !important; }
+  .about-strip .about-track > .about-seq + .about-seq { display: flex !important; }
+  .about-strip .about-seq .about-item {
+    display: inline-flex !important;
+    white-space: nowrap !important;
+    font-size: clamp(12px, 3.2vw, 15px);
+    padding: 0 0.9em;
+  }
+  .about-strip .about-seq .about-item:first-child { white-space: nowrap !important; }
+  .about-strip .about-dot { display: inline-block !important; font-size: 12px; }
+}
+
+/* مواقيت الصلاة جنب الساعة */
+.prayer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: clamp(4px, 0.5vw, 10px);
+  margin-top: 2px;
+}
+
+.prayer-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  padding: 0.18em 0.6em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(127, 231, 218, 0.35);
+  color: #DCE7FF;
+  font-size: clamp(9px, 0.78vw, 15px);
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+.prayer-chip b { color: #FFFFFF; font-weight: 800; }
+.prayer-chip span { color: #9FD9D2; font-weight: 700; }
+.prayer-chip em { font-style: normal; color: #FFD75E; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  .prayer-row { justify-content: flex-start; gap: 4px; margin-top: 1px; }
+  .prayer-chip { font-size: 9px; padding: 0.12em 0.45em; gap: 0.3em; }
+}
+
+
+/* ============================================================
+   الخلفية المعتمدة (اختيار منّة): أقواس منصات + أفق ذهبي
+   الحركة للشاشة الكبيرة فقط، والأقواس خلف البطاقات تمامًا
+   ============================================================ */
+
+.display {
+  background: linear-gradient(160deg, #0B2E86 0%, #061A44 58%, #030E26 100%);
+}
+
+.display::before {
+  background: radial-gradient(72% 62% at 50% 116%, rgba(23, 195, 178, 0.20), rgba(23, 195, 178, 0) 64%);
+  animation-duration: 84s;
+}
+
+.skyline { opacity: 0.09; height: clamp(80px, 21vh, 220px); }
+
+.bg-arch {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-arch i {
+  position: absolute;
+  left: 50%;
+  bottom: -6vh;
+  transform: translateX(-50%);
+  border: 2px solid rgba(23, 195, 178, 0.16);
+  border-bottom: none;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.bg-arch i:nth-child(1) { width: 64vw; height: 52vh; }
+.bg-arch i:nth-child(2) { width: 44vw; height: 36vh; border-color: rgba(127, 231, 218, 0.13); }
+.bg-arch i:nth-child(3) { width: 26vw; height: 22vh; border-color: rgba(245, 179, 1, 0.12); }
+
+.bg-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18vh;
+  height: 1px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(245, 179, 1, 0.22), transparent);
+}
+
+/* البطاقات والترويسة والشريط فوق الخلفية دايمًا */
+.hd, .stage, .about-strip { position: relative; z-index: 2; }
+
+@media (max-width: 860px) {
+  .bg-arch i:nth-child(1) { width: 130vw; height: 40vh; }
+  .bg-arch i:nth-child(2) { width: 96vw; height: 28vh; }
+  .bg-arch i:nth-child(3) { width: 62vw; height: 17vh; }
+  .bg-horizon { bottom: 14vh; }
 }
