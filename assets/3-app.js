@@ -1528,6 +1528,11 @@ async function boot() {
 
   const saved = await Storage.load();
   state = normalize(saved || DEFAULTS);
+  /* إذا كانت النسخة المحفوظة قديمة، تُحفظ النتيجة المرقّاة مرة واحدة.
+     لا تصفير ولا حذف: نفس البنود والإعدادات، مع البطاقتين المعتمدتين. */
+  if (saved && Number(saved.version || 0) !== state.version) {
+    try { await Storage.save(state); } catch (err) { /* التخزين لا يمنع تشغيل الشاشة */ }
+  }
 
   window.addEventListener('hashchange', route);
   Storage.watch(raw => applyRemote(raw));
