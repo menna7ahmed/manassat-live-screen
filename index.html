@@ -11,6 +11,131 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/2-style.css?v=12">
+<style>
+/* ============================================================
+   شريط «من نحن» المتحرك — أسفل شاشة منصات الحيّة
+   شريط هادي، سطر واحد، يتحرك ببطء من الشمال لليمين (اتجاه القراءة العربي)
+   ============================================================ */
+
+.about-strip {
+  --strip-h: clamp(56px, 6.4vh, 92px);
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 20px);
+  height: var(--strip-h);
+  padding: 0 clamp(14px, 1.6vw, 30px);
+  background: linear-gradient(90deg, #071F55 0%, #0A2A7F 55%, #071F55 100%);
+  border-top: 1px solid rgba(23, 195, 178, 0.38);
+  box-shadow: 0 -8px 24px rgba(3, 12, 36, 0.45);
+  color: #EAF1FF;
+  overflow: hidden;
+  position: relative;
+  z-index: 5;
+}
+
+.about-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  background: radial-gradient(60% 120% at 0% 50%, rgba(23, 195, 178, 0.10), transparent 70%);
+  pointer-events: none;
+}
+
+.about-strip .about-label {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.42em 0.9em;
+  border-radius: 999px;
+  background: rgba(23, 195, 178, 0.14);
+  border: 1px solid rgba(23, 195, 178, 0.48);
+  color: #7FE7DA;
+  font-weight: 800;
+  font-size: clamp(14px, 1.1vw, 24px);
+  line-height: 1;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.about-strip .about-label svg {
+  width: 1.15em;
+  height: 1.15em;
+  stroke-width: 2;
+}
+
+.about-strip .about-marquee {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+}
+
+.about-strip .about-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: about-scroll var(--about-duration, 60s) linear infinite;
+}
+
+.about-strip .about-seq {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.about-strip .about-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.42em;
+  padding: 0 1.15em;
+  font-size: clamp(16px, 1.35vw, 30px);
+  font-weight: 500;
+  color: #DCE7FF;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+
+.about-strip .about-item b {
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.about-strip .about-item .num {
+  font-weight: 800;
+  color: #7FE7DA;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.about-strip .about-dot {
+  flex: none;
+  width: 0.42em;
+  height: 0.42em;
+  font-size: clamp(16px, 1.35vw, 30px);
+  border-radius: 2px;
+  background: #17C3B2;
+  transform: rotate(45deg);
+  opacity: 0.75;
+}
+
+/* حركة يمينية: النص يدخل من اليسار ويمشي لليمين، فأول الجملة يظهر أولًا */
+@keyframes about-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(50%); }
+}
+
+/* احترام تفضيل تقليل الحركة: يبقى الشريط ثابتًا ويظهر أول بند فقط */
+@media (prefers-reduced-motion: reduce) {
+  .about-strip .about-track { animation: none; transform: translateX(0); }
+}
+
+/* وضع الضيف: الشريط يفضل ظاهر (معلومة تعريفية، مش بيانات مبيعات) */
+
+</style>
 </head>
 <body>
 
@@ -42,6 +167,28 @@
     <article class="slide-card" id="slide"></article>
   </section>
 
+  <!-- شريط «من نحن» المتحرك: سطر واحد هادي أسفل الشاشة -->
+  <footer class="about-strip" id="aboutStrip" aria-label="عن منصات">
+    <span class="about-label">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.6"/></svg>
+      من نحن
+    </span>
+    <div class="about-marquee">
+      <div class="about-track" id="aboutTrack">
+        <div class="about-seq">
+          <span class="about-item"><b>شركة منصات العقارية</b> — مستقبل الخدمات العقارية</span>
+          <span class="about-dot"></span>
+          <span class="about-item">شركة سعودية متخصصة في تقديم خدمات وحلول عقارية متكاملة</span>
+          <span class="about-dot"></span>
+          <span class="about-item">خدماتنا: التسويق العقاري · الدراسات العقارية · إدارة الأملاك · التقييم العقاري</span>
+          <span class="about-dot"></span>
+          <span class="about-item">فروعنا: الرياض · الدمام · جدة</span>
+          <span class="about-dot"></span>
+          <span class="about-item">معًا.. نصنع مستقبل العقار</span>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <div class="offscreen" id="offHours" hidden>
     <div>
@@ -59,5 +206,27 @@
 <main id="admin" class="admin" hidden></main>
 
 <script src="assets/3-app.js?v=12"></script>
+
+<script>
+/* شريط «من نحن»: نكرر المحتوى مرتين لحركة متصلة، والسرعة ثابتة بالبكسل */
+(function () {
+  var track = document.getElementById('aboutTrack');
+  if (!track) return;
+  var seq = track.querySelector('.about-seq');
+  if (!seq) return;
+  var copy = seq.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  track.appendChild(copy);
+  function setSpeed() {
+    var half = seq.getBoundingClientRect().width || 1;
+    var speed = Math.max(38, Math.min(70, half / 90));
+    track.style.setProperty('--about-duration', (half / speed).toFixed(1) + 's');
+  }
+  setSpeed();
+  window.addEventListener('resize', setSpeed);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setSpeed);
+})();
+</script>
+
 </body>
 </html>
