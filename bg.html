@@ -385,6 +385,19 @@
 .market-card.market-embed { padding: clamp(8px, 1.2vh, 18px); gap: clamp(6px, .9vh, 12px); }
 .market-card.market-embed .market-frame { width: 100%; }
 
+
+/* إصلاح رسم الكيو آر: الـpath بيورث stroke من الثيم فبيتحول لمربع مليان */
+.qr-code path { stroke: none !important; stroke-width: 0 !important; fill: #0A2A7F !important; }
+.svc-qr-wrap .qr-code { width: clamp(84px, 7.4vw, 152px); }
+.proj-qr .qr-code { width: clamp(120px, 10vw, 240px); }
+.market-qr-code, .market-fallback-code { width: clamp(110px, 8.6vw, 200px); }
+
+
+.qr-code { image-rendering: pixelated; }
+.svc-qr-wrap .qr-code { width: clamp(96px, 8.6vw, 176px); }
+.proj-qr .qr-code { width: clamp(140px, 12vw, 264px); }
+.market-qr-code, .market-fallback-code { width: clamp(120px, 10vw, 220px); }
+
 /* ============================================================
    نسخة الخلفية الجديدة: صورة منّة كخلفية، والبطاقات شفافة.
    ============================================================ */
@@ -546,7 +559,7 @@
      ============================================================ -->
 <main id="admin" class="admin" hidden></main>
 
-<script src="assets/3-app.js?v=30"></script>
+<script src="assets/3-app.js?v=31"></script>
 
 <script>
 (function () {
