@@ -65,6 +65,11 @@ const X_POST_ITEM = APPROVED_NEWS[0];
 
 /* نصوص أخبار البداية كما كانت في الحالة الافتراضية. تُستخدم لتمييز البند
    الذي لم يعدّله أحد، حتى لا يُحذف أي بند كتبه المستخدم. */
+/* عناوين مشحونة سابقًا لبطاقة X: تُصحَّح إلى العنوان المعتمد، وأي عنوان
+   كتبه المستخدم يبقى كما هو. */
+const SHIPPED_X_TITLES = ['منشور منصات عن تل الربوة', 'منصات على X: تل الربوة'];
+const SHIPPED_X_SUMMARIES = ['تل الربوة.. قيمة تسكنها، ومستقبل تستثمر فيه.'];
+
 const LEGACY_NEWS = [
   { title: 'عنوان خبر عقاري (تجريبي)', summary: 'ملخص قصير من سطرين يشرح الفكرة الأساسية للخبر، ويُكتب من لوحة التحكم.' },
   { title: 'عنوان خبر ثانٍ (تجريبي)', summary: 'ملخص قصير للخبر الثاني، ويُكتب من لوحة التحكم.' },
@@ -73,7 +78,7 @@ const LEGACY_NEWS = [
 
 /* كل الأرقام والنصوص تجريبية */
 const DEFAULTS = {
-  version: 5,
+  version: 6,
   updatedAt: null,
   guest: false,
   demoOverride: true,
@@ -435,6 +440,12 @@ function normalize(raw) {
     APPROVED_NEWS.forEach(a => {
       const same = kept.find(it => it && it.key === a.key);
       if (same) {
+        if (a.key === XP_KEY) {
+          const t = String(same.title || '').trim();
+          const m = String(same.summary || '').trim();
+          if (!t || SHIPPED_X_TITLES.indexOf(t) !== -1) same.title = a.title;
+          if (!m || SHIPPED_X_SUMMARIES.indexOf(m) !== -1) same.summary = a.summary;
+        }
         if (!same.source) same.source = a.source;
         if (!same.link) same.link = a.link;
         if (!same.image) same.image = a.image;
@@ -449,7 +460,7 @@ function normalize(raw) {
     if (kept.length) newsSlide.data.items = kept;
   }
 
-  s.version = 5;
+  s.version = 6;
   return s;
 }
 
