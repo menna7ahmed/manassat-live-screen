@@ -1675,7 +1675,7 @@ let prayerAlarmShown = '';
 let prayerAlarmTimer = null;
 
 /* صوت الأذان: ملف من ويكيميديا بترخيص CC0 — File:Beautiful adhan.ogg */
-const ADHAN_SRC = 'assets/adhan.ogg';
+const ADHAN_SRC = 'assets/1-adhan.ogg';
 const ADHAN_KEY = 'manassat-adhan-unlocked';
 let adhanAudio = null;
 
