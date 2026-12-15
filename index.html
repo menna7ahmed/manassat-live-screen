@@ -139,6 +139,14 @@
 /* توسيط كلام بطاقة «أخبار اليوم» رأسيًا داخل عموده (طلب منّة) */
 .news-text { justify-content: center; }
 .news-text .news-foot { margin-top: 0; }
+
+/* ترتيب الترويسة على شاشة العرض (طلب منّة): الشعار يمين، والوقت والتاريخ شمال،
+   والعبارة في النص. لا يمسّ ترتيب الهاتف. */
+@media (min-width: 861px) {
+  .hd .brand { order: 1; }
+  .hd .tagline { order: 2; }
+  .hd .when { order: 3; }
+}
 </style>
 </head>
 <body>
@@ -209,7 +217,7 @@
      ============================================================ -->
 <main id="admin" class="admin" hidden></main>
 
-<script src="assets/3-app.js?v=16"></script>
+<script src="assets/3-app.js?v=17"></script>
 
 <script>
 /* شريط «من نحن»: نكرر المحتوى مرتين لحركة متصلة، والسرعة ثابتة بالبكسل */
