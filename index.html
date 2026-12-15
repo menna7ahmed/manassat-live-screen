@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/2-style.css?v=20">
+<link rel="stylesheet" href="assets/2-style.css?v=21">
 <style>
 /* ============================================================
    شريط «من نحن» المتحرك — أسفل شاشة منصات الحيّة
@@ -185,6 +185,10 @@
     <path d="M0 240h1200"/>
   </svg>
 
+  <!-- أقواس منصات: خلف البطاقات تمامًا -->
+  <div class="bg-arch" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="bg-horizon" aria-hidden="true"></div>
+
   <header class="hd">
     <div class="brand">
       <span class="logo"><img src="assets/logo-white.png" alt="شعار منصات"></span>
@@ -201,6 +205,7 @@
         <b id="clockTime">--:--</b>
         <small>بتوقيت السعودية</small>
       </div>
+      <div class="when-row prayer-row" id="prayerRow"></div>
     </div>
   </header>
 
@@ -246,7 +251,7 @@
      ============================================================ -->
 <main id="admin" class="admin" hidden></main>
 
-<script src="assets/3-app.js?v=23"></script>
+<script src="assets/3-app.js?v=24"></script>
 
 <script>
 /* شريط «من نحن»: نكرر المحتوى مرتين لحركة متصلة، والسرعة ثابتة بالبكسل */
