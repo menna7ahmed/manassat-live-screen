@@ -352,6 +352,39 @@
   .market-qr .qr-note { font-size: 10px; }
 }
 
+
+.market-embed {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1vh, 14px);
+  width: 100%;
+}
+.market-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: min(100%, 1560px);
+  border: 0;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.market-fallback { display: flex; align-items: center; gap: clamp(8px, 1vw, 16px); }
+.market-fallback-code { width: clamp(60px, 4.6vw, 104px); height: auto; flex: 0 0 auto; }
+.market-fallback .qr-note { font-size: clamp(10px, 1vw, 20px); color: var(--navy); font-weight: 800; }
+@media (max-width: 430px) {
+  .market-frame { min-height: 240px; }
+  .market-fallback-code { width: 54px; }
+  .market-fallback .qr-note { font-size: 9px; }
+}
+
+
+.market-card.market-embed { padding: clamp(8px, 1.2vh, 18px); gap: clamp(6px, .9vh, 12px); }
+.market-card.market-embed .market-frame { width: 100%; }
+
 /* ============================================================
    نسخة الخلفية الجديدة: صورة منّة كخلفية، والبطاقات شفافة.
    ============================================================ */
