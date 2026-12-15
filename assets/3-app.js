@@ -40,6 +40,7 @@ const CEO = {
 const WELCOME_IMAGE = 'assets/img/welcome-card.jpg';
 const XP_KEY = 'x-post-2130651015883976934';
 const LI_KEY = 'li-post-7535822716923371521';
+const VAL_KEY = 'x-post-2125892369447076213';
 
 /* البطاقتان المعتمدتان: منشور منصات على X، ومنشور منصات على LinkedIn.
    المصدر والرابط يظهران داخل البطاقة. */
@@ -59,6 +60,14 @@ const APPROVED_NEWS = [
     image: '1-linkedin-post.jpg',
     source: 'LinkedIn · منصات العقارية · ديسمبر ٢٠٢٦',
     link: 'https://ae.linkedin.com/posts/gomenassat_%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9business-%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-activity-7535822716923371521-nnkw'
+  },
+  {
+    key: VAL_KEY,
+    title: 'معلومة من منصات للتقييم العقاري',
+    summary: 'ما زلت تقارن الأسعار؟ قبل أن تقارن، اعرف قيمة العقار والعوامل المؤثرة فيها. قرار أوضح يبدأ بتقييم أدق.',
+    image: '1-valuation-post.jpg',
+    source: 'X · @gomenassatco · ٢٦ نوفمبر ٢٠٢٦',
+    link: 'https://x.com/gomenassatco/status/2125892369447076213'
   }
 ];
 const X_POST_ITEM = APPROVED_NEWS[0];
@@ -78,7 +87,7 @@ const LEGACY_NEWS = [
 
 /* كل الأرقام والنصوص تجريبية */
 const DEFAULTS = {
-  version: 6,
+  version: 7,
   updatedAt: null,
   guest: false,
   demoOverride: true,
@@ -453,14 +462,14 @@ function normalize(raw) {
         if (!same.summary) same.summary = a.summary;
         return;
       }
-      if (insertAt < 0) insertAt = 0;
+      if (insertAt < 0) insertAt = kept.length;
       kept.splice(Math.min(insertAt, kept.length), 0, clone(a));
       insertAt += 1;
     });
     if (kept.length) newsSlide.data.items = kept;
   }
 
-  s.version = 6;
+  s.version = 7;
   return s;
 }
 
