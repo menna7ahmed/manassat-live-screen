@@ -2705,3 +2705,24 @@ html.no-motion .slide-card.in { animation-duration: 0.01s; }
   /* خط الأفق أقصر على الهاتف */
   .skyline { height: 13vh; opacity: 0.11; }
 }
+
+/* لوحة الأرقام من أرقام الموقع: أرقام مشتقة موسومة بوضوح */
+.dash-target .dash-amount b { font-size: clamp(26px, 4.6vw, 92px); }
+.dash-target .dash-amount span { font-size: clamp(11px, 1.2vw, 24px); }
+.dd-val small { font-size: 0.6em; font-weight: 800; margin-inline-start: 0.1em; }
+.dash-dept.derived { border-top-color: #7FD8CF; background: linear-gradient(180deg, #F1FBF9 0%, #FFFFFF 70%); }
+.dd-tag {
+  font-weight: 700;
+  font-size: clamp(7px, 0.68vw, 13px);
+  color: #0E6F66;
+  background: rgba(23, 197, 178, 0.16);
+  border-radius: 999px;
+  padding: 0.15em 0.6em;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .dash-target .dash-amount b { font-size: clamp(17px, 6vw, 26px); }
+  .dash-target .dash-amount span { font-size: 10px; }
+  .dd-tag { font-size: 7px; }
+}
