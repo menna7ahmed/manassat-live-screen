@@ -1114,22 +1114,10 @@ function motionOn() {
   return state.motion !== false && !document.documentElement.classList.contains('no-motion');
 }
 
-/* عدّاد تصاعدي: الرقم يطلع من صفر للرقم الحقيقي في ثانيتين */
+/* الرقم يظهر بقيمته النهائية زي ما هي — مفيش عدّاد تصاعدي (طلب منّة) */
 function animateNumbers(scope) {
   scope.querySelectorAll('[data-count]').forEach(node => {
-    const end = Number(node.getAttribute('data-count')) || 0;
-    if (!motionOn() || end <= 0) { node.textContent = formatNumber(end); return; }
-    const start = performance.now();
-    const dur = 2000;
-    const step = now => {
-      const p = Math.min(1, (now - start) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      node.textContent = formatNumber(Math.round(end * eased));
-      if (p < 1) requestAnimationFrame(step);
-      else node.textContent = formatNumber(end);
-    };
-    node.textContent = '0';
-    requestAnimationFrame(step);
+    node.textContent = formatNumber(Number(node.getAttribute('data-count')) || 0);
   });
 }
 
