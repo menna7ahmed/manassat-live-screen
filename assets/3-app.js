@@ -1674,6 +1674,58 @@ const PRAYER_ALARM_NAMES = [
 let prayerAlarmShown = '';
 let prayerAlarmTimer = null;
 
+/* صوت الأذان: ملف من ويكيميديا بترخيص CC0 — File:Beautiful adhan.ogg */
+const ADHAN_SRC = 'assets/adhan.ogg';
+const ADHAN_KEY = 'manassat-adhan-unlocked';
+let adhanAudio = null;
+
+function adhanUnlocked() {
+  try { return localStorage.getItem(ADHAN_KEY) === '1'; } catch (err) { return false; }
+}
+
+function adhanElement() {
+  if (!adhanAudio) {
+    adhanAudio = new Audio(ADHAN_SRC);
+    adhanAudio.preload = 'auto';
+  }
+  return adhanAudio;
+}
+
+function showAdhanUnlock() {
+  if (adhanUnlocked()) return;
+  const host = document.querySelector('.when') || document.querySelector('.hd');
+  if (!host || $('#adhanUnlock')) return;
+  const btn = el('button', { class: 'chip adhan-unlock', id: 'adhanUnlock', type: 'button',
+    title: 'اضغط مرة واحدة للسماح بصوت الأذان' },
+    'تفعيل صوت الأذان'
+  );
+  btn.addEventListener('click', () => {
+    const a = adhanElement();
+    a.volume = 0;
+    a.play().then(() => {
+      a.pause();
+      a.currentTime = 0;
+      a.volume = 1;
+      try { localStorage.setItem(ADHAN_KEY, '1'); } catch (err) {}
+      btn.remove();
+    }).catch(() => {
+      a.volume = 1;
+      btn.textContent = 'تعذر تفعيل الصوت';
+    });
+  });
+  host.appendChild(btn);
+}
+
+function playAdhan() {
+  if (!adhanUnlocked()) return;
+  const a = adhanElement();
+  try {
+    a.currentTime = 0;
+    const p = a.play();
+    if (p && p.catch) p.catch(() => {});
+  } catch (err) {}
+}
+
 /* أوقات الرياض النهاردة بالدقيقة */
 function riyadhPrayerMinutes() {
   const rd = riyadhGregorianParts();
@@ -1701,6 +1753,7 @@ function showPrayerAlarm(prayer) {
   );
   box.hidden = false;
   box.classList.add('on');
+  playAdhan();
   clearTimeout(prayerAlarmTimer);
   prayerAlarmTimer = setTimeout(() => {
     box.classList.remove('on');
@@ -1719,6 +1772,10 @@ function checkPrayerAlarm() {
     if (stamp === prayerAlarmShown) return;
     if (now.minutes >= p.minutes && now.minutes < p.minutes + 2) {
       prayerAlarmShown = stamp;
+      try {
+        if (localStorage.getItem('manassat-prayer-seen') === stamp) return;
+        localStorage.setItem('manassat-prayer-seen', stamp);
+      } catch (err) {}
       showPrayerAlarm(p);
       return;
     }
@@ -1763,6 +1820,7 @@ function tickClock() {
   }
   renderPrayers();
   checkPrayerAlarm();
+  showAdhanUnlock();
 
   document.querySelectorAll('[data-countdown]').forEach(fillCountdown);
   if (!$('#offHours').hidden) updateOffClock();
