@@ -2982,3 +2982,68 @@ html.no-motion .slide-card.in { animation-duration: 0.01s; }
   }
   .prayer-chip { font-size: clamp(10px, 2.9vw, 12px); padding: 0.2em 0.55em; gap: 0.35em; }
 }
+
+/* ============================================================
+   بطاقة المناسبة — تظهر في يومها فقط
+   ============================================================ */
+.occ-card {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.8vh, 26px);
+  padding: clamp(18px, 3vw, 60px);
+  border-radius: var(--radius);
+  background: radial-gradient(70% 92% at 50% 0%, #123A96 0%, #0A2A7F 55%, #071F55 100%);
+  border: 1px solid rgba(245, 179, 1, 0.35);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  color: #fff;
+}
+
+.occ-mark { display: grid; place-items: center; }
+.occ-mark svg { width: clamp(30px, 4vw, 76px); height: auto; color: var(--gold); }
+
+.occ-name {
+  font-weight: 800;
+  color: #FFFFFF;
+  font-size: clamp(24px, 4.4vw, 96px);
+  line-height: 1.2;
+}
+
+.occ-date {
+  font-weight: 800;
+  color: var(--gold);
+  background: rgba(245, 179, 1, 0.12);
+  border: 1px solid rgba(245, 179, 1, 0.4);
+  border-radius: 999px;
+  padding: 0.24em 1em;
+  font-size: clamp(13px, 1.7vw, 36px);
+}
+
+.occ-line {
+  font-weight: 700;
+  color: #DCE7FF;
+  font-size: clamp(13px, 1.5vw, 30px);
+  line-height: 1.5;
+  max-width: 40ch;
+}
+
+.occ-brand {
+  margin-top: auto;
+  color: #9FD9D2;
+  font-weight: 800;
+  font-size: clamp(10px, 1vw, 20px);
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 860px) {
+  .occ-card { padding: 16px 12px; gap: 10px; }
+  .occ-name { font-size: clamp(20px, 7vw, 30px); }
+  .occ-date { font-size: clamp(11px, 3.4vw, 14px); }
+  .occ-line { font-size: clamp(12px, 3.6vw, 15px); }
+  .occ-brand { font-size: 10px; }
+  .occ-mark svg { width: 34px; }
+}
