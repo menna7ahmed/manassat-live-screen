@@ -404,6 +404,26 @@ html body .proj-qr .qr-code { width: clamp(140px, 12vw, 264px) !important; heigh
 html body .market-qr-code, html body .market-fallback-code { width: clamp(120px, 10vw, 220px) !important; height: auto !important; }
 html body .qr-code { background: #FFFFFF !important; image-rendering: pixelated; }
 
+
+@media (max-width: 430px) {
+  /* كارت الأخبار: إزالة الفراغ الأبيض الكبير فوق الصورة */
+  .news-text { flex: 0 0 auto !important; }
+  .news-layout > .ph-img { flex: 1 1 auto !important; min-height: 0 !important; }
+  .news-foot { margin-top: 10px !important; }
+}
+
+
+.news-qr { display: flex; align-items: center; gap: clamp(8px, 1vw, 16px); }
+.news-qr-code { width: clamp(96px, 7.6vw, 168px); height: auto; flex: 0 0 auto; }
+.news-qr .qr-note { font-size: clamp(10px, .95vw, 19px); color: var(--navy); font-weight: 800; }
+@media (max-width: 430px) {
+  .news-qr-code { width: 78px; }
+  .news-qr .qr-note { font-size: 9px; }
+}
+
+
+html body .profile-qr { width: clamp(110px, 9vw, 190px) !important; height: auto !important; }
+
 /* ============================================================
    نسخة الخلفية الجديدة: صورة منّة كخلفية، والبطاقات شفافة.
    ============================================================ */
@@ -565,7 +585,7 @@ html body .qr-code { background: #FFFFFF !important; image-rendering: pixelated;
      ============================================================ -->
 <main id="admin" class="admin" hidden></main>
 
-<script src="assets/3-app.js?v=31"></script>
+<script src="assets/3-app.js?v=33"></script>
 
 <script>
 (function () {
