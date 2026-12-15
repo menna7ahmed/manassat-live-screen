@@ -1658,6 +1658,73 @@ function nextPrayerFor(city, nowMinutes) {
 
 let prayerStamp = '';
 
+/* ---------- تنبيه الصلاة: كارت يطلع لحظة دخول الوقت، ثم يختفي ---------- */
+
+/* مدة بقاء الكارت على الشاشة (ملي ثانية) */
+const PRAYER_ALARM_MS = 90 * 1000;
+
+const PRAYER_ALARM_NAMES = [
+  ['fajr', 'الفجر'],
+  ['dhuhr', 'الظهر'],
+  ['asr', 'العصر'],
+  ['maghrib', 'المغرب'],
+  ['isha', 'العشاء']
+];
+
+let prayerAlarmShown = '';
+let prayerAlarmTimer = null;
+
+/* أوقات الرياض النهاردة بالدقيقة */
+function riyadhPrayerMinutes() {
+  const rd = riyadhGregorianParts();
+  const city = PRAYER_CITIES[0];
+  const t = prayerTimesFor(rd.year, rd.month, rd.day, city.lat, city.lng, 3);
+  if (!t) return [];
+  return PRAYER_ALARM_NAMES.map(pair => ({
+    key: pair[0],
+    label: pair[1],
+    minutes: Math.round(t[pair[0]] * 60),
+    clock: prayerClock(t[pair[0]])
+  }));
+}
+
+function showPrayerAlarm(prayer) {
+  const box = $('#prayerAlarm');
+  if (!box) return;
+  box.replaceChildren(
+    el('div', { class: 'pa-inner' },
+      el('div', { class: 'pa-icon', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' }),
+      el('div', { class: 'pa-cap', text: 'حان الآن وقت صلاة' }),
+      el('div', { class: 'pa-name', text: prayer.label }),
+      el('div', { class: 'pa-meta', text: prayer.clock + ' · الرياض' })
+    )
+  );
+  box.hidden = false;
+  box.classList.add('on');
+  clearTimeout(prayerAlarmTimer);
+  prayerAlarmTimer = setTimeout(() => {
+    box.classList.remove('on');
+    setTimeout(() => { box.hidden = true; }, 500);
+  }, PRAYER_ALARM_MS);
+}
+
+/* كل ثانية: لو دخل وقت صلاة الرياض الآن ولم يكن اتعرض النهاردة */
+function checkPrayerAlarm() {
+  if (!motionOn()) { /* التنبيه معلومة مهمة، يطلع حتى لو الحركة متوقفة */ }
+  const now = riyadhParts();
+  const list = riyadhPrayerMinutes();
+  for (let i = 0; i < list.length; i++) {
+    const p = list[i];
+    const stamp = todayKey() + ':' + p.key;
+    if (stamp === prayerAlarmShown) return;
+    if (now.minutes >= p.minutes && now.minutes < p.minutes + 2) {
+      prayerAlarmShown = stamp;
+      showPrayerAlarm(p);
+      return;
+    }
+  }
+}
+
 function renderPrayers() {
   const box = $('#prayerRow');
   if (!box) return;
@@ -1695,6 +1762,7 @@ function tickClock() {
     dateNode.textContent = hijri ? date + ' · ' + hijri : date;
   }
   renderPrayers();
+  checkPrayerAlarm();
 
   document.querySelectorAll('[data-countdown]').forEach(fillCountdown);
   if (!$('#offHours').hidden) updateOffClock();
