@@ -580,9 +580,9 @@ const PHOTOS = {
   projects: 'assets/img/project.jpg',
   auction: 'assets/img/farmland.jpg',
   ceo: 'assets/img/ceo-khaled.jpg',
-  team: 'assets/img/interior.jpg',
-  ai: 'assets/img/offices.jpg',
-  thanks: 'assets/img/showroom.jpg'
+  team: 'assets/img/team-celebration.svg',
+  ai: 'assets/img/ai-insight.svg',
+  thanks: 'assets/img/thanks-clients.svg'
 };
 
 function photoBlock(cls, src) {
