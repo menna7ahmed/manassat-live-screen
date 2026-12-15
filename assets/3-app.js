@@ -1233,6 +1233,58 @@ function dashboardBody() {
   );
 }
 
+/* ---------- شريط البيانات المتحرك أسفل الشاشة ---------- */
+/* نفس أرقام لوحة الأرقام: مبيعات اليوم، الشهر، المستهدف، المتبقي، أفضل قسم */
+
+function tickerFigures() {
+  const d = state.dash || DASH_SEED;
+  const today = Number(d.today) || 0;
+  const month = Number(d.month) || 0;
+  const target = Number(d.target) || 0;
+  const remaining = target > 0 ? Math.max(0, target - month) : null;
+  const depts = DEPARTMENTS.map((dept, i) => ({ name: dept.name, value: Number((d.depts || [])[i]) || 0 }));
+  let best = null;
+  depts.forEach(x => { if (x.value > 0 && (!best || x.value > best.value)) best = x; });
+  return [
+    { label: 'مبيعات اليوم', value: formatNumber(today) + ' ريال' },
+    { label: 'إجمالي الشهر', value: formatNumber(month) + ' ريال' },
+    { label: 'المستهدف الشهري', value: formatNumber(target) + ' ريال' },
+    { label: 'المتبقي للمستهدف', value: remaining === null ? '—' : formatNumber(remaining) + ' ريال' },
+    { label: 'أفضل قسم اليوم', value: best ? (best.name + ' · ' + formatNumber(best.value) + ' ريال') : '—' }
+  ];
+}
+
+/* يبني الشريط مرتين لحركة متصلة، والسرعة ثابتة بالبكسل */
+function renderTicker() {
+  const track = document.getElementById('aboutTrack');
+  if (!track) return;
+  const build = () => {
+    const seq = el('div', { class: 'about-seq' });
+    tickerFigures().forEach((row, i) => {
+      if (i) seq.appendChild(el('span', { class: 'about-dot', 'aria-hidden': 'true' }));
+      seq.appendChild(el('span', { class: 'about-item' },
+        el('b', { text: row.label }),
+        el('span', { class: 'num', text: row.value })
+      ));
+    });
+    return seq;
+  };
+  track.textContent = '';
+  const seq = build();
+  const copy = build();
+  copy.setAttribute('aria-hidden', 'true');
+  track.appendChild(seq);
+  track.appendChild(copy);
+
+  const setSpeed = () => {
+    const half = seq.getBoundingClientRect().width || 1;
+    const speed = Math.max(38, Math.min(70, half / 90));
+    track.style.setProperty('--about-duration', (half / speed).toFixed(1) + 's');
+  };
+  setSpeed();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setSpeed);
+}
+
 /* حلقة نسبة المستهدف */
 function dashRing(percent) {
   const pct = Math.max(0, Math.min(100, Number(percent) || 0));
@@ -1667,6 +1719,7 @@ function syncDisplay(opts) {
   applyMotion();
   applyWorkingHours();
   refreshAdmin();
+  renderTicker();
   if ($('#display').hidden) return;
 
   const list = playlist();
