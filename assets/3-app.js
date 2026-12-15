@@ -1349,6 +1349,128 @@ function updateOffClock() {
   node.textContent = 'الوقت الآن ' + time + ' بتوقيت الرياض';
 }
 
+/* ---------- مواقيت الصلاة (حساب أم القرى داخل الصفحة، بلا أي API) ---------- */
+
+const PRAYER_CITIES = [
+  { id: 'riyadh', name: 'الرياض', lat: 24.7136, lng: 46.6753 },
+  { id: 'dammam', name: 'الدمام', lat: 26.4207, lng: 50.0888 },
+  { id: 'jeddah', name: 'جدة', lat: 21.4858, lng: 39.1925 }
+];
+
+/* ترتيب اليوم */
+const PRAYER_ORDER = [
+  ['fajr', 'الفجر'],
+  ['sunrise', 'الشروق'],
+  ['dhuhr', 'الظهر'],
+  ['asr', 'العصر'],
+  ['maghrib', 'المغرب'],
+  ['isha', 'العشاء']
+];
+
+const DEG = Math.PI / 180;
+const RAD = 180 / Math.PI;
+const fixAngle = a => { a = a - 360 * Math.floor(a / 360); return a < 0 ? a + 360 : a; };
+const fixHour = a => { a = a - 24 * Math.floor(a / 24); return a < 0 ? a + 24 : a; };
+
+/* موضع الشمس: الميل ومعادلة الزمن */
+function sunPosition(jd) {
+  const D = jd - 2451545.0;
+  const g = fixAngle(357.529 + 0.98560028 * D);
+  const q = fixAngle(280.459 + 0.98564736 * D);
+  const L = fixAngle(q + 1.915 * Math.sin(g * DEG) + 0.020 * Math.sin(2 * g * DEG));
+  const e = 23.439 - 0.00000036 * D;
+  const RA = fixHour(Math.atan2(Math.cos(e * DEG) * Math.sin(L * DEG), Math.cos(L * DEG)) * RAD / 15);
+  const dec = Math.asin(Math.sin(e * DEG) * Math.sin(L * DEG)) * RAD;
+  return { dec: dec, EqT: q / 15 - RA };
+}
+
+/* أم القرى: الفجر ١٨.٥°، العشاء بعد المغرب ٩٠ دقيقة، العصر (الشافعي) */
+function prayerTimesFor(y, m, d, lat, lng, tz) {
+  const jd = Date.UTC(y, m - 1, d) / 86400000 + 2440587.5;
+  const sp = sunPosition(jd);
+  const dec = sp.dec;
+  const dhuhr = fixHour(12 + tz - lng / 15 - sp.EqT);
+
+  const hourAngle = altitude => {
+    const cosH = (Math.sin(altitude * DEG) - Math.sin(lat * DEG) * Math.sin(dec * DEG)) /
+      (Math.cos(lat * DEG) * Math.cos(dec * DEG));
+    if (cosH > 1 || cosH < -1) return null;
+    return Math.acos(cosH) * RAD / 15;
+  };
+
+  const asrAltitude = Math.atan(1 / (1 + Math.tan(Math.abs(lat - dec) * DEG))) * RAD;
+  const fajr = hourAngle(-18.5);
+  const rise = hourAngle(-0.833);
+  const asr = hourAngle(asrAltitude);
+  if (fajr === null || rise === null || asr === null) return null;
+
+  return {
+    fajr: dhuhr - fajr,
+    sunrise: dhuhr - rise,
+    dhuhr: dhuhr,
+    asr: dhuhr + asr,
+    maghrib: dhuhr + rise,
+    isha: dhuhr + rise + 1.5
+  };
+}
+
+/* ساعة بصيغة ٤:٠٧ م */
+function prayerClock(hours) {
+  const total = Math.round(fixHour(hours) * 60);
+  const h24 = Math.floor(total / 60) % 24;
+  const mm = total % 60;
+  const suffix = h24 < 12 ? 'ص' : 'م';
+  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  return h12 + ':' + String(mm).padStart(2, '0') + ' ' + suffix;
+}
+
+/* التاريخ الهجري (تقويم أم القرى) */
+function hijriToday() {
+  try {
+    return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', {
+      timeZone: WORK.timeZone, day: 'numeric', month: 'long', year: 'numeric'
+    }).format(new Date());
+  } catch (err) { return ''; }
+}
+
+/* أقرب صلاة جاية لكل مدينة */
+function nextPrayerFor(city, nowMinutes) {
+  const p = riyadhParts();
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: WORK.timeZone }).format(new Date()).split('-');
+  const t = prayerTimesFor(Number(parts[0]), Number(parts[1]), Number(parts[2]), city.lat, city.lng, 3);
+  if (!t) return null;
+  let chosen = null;
+  PRAYER_ORDER.forEach(([key, label]) => {
+    if (chosen) return;
+    const minutes = Math.round(t[key] * 60);
+    if (minutes >= nowMinutes) chosen = { key: key, label: label, minutes: minutes, hours: t[key] };
+  });
+  if (!chosen) chosen = { key: 'fajr', label: 'الفجر', minutes: Math.round(t.fajr * 60) + 1440, hours: t.fajr, tomorrow: true };
+  return chosen;
+}
+
+let prayerStamp = '';
+
+function renderPrayers() {
+  const box = $('#prayerRow');
+  if (!box) return;
+  const now = riyadhParts();
+  const key = todayKey() + ':' + Math.floor(now.minutes / 5);
+  if (key === prayerStamp) return;
+  prayerStamp = key;
+
+  box.replaceChildren();
+  PRAYER_CITIES.forEach(city => {
+    const next = nextPrayerFor(city, now.minutes);
+    if (!next) return;
+    box.append(el('span', { class: 'prayer-chip' },
+      el('b', { text: city.name }),
+      el('span', { text: next.label }),
+      el('em', { text: prayerClock(next.hours) })
+    ));
+  });
+}
+
 function tickClock() {
   const now = new Date();
   const time = new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', {
@@ -1361,7 +1483,11 @@ function tickClock() {
   const timeNode = $('#clockTime');
   if (timeNode) timeNode.textContent = time;
   const dateNode = $('#clockDate');
-  if (dateNode) dateNode.textContent = date;
+  if (dateNode) {
+    const hijri = hijriToday();
+    dateNode.textContent = hijri ? date + ' · ' + hijri : date;
+  }
+  renderPrayers();
 
   document.querySelectorAll('[data-countdown]').forEach(fillCountdown);
   if (!$('#offHours').hidden) updateOffClock();
