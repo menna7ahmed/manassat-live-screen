@@ -79,6 +79,13 @@ const X_POST_ITEM = APPROVED_NEWS[0];
 const SHIPPED_X_TITLES = ['منشور منصات عن تل الربوة', 'منصات على X: تل الربوة'];
 const SHIPPED_X_SUMMARIES = ['تل الربوة.. قيمة تسكنها، ومستقبل تستثمر فيه.'];
 
+/* المشروعان المعتمدان: تل الربوة 78 وعالي ريزيدنس، وكل بطاقة تفتح صفحة المشروع. */
+const LEGACY_PROJECTS = [
+  { name: 'اسم المشروع (تجريبي)', note: 'وحدات متنوعة في موقع مميز، والتفاصيل تُكتب من لوحة التحكم.' },
+  { name: 'مشروع تجريبي ثانٍ', note: 'سطر قصير يشرح المشروع.' },
+  { name: 'مشروع تجريبي ثالث', note: 'سطر قصير يشرح المشروع.' }
+];
+
 const LEGACY_NEWS = [
   { title: 'عنوان خبر عقاري (تجريبي)', summary: 'ملخص قصير من سطرين يشرح الفكرة الأساسية للخبر، ويُكتب من لوحة التحكم.' },
   { title: 'عنوان خبر ثانٍ (تجريبي)', summary: 'ملخص قصير للخبر الثاني، ويُكتب من لوحة التحكم.' },
@@ -87,7 +94,7 @@ const LEGACY_NEWS = [
 
 /* كل الأرقام والنصوص تجريبية */
 const DEFAULTS = {
-  version: 7,
+  version: 8,
   updatedAt: null,
   guest: false,
   demoOverride: true,
@@ -121,9 +128,8 @@ const DEFAULTS = {
       id: 'projects', kind: 'projects', title: 'مشاريعنا الجديدة', visible: true, hideForDate: null, duration: 5, sensitive: false,
       data: {
         items: [
-          { name: 'اسم المشروع (تجريبي)', note: 'وحدات متنوعة في موقع مميز، والتفاصيل تُكتب من لوحة التحكم.' },
-          { name: 'مشروع تجريبي ثانٍ', note: 'سطر قصير يشرح المشروع.' },
-          { name: 'مشروع تجريبي ثالث', note: 'سطر قصير يشرح المشروع.' }
+          { name: 'تل الربوة 78', note: 'الرياض · حي الربوة — ٨ عمائر و٧١ وحدة سكنية بمساحات ٧٩–١٢٩ م²', image: '1-tal-al-rabwah.jpg', link: 'https://gomenassat.com/ar/project/tal-al-rabwah-78' },
+          { name: 'عالي ريزيدنس', note: 'الرياض · المرجان', image: '2-aaly-residences.jpg', link: 'https://gomenassat.com/ar/project/961ec235-6b99-4917-b6fe-9f5d244a8e05' }
         ]
       }
     },
@@ -469,7 +475,35 @@ function normalize(raw) {
     if (kept.length) newsSlide.data.items = kept;
   }
 
-  s.version = 7;
+  /* نسخة ٨: مشروعان حقيقيان بدل بنود المشاريع التجريبية.
+     أي مشروع كتبه المستخدم يبقى كما هو، والبنود التجريبية فقط تُستبدل. */
+  const projSlide = s.slides.find(x => x.kind === 'projects');
+  if (projSlide) {
+    const items = Array.isArray(projSlide.data.items) ? projSlide.data.items : (projSlide.data.items = []);
+    const isDemo = it => {
+      if (!it || typeof it !== 'object') return true;
+      if (it.link) return false;
+      const n = String(it.name || '').trim();
+      if (n.indexOf('(تجريبي)') !== -1) return true;
+      return LEGACY_PROJECTS.some(x => x.name === n);
+    };
+    const kept = [];
+    items.forEach(it => { if (!isDemo(it)) kept.push(it); });
+    const seedProjects = (DEFAULTS.slides.find(x => x.kind === 'projects') || { data: { items: [] } }).data.items;
+    seedProjects.forEach(a => {
+      const same = kept.find(it => it && String(it.name || '').trim() === a.name);
+      if (same) {
+        if (!same.link) same.link = a.link;
+        if (!same.image) same.image = a.image;
+        if (!same.note) same.note = a.note;
+        return;
+      }
+      kept.push(clone(a));
+    });
+    if (kept.length) projSlide.data.items = kept;
+  }
+
+  s.version = 8;
   return s;
 }
 
@@ -702,7 +736,9 @@ function projectsBody(slide, index) {
       el('div', { class: 'proj-text' },
         el('h3', { text: item.name || '' }),
         el('p', { text: item.note || '' }),
-        el('span', { class: 'chip-link' }, document.createTextNode('اكتشف المشروع'), svgIcon('arrow')),
+        item.link
+          ? el('a', { class: 'chip-link', href: item.link, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, document.createTextNode('اكتشف المشروع'), svgIcon('arrow'))
+          : null,
         dots
       ),
       photoBlock('building', item.image || PHOTOS.projects)
