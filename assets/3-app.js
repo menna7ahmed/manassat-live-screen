@@ -100,6 +100,15 @@ const DEFAULTS = {
   demoOverride: true,
   motion: true,
   pinned: null,
+  /* لوحة الأرقام: أرقام مبيعات (أمثلة قابلة للتعديل من لوحة التحكم) */
+  dash: {
+    today: 1875000,
+    yesterday: 1600000,
+    month: 7850000,
+    target: 12600000,
+    depts: [420000, 180000, 650000, 95000, 130000, 310000],
+    real: false
+  },
   sales: {
     total: { value: 1785000, unit: 'ريال', change: '+12%' },
     month: 7850000,
@@ -467,6 +476,20 @@ function normalize(raw) {
   s.pinned = raw.pinned ? String(raw.pinned) : null;
   s.updatedAt = raw.updatedAt || null;
   s.motion = raw.motion !== false;
+
+  /* لوحة الأرقام: أي رقم مش مدخل ياخد قيمة المثال، والعلم «real» يتحفظ */
+  const dash = raw.dash || {};
+  const dashNum = (v, fallback) => (v === null || v === undefined || v === '' ? fallback : Math.max(0, Number(v) || 0));
+  const seed = DEFAULTS.dash;
+  const dashDepts = Array.isArray(dash.depts) ? dash.depts : [];
+  s.dash = {
+    today: dashNum(dash.today, seed.today),
+    yesterday: dashNum(dash.yesterday, seed.yesterday),
+    month: dashNum(dash.month, seed.month),
+    target: dashNum(dash.target, seed.target),
+    depts: DEPARTMENTS.map((d, i) => dashNum(dashDepts[i], seed.depts[i])),
+    real: dash.real === true
+  };
 
 
   const sales = raw.sales || {};
@@ -1116,94 +1139,136 @@ function animateNumbers(scope) {
   });
 }
 
-/* كل رقم هنا متحقَّق من gomenassat.com/ar — «منصات بالأرقام» وصفحات الموقع */
-const SITE_NUMBERS = {
-  properties: 78615,      /* عقارات المحفظة */
-  portfolio: 9000000000,  /* محفظة إدارة الأملاك: +9 مليار ريال */
-  staff: 200,             /* +200 كادر */
-  branches: 3,            /* 3 فروع: الرياض، الدمام، جدة */
-  auctions: 6,            /* المزادات المنشورة على الموقع */
-  services: 4             /* خدماتنا الأربع */
+/* ---------- لوحة الأرقام: مبيعات (أمثلة قابلة للتعديل من لوحة التحكم) ---------- */
+
+/* أمثلة البداية — أي رقم يساوي قيمته هنا يعتبر «مثال» وتظهر عليه العلامة */
+const DASH_SEED = {
+  today: 1875000,
+  yesterday: 1600000,
+  month: 7850000,
+  target: 12600000,
+  depts: [420000, 180000, 650000, 95000, 130000, 310000]
 };
 
+/* هل الأرقام المعروضة لسه أمثلة؟ */
+function dashIsExample() {
+  const d = state.dash || {};
+  if (d.real === true) return false;
+  if (d.today === DASH_SEED.today || d.yesterday === DASH_SEED.yesterday) return true;
+  if (d.month === DASH_SEED.month || d.target === DASH_SEED.target) return true;
+  return (d.depts || []).some((v, i) => v === DASH_SEED.depts[i]);
+}
+
 function dashboardBody() {
-  const n = SITE_NUMBERS;
-  const perBranch = Math.round(n.properties / n.branches);
-  const perStaff = Math.round(n.properties / n.staff);
+  const d = state.dash || DASH_SEED;
+  const today = Number(d.today) || 0;
+  const yest = Number(d.yesterday) || 0;
+  const month = Number(d.month) || 0;
+  const target = Number(d.target) || 0;
+  const delta = yest > 0 ? ((today - yest) / yest) * 100 : null;
+  const progress = target > 0 ? (month / target) * 100 : null;
+  const remaining = target > 0 ? Math.max(0, target - month) : null;
+
+  const depts = DEPARTMENTS.map((dept, i) => ({ name: dept.name, value: Number((d.depts || [])[i]) || 0 }));
+  const maxDept = Math.max.apply(null, depts.map(x => x.value).concat([1]));
+  let best = null;
+  depts.forEach(x => { if (x.value > 0 && (!best || x.value > best.value)) best = x; });
 
   const hero = el('div', { class: 'dash-hero' },
-    el('div', { class: 'dash-cap', text: 'عقارات المحفظة' }),
+    el('div', { class: 'dash-cap', text: 'مبيعات اليوم' }),
     el('div', { class: 'dash-amount' },
-      el('b', { text: formatNumber(n.properties) }),
-      el('span', { text: 'عقار' })
+      el('b', { text: formatNumber(today) }),
+      el('span', { text: 'ريال' })
     ),
-    el('div', { class: 'dash-sub', text: 'منصات بالأرقام · gomenassat.com' })
+    delta === null
+      ? el('div', { class: 'dash-sub', text: 'لا توجد مبيعات أمس للمقارنة' })
+      : el('div', { class: 'dash-delta ' + (delta >= 0 ? 'up' : 'down') },
+          document.createTextNode((delta >= 0 ? '▲ ' : '▼ ') + Math.abs(delta).toFixed(1) + '% مقارنة بأمس'))
   );
 
-  const portfolio = el('div', { class: 'dash-target' },
-    el('div', { class: 'dash-cap', text: 'محفظة إدارة الأملاك' }),
-    el('div', { class: 'dash-amount' },
-      el('b', { text: formatNumber(n.portfolio) }),
-      el('span', { text: 'ريال+' })
+  const targetBox = el('div', { class: 'dash-target' },
+    progress === null
+      ? el('div', { class: 'dash-none', text: 'لم يُحدَّد المستهدف الشهري' })
+      : el('div', { class: 'dash-ring-wrap' }, dashRing(progress), el('div', { class: 'dash-ring-num', text: Math.round(progress) + '%' })),
+    el('div', { class: 'dash-cap', text: 'من المستهدف الشهري' }),
+    el('div', { class: 'dash-sub', text: formatNumber(month) + ' من ' + formatNumber(target) })
+  );
+
+  const tiles = el('div', { class: 'dash-depts' },
+    el('div', { class: 'dash-dept' },
+      el('span', { class: 'dd-name', text: 'إجمالي الشهر' }),
+      el('b', { class: 'dd-val', text: formatNumber(month) })
     ),
-    el('div', { class: 'dash-sub', text: 'أكثر من ٩ مليارات ريال' })
+    el('div', { class: 'dash-dept' },
+      el('span', { class: 'dd-name', text: 'المستهدف الشهري' }),
+      el('b', { class: 'dd-val', text: formatNumber(target) })
+    ),
+    el('div', { class: 'dash-dept' },
+      el('span', { class: 'dd-name', text: 'المتبقي للمستهدف' }),
+      el('b', { class: 'dd-val', text: remaining === null ? '—' : formatNumber(remaining) })
+    ),
+    el('div', { class: 'dash-dept best' },
+      el('span', { class: 'dd-name', text: 'أفضل قسم اليوم' }),
+      el('b', { class: 'dd-val', text: best ? best.name : '—' }),
+      best ? el('span', { class: 'dd-star', text: formatNumber(best.value) + ' ريال' }) : null
+    )
   );
 
-  const tile = (label, value, unit, derived) => el('div', { class: 'dash-dept' + (derived ? ' derived' : '') },
-    el('span', { class: 'dd-name', text: label }),
-    el('b', { class: 'dd-val' }, document.createTextNode(formatNumber(value)), unit ? el('small', { text: unit }) : null),
-    derived ? el('span', { class: 'dd-tag', text: 'مشتق من أرقام الموقع' }) : null
-  );
-
-  const grid = el('div', { class: 'dash-depts' },
-    tile('كوادرنا', n.staff, '+'),
-    tile('فروعنا', n.branches, ''),
-    tile('مزادات على الموقع', n.auctions, ''),
-    tile('خدماتنا', n.services, ''),
-    tile('عقار لكل فرع', perBranch, '', true),
-    tile('عقار لكل كادر', perStaff, '', true)
+  const bars = el('div', { class: 'dash-bars' },
+    el('div', { class: 'dash-cap', text: 'الأقسام' }),
+    ...depts.map(x => el('div', { class: 'dash-bar' + (best && x.name === best.name ? ' best' : '') },
+      el('span', { class: 'bar-label', text: x.name }),
+      el('span', { class: 'bar-track' }, el('i', { style: 'width:' + Math.round((x.value / maxDept) * 100) + '%' })),
+      el('b', { class: 'bar-value', text: formatNumber(x.value) }),
+      best && x.name === best.name ? el('span', { class: 'dd-star', text: 'الأفضل اليوم' }) : null
+    ))
   );
 
   return el('div', { class: 's-body' },
     el('div', { class: 'dash-card' },
-      el('div', { class: 'dash-top' }, hero, portfolio),
-      grid
+      el('div', { class: 'dash-top' }, hero, targetBox),
+      tiles,
+      bars
     )
   );
 }
 
+/* حلقة نسبة المستهدف */
+function dashRing(percent) {
+  const pct = Math.max(0, Math.min(100, Number(percent) || 0));
+  const r = 52;
+  const c = 2 * Math.PI * r;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 120 120');
+  svg.classList.add('dash-ring');
+  const track = document.createElementNS(ns, 'circle');
+  track.setAttribute('cx', '60'); track.setAttribute('cy', '60'); track.setAttribute('r', String(r));
+  track.classList.add('ring-track');
+  const bar = document.createElementNS(ns, 'circle');
+  bar.setAttribute('cx', '60'); bar.setAttribute('cy', '60'); bar.setAttribute('r', String(r));
+  bar.classList.add('ring-bar');
+  bar.setAttribute('stroke-dasharray', c.toFixed(2));
+  bar.setAttribute('stroke-dashoffset', c.toFixed(2));
+  bar.setAttribute('transform', 'rotate(-90 60 60)');
+  svg.append(track, bar);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    bar.style.strokeDashoffset = (c * (1 - pct / 100)).toFixed(2);
+  }));
+  return svg;
+}
+
 /* ---------- بطاقة المناسبة: تظهر في يومها بس ---------- */
 
-/* التواريخ الميلادية ثابتة، والأعياد بالتقويم الهجري (أم القرى) */
 const OCCASIONS = [
-  {
-    id: 'founding',
-    name: 'يوم التأسيس',
-    line: 'نعتز بجذور الوطن ومسيرته',
-    dateLabel: '22 فبراير',
-    match: g => g.month === 2 && g.day === 22
-  },
-  {
-    id: 'national',
-    name: 'اليوم الوطني السعودي',
-    line: 'نحتفل معًا بيوم الوطن',
-    dateLabel: '23 سبتمبر',
-    match: g => g.month === 9 && g.day === 23
-  },
-  {
-    id: 'fitr',
-    name: 'عيد الفطر المبارك',
-    line: 'كل عام وأنتم بخير',
-    dateLabel: '١ شوال',
-    match: (g, h) => h.month === 10 && h.day === 1
-  },
-  {
-    id: 'adha',
-    name: 'عيد الأضحى المبارك',
-    line: 'كل عام وأنتم بخير',
-    dateLabel: '١٠ ذو الحجة',
-    match: (g, h) => h.month === 12 && h.day === 10
-  }
+  { id: 'founding', name: 'يوم التأسيس', line: 'نعتز بجذور الوطن ومسيرته', dateLabel: '22 فبراير',
+    match: g => g.month === 2 && g.day === 22 },
+  { id: 'national', name: 'اليوم الوطني السعودي', line: 'نحتفل معًا بيوم الوطن', dateLabel: '23 سبتمبر',
+    match: g => g.month === 9 && g.day === 23 },
+  { id: 'fitr', name: 'عيد الفطر المبارك', line: 'كل عام وأنتم بخير', dateLabel: '١ شوال',
+    match: (g, h) => h.month === 10 && h.day === 1 },
+  { id: 'adha', name: 'عيد الأضحى المبارك', line: 'كل عام وأنتم بخير', dateLabel: '١٠ ذو الحجة',
+    match: (g, h) => h.month === 12 && h.day === 10 }
 ];
 
 function riyadhGregorianParts(now) {
@@ -1966,6 +2031,34 @@ function buildAdmin() {
   numbers.append(el('p', { class: 'hint', text: 'وحدة كل بطاقة قابلة للتعديل: اكتب «ريال» لعرض مبلغ، أو «عملية اليوم» لعرض عدد عمليات.' }));
   root.append(numbers);
 
+  /* لوحة الأرقام: أرقام المبيعات (أمثلة قابلة للتعديل) */
+  const dashCard = el('section', { class: 'card' },
+    el('h2', {}, document.createTextNode('لوحة الأرقام'), el('span', { text: 'أرقام المبيعات' }))
+  );
+  const dashGrid = el('div', { class: 'grid' });
+  const dashField = (label, get, set) => el('label', { class: 'f' },
+    document.createTextNode(label),
+    el('input', {
+      type: 'number', min: '0', step: '1', inputmode: 'numeric', placeholder: '—',
+      value: String(get()),
+      oninput: e => { const v = e.target.value; set(v === '' ? 0 : Math.max(0, Number(v) || 0)); commit(); }
+    })
+  );
+  dashGrid.append(dashField('مبيعات اليوم', () => state.dash.today, v => { state.dash.today = v; }));
+  dashGrid.append(dashField('مبيعات أمس', () => state.dash.yesterday, v => { state.dash.yesterday = v; }));
+  dashGrid.append(dashField('إجمالي الشهر', () => state.dash.month, v => { state.dash.month = v; }));
+  dashGrid.append(dashField('المستهدف الشهري', () => state.dash.target, v => { state.dash.target = v; }));
+  DEPARTMENTS.forEach((dept, i) => {
+    dashGrid.append(dashField('قسم: ' + dept.name, () => state.dash.depts[i], v => { state.dash.depts[i] = v; }));
+  });
+  dashCard.append(dashGrid);
+  dashCard.append(el('p', { class: 'hint', id: 'dashHint', text: '' }));
+  dashCard.append(el('div', { class: 'chips' },
+    el('button', { class: 'chip', id: 'dashReal', type: 'button', text: 'تأكيد إن الأرقام حقيقية',
+      onclick: () => { state.dash.real = true; commit(); refreshAdmin(); } })
+  ));
+  root.append(dashCard);
+
   /* البنود */
   const slidesCard = el('section', { class: 'card' },
     el('h2', {}, document.createTextNode('بنود الشاشة'), el('span', { text: 'الترتيب من أعلى إلى أسفل' }))
@@ -2084,6 +2177,16 @@ function refreshAdmin() {
     unpin.disabled = !pinnedSlide;
     unpin.textContent = pinnedSlide ? 'إلغاء تثبيت: ' + pinnedSlide.title : 'لا يوجد تثبيت';
     unpin.classList.toggle('on', !!pinnedSlide);
+  }
+
+  const dashHint = $('#dashHint');
+  if (dashHint) {
+    dashHint.textContent = 'أرقام لوحة المبيعات: عدّليها من هنا وبتظهر على الشاشة فورًا. القيم الحالية أمثلة لحد ما تكتبي أرقامك.';
+  }
+  const dashRealBtn = $('#dashReal');
+  if (dashRealBtn) {
+    dashRealBtn.textContent = state.dash.real ? 'الأرقام مؤكدة كحقيقية' : 'تأكيد إن الأرقام حقيقية';
+    dashRealBtn.classList.toggle('on', !!state.dash.real);
   }
 
   const cycle = $('#cycleNote');
