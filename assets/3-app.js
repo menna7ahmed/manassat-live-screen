@@ -136,9 +136,9 @@ const DEFAULTS = {
       data: {
         eyebrow: 'مؤشر السوق',
         title: 'البورصة العقارية',
-        label: 'الصفقات المباشرة والمؤشرات العقارية الرسمية',
+        embed: 'https://srem.moj.gov.sa/',
         qr: 'bourse',
-        note: 'امسح الرمز لفتح البورصة العقارية'
+        note: 'إن لم تظهر الصفحة، امسح الرمز'
       }
     },
     {
@@ -1425,17 +1425,25 @@ function occasionBody(slide) {
 
 function marketBody(slide) {
   const d = slide.data || {};
+  const frame = el('iframe', {
+    class: 'market-frame',
+    src: d.embed || 'https://srem.moj.gov.sa/',
+    title: d.title || 'البورصة العقارية',
+    loading: 'lazy',
+    referrerpolicy: 'no-referrer',
+    allow: 'fullscreen'
+  });
   return el('div', { class: 's-body' },
-    el('div', { class: 'market-card' },
+    el('div', { class: 'market-card market-embed' },
       el('div', { class: 'market-top' },
-        el('span', { class: 'market-eyebrow', text: d.eyebrow || 'مؤشر السوق' })
+        el('span', { class: 'market-eyebrow', text: d.eyebrow || 'مؤشر السوق' }),
+        d.title ? el('span', { class: 'market-city', text: d.title }) : null
       ),
-      d.title ? el('div', { class: 'market-title', text: d.title }) : null,
-      d.label ? el('div', { class: 'market-label', text: d.label }) : null,
-      d.qr ? el('div', { class: 'market-qr' },
-        qrNode(d.qr, 'qr-code market-qr-code', 'رمز QR لفتح البورصة العقارية'),
-        d.note ? el('span', { class: 'qr-note', text: d.note }) : null
-      ) : null
+      frame,
+      el('div', { class: 'market-fallback' },
+        d.qr ? qrNode(d.qr, 'qr-code market-fallback-code', 'رمز QR يفتح البورصة العقارية') : null,
+        el('span', { class: 'qr-note', text: d.note || 'إن لم تظهر الصفحة، امسح الرمز' })
+      )
     )
   );
 }
