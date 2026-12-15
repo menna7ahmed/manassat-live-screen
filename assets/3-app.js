@@ -94,11 +94,13 @@ const LEGACY_NEWS = [
 
 /* كل الأرقام والنصوص تجريبية */
 const DEFAULTS = {
-  version: 8,
+  version: 10,
   updatedAt: null,
   guest: false,
   demoOverride: true,
+  motion: true,
   pinned: null,
+  dash: { today: null, yesterday: null, month: null, target: null, depts: [null, null, null, null, null, null] },
   sales: {
     total: { value: 1785000, unit: 'ريال', change: '+12%' },
     month: 7850000,
@@ -120,6 +122,7 @@ const DEFAULTS = {
     { id: 'dept-3', kind: 'dept', title: 'التأجير السكني', visible: true, hideForDate: null, duration: 5, sensitive: true, data: { index: 3 } },
     { id: 'dept-4', kind: 'dept', title: 'التأجير التجاري', visible: true, hideForDate: null, duration: 5, sensitive: true, data: { index: 4 } },
     { id: 'dept-5', kind: 'dept', title: 'المزادات', visible: true, hideForDate: null, duration: 5, sensitive: true, data: { index: 5 } },
+    { id: 'dashboard', kind: 'dashboard', title: 'لوحة الأرقام', visible: true, hideForDate: null, duration: 6, sensitive: true, data: {} },
     {
       id: 'news', kind: 'news', title: 'أخبار اليوم', visible: true, hideForDate: null, duration: 5, sensitive: false,
       data: { items: clone(APPROVED_NEWS) }
@@ -143,7 +146,118 @@ const DEFAULTS = {
     { id: 'ai', kind: 'ai', title: 'Menssat AI', visible: true, hideForDate: null, duration: 5, sensitive: false, data: { text: 'شريكك الذكي في العمل: تقارير أسرع وقرارات أدق.' } },
     { id: 'thanks', kind: 'thanks', title: 'شكرًا لعملائنا', visible: true, hideForDate: null, duration: 5, sensitive: false, data: { text: 'معكم.. نحقق المزيد.' } },
     { id: 'welcome', kind: 'welcome', title: 'تهنئة وترحيب', visible: true, hideForDate: null, duration: 5, sensitive: false, data: { text: 'نرحّب بالزملاء الجدد في فريق منصات.\nكل عام وزميلتنا بخير بمناسبة عيد ميلادها.', image: WELCOME_IMAGE } },
-    { id: 'records', kind: 'records', title: 'إنجازات وأرقام قياسية', visible: true, hideForDate: null, duration: 5, sensitive: true, data: { value: '12', unit: 'صفقة', text: 'أعلى مبيعات يومية هذا الشهر (رقم تجريبي).' } }
+    { id: 'records', kind: 'records', title: 'إنجازات وأرقام قياسية', visible: true, hideForDate: null, duration: 5, sensitive: true, data: { value: '12', unit: 'صفقة', text: 'أعلى مبيعات يومية هذا الشهر (رقم تجريبي).' } },
+
+    /* ---------- بطاقات من داتا موقع منصات (متحقَّق منها من gomenassat.com) ---------- */
+    {
+      id: 'numbers', kind: 'numbers', title: 'منصات بالأرقام', visible: true, hideForDate: null, duration: 6, sensitive: false,
+      data: {
+        items: [
+          { value: '78,615', label: 'عقارًا في محفظة الشركة' },
+          { value: '+200', label: 'كادرًا موزعين على 3 فروع' },
+          { value: '3', label: 'فروع في المملكة' }
+        ]
+      }
+    },
+    {
+      id: 'pfsize', kind: 'records', title: 'محفظة إدارة الأملاك', visible: true, hideForDate: null, duration: 6, sensitive: false,
+      data: { value: '+9', unit: 'مليار ريال', text: 'محفظة إدارة الأملاك في منصات تتجاوز 9 مليارات ريال.' }
+    },
+    {
+      id: 'branches', kind: 'branches', title: 'فروعنا في المملكة', visible: true, hideForDate: null, duration: 6, sensitive: false,
+      data: {
+        map: 'assets/img/18-ksa-map.svg',
+        items: [
+          { city: 'الرياض', note: 'الإدارة الرئيسية · حي الربوة', tag: 'المقر' },
+          { city: 'الدمام', note: 'حي الراكة الشمالية · برج السعودون', tag: '' },
+          { city: 'جدة', note: 'حي البغدادية الغربية', tag: '' }
+        ]
+      }
+    },
+    {
+      id: 'auctions', kind: 'projects', title: 'أرشيف المزادات', visible: true, hideForDate: null, duration: 5, sensitive: false,
+      data: {
+        icon: 'gavel',
+        items: [
+          { name: 'مزاد كنوز نجد', note: '30 نوفمبر 2026 · 10:00 صباحًا — منتهٍ', image: 'assets/img/3-auct-knooz.jpg' },
+          { name: 'مزاد مصايف الطائف', note: '24 نوفمبر 2026 · 2:42 مساءً — منتهٍ', image: 'assets/img/4-auct-taif.jpg' },
+          { name: 'مزاد أصول طيبة', note: '19 أكتوبر 2026 · 10:00 صباحًا — منتهٍ', image: 'assets/img/5-auct-asool.jpg' },
+          { name: 'مزاد الساحل الشرقي', note: '24 سبتمبر 2026 · 10:00 صباحًا — منتهٍ', image: 'assets/img/6-auct-east.jpg' },
+          { name: 'جوهرة ضرماء', note: '28 أكتوبر 2025 · 4:00 مساءً — منتهٍ', image: 'assets/img/7-auct-jawhara.jpg' },
+          { name: 'دار البدرية', note: '2 أكتوبر 2025 · 4:00 مساءً — منتهٍ', image: 'assets/img/8-auct-badriya.jpg' }
+        ]
+      }
+    },
+    {
+      id: 'services', kind: 'services', title: 'خدمات تبني القرار', visible: true, hideForDate: null, duration: 6, sensitive: false,
+      data: {
+        items: [
+          { name: 'الدراسات العقارية', note: 'تحليل السوق ودراسات الجدوى وأفضل استخدام للعقار.', image: 'assets/img/12-svc-studies.jpg' },
+          { name: 'إدارة الأملاك والمرافق', note: 'تشغيل الأملاك والمرافق ومتابعة الإيجارات والحفاظ على قيمة الأصل.', image: 'assets/img/13-svc-management.jpg' },
+          { name: 'التسويق العقاري', note: 'وسائل تسويق حديثة ومنصات للوصول لأكبر عدد من العملاء.', image: 'assets/img/14-svc-marketing.jpg' },
+          { name: 'المزادات العقارية', note: 'إدارة مزادات عقارية بكوادر متخصصة وأخلاقيات مهنية عالية.', image: 'assets/img/15-svc-auctions.jpg', fit: 'contain' }
+        ]
+      }
+    },
+    {
+      id: 'licenses', kind: 'licenses', title: 'التراخيص النظامية', visible: true, hideForDate: null, duration: 6, sensitive: false,
+      data: {
+        note: 'تراخيص الهيئة العامة للعقار (فال) كما هي في ملف منصات التعريفي المنشور على الموقع.',
+        items: [
+          { name: 'فال للوساطة والتسويق', number: '1200014094' },
+          { name: 'فال للمزادات العقارية', number: '4200000136' },
+          { name: 'فال لإدارة الأملاك', number: '2200003259' },
+          { name: 'فال لإدارة المرافق', number: '3200000617' }
+        ]
+      }
+    },
+    {
+      id: 'profile', kind: 'profile', title: 'ملف منصات التعريفي', visible: true, hideForDate: null, duration: 6, sensitive: false,
+      data: {
+        head: 'ملف منصات التعريفي',
+        text: 'امسح الرمز لفتح موقع منصات وملف الشركة على جوالك.',
+        image: 'assets/img/16-profile-cover.jpg',
+        qr: 'assets/img/17-qr-site.png',
+        url: 'gomenassat.com'
+      }
+    },
+    {
+      id: 'vision', kind: 'vision', title: 'رؤيتنا', visible: true, hideForDate: null, duration: 6, sensitive: false,
+      data: {
+        text: 'شركة سعودية متخصصة في تقديم خدمات وحلول عقارية متكاملة ومبتكرة، نسعى لنكون الخيار الأول للعملاء من خلال خدمات عالية الجودة تعتمد على الاحترافية والابتكار وفهم السوق العقاري بشكل متطور.',
+        slogan: 'مستقبل الخدمات العقارية'
+      }
+    },
+    {
+      id: 'offers', kind: 'projects', title: 'فرصة اليوم', visible: true, hideForDate: null, duration: 5, sensitive: false,
+      data: {
+        icon: 'home',
+        items: [
+          { name: 'فيلا الشفاء', note: 'الرياض · حي الشفاء', image: 'assets/img/9-offer-shifa.jpg', cta: 'المزيد من الفرص', link: 'https://gomenassat.com/ar/offers' },
+          { name: 'أرض الجافورة', note: 'المزاحمية', image: 'assets/img/10-offer-jafurah.jpg', cta: 'المزيد من الفرص', link: 'https://gomenassat.com/ar/offers' },
+          { name: 'أرض حي العكيشية', note: 'مكة المكرمة · حي الهجلة', image: 'assets/img/11-offer-okayshiya.jpg', cta: 'المزيد من الفرص', link: 'https://gomenassat.com/ar/offers' }
+        ]
+      }
+    },
+    {
+      id: 'nextdoor', kind: 'projects', title: 'مشروع بجوارنا', visible: true, hideForDate: null, duration: 6, sensitive: false,
+      data: {
+        icon: 'building',
+        items: [
+          { name: 'تل الربوة 78', note: 'الرياض · حي الربوة — في نفس الحي اللي فيه مقر الشركة.', image: '1-tal-al-rabwah.jpg', link: 'https://gomenassat.com/ar/project/tal-al-rabwah-78' }
+        ]
+      }
+    },
+    {
+      id: 'fact', kind: 'fact', title: 'معلومة اليوم', visible: true, hideForDate: null, duration: 6, sensitive: false,
+      data: {
+        items: [
+          { text: 'مزاد جوهرة ضرماء رُسّي بيعه بقيمة 115,000,000 ريال.', source: 'مدونة منصات · 25 ديسمبر 2025' },
+          { text: 'مزاد دار البدرية اختُتم بقيمة إجمالية بلغت 70,000,000 ريال.', source: 'مدونة منصات · 5 أكتوبر 2025' },
+          { text: 'بدأ تطبيق نظام تملّك غير السعوديين للعقار في المملكة، ويفتح فرصًا استثمارية جديدة.', source: 'مدونة منصات · 29 يونيو 2026' }
+        ]
+      }
+    }
   ]
 };
 
@@ -204,7 +318,19 @@ const DEPT_ICONS = ['chart', 'wallet', 'building', 'home', 'briefcase', 'gavel']
 const SLIDE_ICON = {
   kpi: 'chart', news: 'news', projects: 'building', employee: 'star',
   auction: 'gavel', ceo: 'bulb', team: 'users', ai: 'sparkle',
-  thanks: 'heart', welcome: 'heart', records: 'trophy'
+  thanks: 'heart', welcome: 'heart', records: 'trophy',
+  numbers: 'chart', branches: 'building', services: 'briefcase',
+  licenses: 'star', profile: 'image', vision: 'sparkle', fact: 'bulb',
+  dashboard: 'chart'
+};
+
+/* حقول عناصر البطاقات الجديدة داخل لوحة التحكم */
+const ITEM_FIELDS = {
+  numbers: [['value', 'الرقم'], ['label', 'الوصف']],
+  branches: [['city', 'المدينة'], ['note', 'العنوان'], ['tag', 'وسم صغير (اختياري)']],
+  services: [['name', 'الخدمة'], ['note', 'سطر التعريف']],
+  licenses: [['name', 'النشاط'], ['number', 'رقم الرخصة']],
+  fact: [['text', 'المعلومة'], ['source', 'المصدر']]
 };
 
 function svgIcon(name) {
@@ -340,6 +466,19 @@ function normalize(raw) {
   s.demoOverride = raw.demoOverride !== false;
   s.pinned = raw.pinned ? String(raw.pinned) : null;
   s.updatedAt = raw.updatedAt || null;
+  s.motion = raw.motion !== false;
+
+  /* لوحة الأرقام: الخانات الفارغة تبقى فارغة (null) ولا تُستبدل بأرقام تجريبية */
+  const dash = raw.dash || {};
+  const dashNum = v => (v === null || v === undefined || v === '' ? null : Math.max(0, Number(v) || 0));
+  const dashDepts = Array.isArray(dash.depts) ? dash.depts : [];
+  s.dash = {
+    today: dashNum(dash.today),
+    yesterday: dashNum(dash.yesterday),
+    month: dashNum(dash.month),
+    target: dashNum(dash.target),
+    depts: DEPARTMENTS.map((d, i) => dashNum(dashDepts[i]))
+  };
 
   const sales = raw.sales || {};
   const total = sales.total || {};
@@ -477,7 +616,7 @@ function normalize(raw) {
 
   /* نسخة ٨: مشروعان حقيقيان بدل بنود المشاريع التجريبية.
      أي مشروع كتبه المستخدم يبقى كما هو، والبنود التجريبية فقط تُستبدل. */
-  const projSlide = s.slides.find(x => x.kind === 'projects');
+  const projSlide = s.slides.find(x => x.id === 'projects');
   if (projSlide) {
     const items = Array.isArray(projSlide.data.items) ? projSlide.data.items : (projSlide.data.items = []);
     const isDemo = it => {
@@ -503,7 +642,7 @@ function normalize(raw) {
     if (kept.length) projSlide.data.items = kept;
   }
 
-  s.version = 8;
+  s.version = 10;
   return s;
 }
 
@@ -536,7 +675,7 @@ function currentSlide() {
 
 function slideHead(slide) {
   return el('div', { class: 's-head k-' + slide.kind },
-    svgIcon(SLIDE_ICON[slide.kind] || 'star'),
+    svgIcon((slide.data && slide.data.icon) || SLIDE_ICON[slide.kind] || 'star'),
     el('h2', { text: slide.title || '' })
   );
 }
@@ -645,7 +784,7 @@ function totalBody(slide) {
         total.change ? el('span', { class: 'hero-delta', text: '▲ ' + total.change }) : null
       ),
       el('div', { class: 'hero-amount' },
-        el('b', { text: formatNumber(total.value) }),
+        el('b', { 'data-count': String(total.value), text: formatNumber(total.value) }),
         el('span', { text: total.unit || 'ريال' })
       ),
       ico
@@ -669,7 +808,7 @@ function deptBody(slide) {
       el('span', { class: 'hero-label', text: dept.name })
     ),
     el('div', { class: 'hero-amount' },
-      el('b', { text: formatNumber(dept.value) }),
+      el('b', { 'data-count': String(dept.value), text: formatNumber(dept.value) }),
       dept.unit ? el('span', { text: dept.unit }) : null
     ),
     ico
@@ -737,7 +876,7 @@ function projectsBody(slide, index) {
         el('h3', { text: item.name || '' }),
         el('p', { text: item.note || '' }),
         item.link
-          ? el('a', { class: 'chip-link', href: item.link, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, document.createTextNode('اكتشف المشروع'), svgIcon('arrow'))
+          ? el('a', { class: 'chip-link', href: item.link, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, document.createTextNode(item.cta || 'اكتشف المشروع'), svgIcon('arrow'))
           : null,
         dots
       ),
@@ -867,6 +1006,231 @@ function recordsBody(slide) {
   );
 }
 
+/* ---------- بطاقات المحتوى الجديدة ---------- */
+
+/* منصات بالأرقام: ثلاث خانات، كل رقم بحجم يُقرأ من بعيد */
+function statsBody(slide) {
+  const box = el('div', { class: 'stats-layout' });
+  itemsOf(slide).forEach(it => {
+    box.append(el('div', { class: 'stat-tile' },
+      el('b', { text: it.value || '' }),
+      el('span', { text: it.label || '' })
+    ));
+  });
+  return el('div', { class: 's-body' }, box);
+}
+
+/* الفروع: قائمة الفروع مع خريطة المملكة */
+function branchesBody(slide) {
+  const d = slide.data || {};
+  const list = el('div', { class: 'branch-list' });
+  (Array.isArray(d.items) ? d.items : []).forEach(it => {
+    list.append(el('div', { class: 'branch-row' },
+      el('span', { class: 'b-city', text: it.city || '' }),
+      el('span', { class: 'b-line', text: it.note || '' }),
+      it.tag ? el('em', { class: 'b-tag', text: it.tag }) : null
+    ));
+  });
+  const map = el('div', { class: 'branch-map' });
+  if (d.map) map.append(el('img', { src: d.map, alt: '' }));
+  return el('div', { class: 's-body' }, el('div', { class: 'branch-layout' }, list, map));
+}
+
+/* الخدمات الأربع: شبكة ٢×٢ بصورة وسطر لكل خدمة */
+function servicesBody(slide) {
+  const grid = el('div', { class: 'svc-grid' });
+  itemsOf(slide).forEach(it => {
+    grid.append(el('div', { class: 'svc-tile' },
+      el('div', { class: 'svc-img' + (it.fit === 'contain' ? ' white' : '') }, it.image ? el('img', { src: it.image, alt: '', class: it.fit === 'contain' ? 'contain' : '' }) : null),
+      el('div', { class: 'svc-text' },
+        el('div', { class: 'svc-name', text: it.name || '' }),
+        it.note ? el('p', { class: 'svc-note', text: it.note }) : null
+      )
+    ));
+  });
+  return el('div', { class: 's-body' }, grid);
+}
+
+/* التراخيص النظامية: نشاط + رقم رخصة */
+function licensesBody(slide) {
+  const d = slide.data || {};
+  const grid = el('div', { class: 'lic-grid' });
+  itemsOf(slide).forEach(it => {
+    grid.append(el('div', { class: 'lic-tile' },
+      el('span', { class: 'lic-badge', text: 'فال' }),
+      el('div', { class: 'lic-name', text: it.name || '' }),
+      it.number ? el('div', { class: 'lic-num', text: it.number }) : null
+    ));
+  });
+  return el('div', { class: 's-body' },
+    el('div', { class: 'lic-card' },
+      grid,
+      d.note ? el('div', { class: 'lic-note', text: d.note }) : null
+    ));
+}
+
+/* ملف الشركة: غلاف الملف مع رمز QR */
+function profileBody(slide) {
+  const d = slide.data || {};
+  const cover = el('div', { class: 'profile-cover' }, d.image ? el('img', { src: d.image, alt: '' }) : null);
+  const side = el('div', { class: 'profile-side' },
+    d.head ? el('div', { class: 'profile-head', text: d.head }) : null,
+    d.text ? el('p', { class: 'profile-sub', text: d.text }) : null,
+    d.qr ? el('img', { class: 'profile-qr', src: d.qr, alt: 'رمز QR لموقع منصات' }) : null,
+    d.url ? el('div', { class: 'profile-url', text: d.url }) : null
+  );
+  return el('div', { class: 's-body' }, el('div', { class: 'profile-layout' }, cover, side));
+}
+
+/* رؤية الشركة والشعار */
+function visionBody(slide) {
+  const d = slide.data || {};
+  return el('div', { class: 's-body' },
+    el('div', { class: 'vision-card' },
+      el('p', { class: 'vision-text', text: d.text || '' }),
+      d.slogan ? el('div', { class: 'vision-slogan', text: d.slogan }) : null
+    ));
+}
+
+/* معلومة اليوم: عناصر تتبدّل كل واحد في شاشة */
+function factBody(slide, index) {
+  const items = itemsOf(slide);
+  const at = Number.isInteger(index) ? Math.abs(index) % Math.max(1, items.length) : rotIndex(slide);
+  const item = items[at] || {};
+  const dots = el('div', { class: 'dots' });
+  items.forEach((_, i) => dots.append(el('i', { class: i === at ? 'on' : '' })));
+  return el('div', { class: 's-body' },
+    el('div', { class: 'fact-card' },
+      svgIcon('bulb'),
+      el('p', { class: 'fact-text', text: item.text || '' }),
+      item.source ? el('div', { class: 'fact-src', text: item.source }) : null,
+      dots
+    ));
+}
+
+/* ---------- لوحة الأرقام: الشاشة تحسب المقارنة والتقدّم وأفضل قسم ---------- */
+
+function motionOn() {
+  return state.motion !== false && !document.documentElement.classList.contains('no-motion');
+}
+
+/* عدّاد تصاعدي: الرقم يطلع من صفر للرقم الحقيقي في ثانيتين */
+function animateNumbers(scope) {
+  scope.querySelectorAll('[data-count]').forEach(node => {
+    const end = Number(node.getAttribute('data-count')) || 0;
+    if (!motionOn() || end <= 0) { node.textContent = formatNumber(end); return; }
+    const start = performance.now();
+    const dur = 2000;
+    const step = now => {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = formatNumber(Math.round(end * eased));
+      if (p < 1) requestAnimationFrame(step);
+      else node.textContent = formatNumber(end);
+    };
+    node.textContent = '0';
+    requestAnimationFrame(step);
+  });
+}
+
+/* حلقة نسبة المستهدف */
+function dashRing(percent) {
+  const pct = Math.max(0, Math.min(100, Number(percent) || 0));
+  const r = 52;
+  const c = 2 * Math.PI * r;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 120 120');
+  svg.classList.add('dash-ring');
+  const track = document.createElementNS(ns, 'circle');
+  track.setAttribute('cx', '60'); track.setAttribute('cy', '60'); track.setAttribute('r', String(r));
+  track.classList.add('ring-track');
+  const bar = document.createElementNS(ns, 'circle');
+  bar.setAttribute('cx', '60'); bar.setAttribute('cy', '60'); bar.setAttribute('r', String(r));
+  bar.classList.add('ring-bar');
+  bar.setAttribute('stroke-dasharray', c.toFixed(2));
+  bar.setAttribute('stroke-dashoffset', c.toFixed(2));
+  bar.setAttribute('transform', 'rotate(-90 60 60)');
+  svg.append(track, bar);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    bar.style.strokeDashoffset = (c * (1 - pct / 100)).toFixed(2);
+  }));
+  return svg;
+}
+
+function dashboardBody() {
+  const d = state.dash || {};
+  const deptsIn = Array.isArray(d.depts) ? d.depts : [];
+  const hasAny = [d.today, d.yesterday, d.month, d.target].some(v => v !== null && v !== undefined)
+    || deptsIn.some(v => v !== null && v !== undefined);
+
+  if (!hasAny) {
+    return el('div', { class: 's-body' },
+      el('div', { class: 'dash-card dash-empty' },
+        svgIcon('chart'),
+        el('b', { text: 'لوحة الأرقام جاهزة' }),
+        el('span', { text: 'لم تُدخل أرقام اليوم بعد. تُكتب من لوحة التحكم ← «لوحة الأرقام».' }),
+        el('em', { text: 'الشاشة تحسب المقارنة بالأمس ونسبة المستهدف وأفضل قسم تلقائيًا.' })
+      )
+    );
+  }
+
+  const today = d.today;
+  const yest = d.yesterday;
+  const month = d.month;
+  const target = d.target;
+  const delta = (today !== null && yest) ? ((today - yest) / yest) * 100 : null;
+  const progress = (month !== null && target) ? (month / target) * 100 : null;
+
+  const depts = DEPARTMENTS.map((dept, i) => ({ name: dept.name, value: deptsIn[i] === undefined ? null : deptsIn[i] }));
+  let best = null;
+  depts.forEach(x => {
+    if (x.value === null) return;
+    if (!best || x.value > best.value) best = x;
+  });
+  if (best && best.value === 0 && depts.every(x => !x.value)) best = null;
+
+  const hero = el('div', { class: 'dash-hero' },
+    el('div', { class: 'dash-cap', text: 'مبيعات اليوم' }),
+    el('div', { class: 'dash-amount' },
+      today === null
+        ? el('b', { text: '—' })
+        : el('b', { 'data-count': String(today), text: formatNumber(today) }),
+      el('span', { text: 'ريال' })
+    ),
+    delta === null ? null : el('div', { class: 'dash-delta ' + (delta >= 0 ? 'up' : 'down') },
+      document.createTextNode((delta >= 0 ? '▲ ' : '▼ ') + Math.abs(delta).toFixed(1) + '% مقارنة بأمس')
+    )
+  );
+
+  const targetBox = el('div', { class: 'dash-target' },
+    progress === null
+      ? el('div', { class: 'dash-none', text: 'لم يُدخل المستهدف الشهري' })
+      : el('div', { class: 'dash-ring-wrap' }, dashRing(progress), el('div', { class: 'dash-ring-num', text: Math.round(progress) + '%' })),
+    el('div', { class: 'dash-cap', text: 'من المستهدف الشهري' }),
+    (month !== null || target !== null)
+      ? el('div', { class: 'dash-sub', text: (month === null ? '—' : formatNumber(month)) + ' من ' + (target === null ? '—' : formatNumber(target)) })
+      : null
+  );
+
+  const grid = el('div', { class: 'dash-depts' });
+  depts.forEach(x => {
+    const isBest = best && x.name === best.name;
+    grid.append(el('div', { class: 'dash-dept' + (isBest ? ' best' : '') },
+      el('span', { class: 'dd-name', text: x.name }),
+      el('b', { class: 'dd-val', text: x.value === null ? '—' : formatNumber(x.value) }),
+      isBest ? el('span', { class: 'dd-star', text: 'الأفضل اليوم' }) : null
+    ));
+  });
+
+  return el('div', { class: 's-body' },
+    el('div', { class: 'dash-card' },
+      el('div', { class: 'dash-top' }, hero, targetBox),
+      grid
+    )
+  );
+}
+
 function slideBody(slide, index) {
   const img = imgOf(slide);
   switch (slide.kind) {
@@ -891,6 +1255,14 @@ function slideBody(slide, index) {
       const body = recordsBody(slide);
       return img ? el('div', { class: 's-body with-side' }, sideImageBlock(img), body) : body;
     }
+    case 'dashboard': return dashboardBody();
+    case 'numbers': return statsBody(slide);
+    case 'branches': return branchesBody(slide);
+    case 'services': return servicesBody(slide);
+    case 'licenses': return licensesBody(slide);
+    case 'profile': return profileBody(slide);
+    case 'vision': return visionBody(slide);
+    case 'fact': return factBody(slide, index);
     default: return el('div', { class: 's-body' }, el('div', { class: 'empty-line', text: 'بند بدون محتوى' }));
   }
 }
@@ -909,6 +1281,7 @@ function renderSlideInto(container, slide, animate, index) {
 
   if (slide.kind === 'ceo') fitCeoQuote(container);
   if (slide.kind === 'kpi' || slide.kind === 'dept') fitHeroAmount(container);
+  animateNumbers(container);
 
   if (animate) {
     void container.offsetWidth;
@@ -947,7 +1320,7 @@ function fillCountdown(box) {
 function playlist() {
   const out = [];
   activeSlides().forEach(slide => {
-    if (slide.kind === 'news' || slide.kind === 'projects') {
+    if (slide.kind === 'news' || slide.kind === 'projects' || slide.kind === 'fact') {
       const items = itemsOf(slide);
       if (items.length) items.forEach((_, i) => out.push({ slide: slide, item: i, key: slide.id + '#' + i }));
       else out.push({ slide: slide, item: 0, key: slide.id + '#0' });
@@ -1064,8 +1437,19 @@ function tickClock() {
 
 /* ---------- مزامنة الشاشة بعد أي تغيير ---------- */
 
+function applyMotion() {
+  const on = state.motion !== false;
+  document.documentElement.classList.toggle('no-motion', !on);
+  const btn = $('#tMotion');
+  if (btn) {
+    btn.textContent = on ? 'الحركة: مفعّلة' : 'الحركة: متوقفة';
+    btn.classList.toggle('on', on);
+  }
+}
+
 function syncDisplay(opts) {
   const options = opts || {};
+  applyMotion();
   applyWorkingHours();
   refreshAdmin();
   if ($('#display').hidden) return;
@@ -1260,6 +1644,8 @@ function slideFields(slide) {
       } else {
         card.append(field('اسم المشروع ' + (i + 1), item.name, v => { item.name = v; commit(); }));
         card.append(areaField('سطر المشروع ' + (i + 1), item.note, v => { item.note = v; commit(); }, { wide: true }));
+        card.append(field('رابط المشروع ' + (i + 1), item.link, v => { item.link = v; commit(); }, { wide: true }));
+        card.append(field('نص زر المشروع ' + (i + 1), item.cta, v => { item.cta = v; commit(); }));
       }
       card.append(el('label', { class: 'f' }, document.createTextNode('مدة العنصر (ثانية)'), el('input', {
         type: 'number', min: '5', max: '3600', step: '1', placeholder: String(slide.duration), value: item.duration || '',
@@ -1310,6 +1696,55 @@ function slideFields(slide) {
     return parts;
   }
 
+  if (ITEM_FIELDS[slide.kind]) {
+    const items = Array.isArray(d.items) ? d.items : (d.items = []);
+    const block = el('div', { class: 'sub-block' },
+      el('div', { class: 'sub-title', text: 'عناصر البطاقة' })
+    );
+    items.forEach((item, i) => {
+      const card = el('div', { class: 'sub-item' });
+      card.append(el('div', { class: 'sub-head' },
+        el('span', { class: 'sub-num', text: '#' + (i + 1) }),
+        el('span', { class: 'sp' }),
+        el('button', { class: 'btn ghost', type: 'button', text: 'حذف العنصر',
+          onclick: () => { items.splice(i, 1); commit(); buildAdmin(); } })
+      ));
+      ITEM_FIELDS[slide.kind].forEach(pair => {
+        const key = pair[0], label = pair[1];
+        card.append(field(label + ' ' + (i + 1), item[key], v => { item[key] = v; commit(); }, { wide: key === 'text' || key === 'note' }));
+      });
+      if (slide.kind === 'services') {
+        card.append(imageField('صورة العنصر ' + (i + 1), () => item.image, v => { item.image = v; commit(); }));
+      }
+      block.append(card);
+    });
+    block.append(el('button', { class: 'btn ghost', type: 'button', text: '+ إضافة عنصر',
+      onclick: () => { items.push({}); commit(); buildAdmin(); } }));
+    if (slide.kind === 'branches') {
+      block.append(field('مسار صورة الخريطة', d.map, v => { d.map = v; commit(); }, { wide: true }));
+    }
+    if (slide.kind === 'licenses') {
+      block.append(areaField('ملاحظة أسفل البطاقة', d.note, v => { d.note = v; commit(); }, { wide: true }));
+    }
+    parts.push(block);
+    return parts;
+  }
+
+  if (slide.kind === 'vision') {
+    parts.push(areaField('نص الرؤية', d.text, v => { d.text = v; commit(); }, { wide: true, rows: 4 }));
+    parts.push(field('الشعار', d.slogan, v => { d.slogan = v; commit(); }, { wide: true }));
+    return parts;
+  }
+
+  if (slide.kind === 'profile') {
+    parts.push(field('العنوان', d.head, v => { d.head = v; commit(); }, { wide: true }));
+    parts.push(areaField('السطر', d.text, v => { d.text = v; commit(); }, { wide: true }));
+    parts.push(field('الرابط أسفل الرمز', d.url, v => { d.url = v; commit(); }));
+    parts.push(imageField('غلاف الملف', () => d.image, v => { d.image = v; commit(); }));
+    parts.push(field('مسار صورة رمز QR', d.qr, v => { d.qr = v; commit(); }, { wide: true }));
+    return parts;
+  }
+
   if (slide.kind === 'welcome') {
     parts.push(areaField('النص', d.text, v => { d.text = v; commit(); }, { wide: true, rows: 3 }));
     parts.push(ownImage());
@@ -1337,10 +1772,11 @@ function buildAdmin() {
   quick.append(el('div', { class: 'chips' },
     el('button', { class: 'chip', id: 'tGuest', type: 'button', onclick: () => { state.guest = !state.guest; commit(); } }),
     el('button', { class: 'chip', id: 'tDemo', type: 'button', onclick: () => { state.demoOverride = !state.demoOverride; commit(); } }),
+    el('button', { class: 'chip', id: 'tMotion', type: 'button', onclick: () => { state.motion = state.motion === false; commit(); } }),
     el('button', { class: 'chip', id: 'tUnpin', type: 'button', onclick: () => { state.pinned = null; commit(); } }),
     el('button', { class: 'chip', id: 'btnPreview', type: 'button', text: 'معاينة', onclick: openPreview })
   ));
-  quick.append(el('p', { class: 'hint', text: 'وضع الضيوف يخفي الأرقام والبنود الحساسة. «عرض تجريبي» يتجاهل ساعات العمل (الأحد–الخميس، ٨:٣٠ ص – ٤:٣٠ م).' }));
+  quick.append(el('p', { class: 'hint', text: 'وضع الضيوف يخفي الأرقام والبنود الحساسة. «عرض تجريبي» يتجاهل ساعات العمل (الأحد–الخميس، ٨:٣٠ ص – ٤:٣٠ م). «الحركة» توقف خلفية الشاشة المتحركة واللمعة على الأجهزة الضعيفة.' }));
   root.append(quick);
 
   /* الأرقام */
@@ -1362,6 +1798,30 @@ function buildAdmin() {
   numbers.append(grid);
   numbers.append(el('p', { class: 'hint', text: 'وحدة كل بطاقة قابلة للتعديل: اكتب «ريال» لعرض مبلغ، أو «عملية اليوم» لعرض عدد عمليات.' }));
   root.append(numbers);
+
+  /* لوحة الأرقام: إدخال يدوي، والشاشة تحسب الباقي */
+  const dashCard = el('section', { class: 'card' },
+    el('h2', {}, document.createTextNode('لوحة الأرقام'), el('span', { text: 'إدخال يدوي' }))
+  );
+  const dashGrid = el('div', { class: 'grid' });
+  const dashField = (label, get, set) => el('label', { class: 'f' },
+    document.createTextNode(label),
+    el('input', {
+      type: 'number', min: '0', step: '1', inputmode: 'numeric', placeholder: '—',
+      value: get() === null ? '' : String(get()),
+      oninput: e => { const v = e.target.value; set(v === '' ? null : Math.max(0, Number(v) || 0)); commit(); }
+    })
+  );
+  dashGrid.append(dashField('مبيعات اليوم', () => state.dash.today, v => { state.dash.today = v; }));
+  dashGrid.append(dashField('مبيعات أمس', () => state.dash.yesterday, v => { state.dash.yesterday = v; }));
+  dashGrid.append(dashField('إجمالي الشهر', () => state.dash.month, v => { state.dash.month = v; }));
+  dashGrid.append(dashField('المستهدف الشهري', () => state.dash.target, v => { state.dash.target = v; }));
+  DEPARTMENTS.forEach((dept, i) => {
+    dashGrid.append(dashField('قسم: ' + dept.name, () => state.dash.depts[i], v => { state.dash.depts[i] = v; }));
+  });
+  dashCard.append(dashGrid);
+  dashCard.append(el('p', { class: 'hint', text: 'اترك الخانة فاضية لو الرقم مش متاح: الشاشة تكتب «—» ومش بتخترع رقم. المقارنة بأمس ونسبة المستهدف وأفضل قسم تتحسب تلقائيًا على الشاشة. البطاقة تختفي في وضع الضيوف.' }));
+  root.append(dashCard);
 
   /* البنود */
   const slidesCard = el('section', { class: 'card' },
@@ -1474,6 +1934,7 @@ function refreshAdmin() {
     demo.textContent = state.demoOverride ? 'عرض تجريبي: مفعّل' : 'عرض تجريبي: متوقف';
     demo.classList.toggle('on', state.demoOverride);
   }
+  applyMotion();
   const unpin = $('#tUnpin');
   if (unpin) {
     const pinnedSlide = state.pinned ? state.slides.find(s => s.id === state.pinned) : null;
@@ -1618,6 +2079,7 @@ async function boot() {
   });
 
   tickClock();
+  applyMotion();
   setInterval(tickClock, 1000);
   route();
 }
