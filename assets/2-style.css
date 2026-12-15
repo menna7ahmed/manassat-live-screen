@@ -3047,3 +3047,124 @@ html.no-motion .slide-card.in { animation-duration: 0.01s; }
   .occ-brand { font-size: 10px; }
   .occ-mark svg { width: 34px; }
 }
+
+/* ============================================================
+   لوحة الأرقام — قائمة الأعمدة الأفقية وسطر الملاحظة
+   ============================================================ */
+.dash-bars {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.9vh, 14px);
+  padding: clamp(10px, 1.6vh, 22px) clamp(12px, 1.6vw, 28px);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.dash-bars > .dash-cap { text-align: start; margin-bottom: 2px; }
+
+.dash-bar { display: flex; align-items: center; gap: clamp(8px, 1vw, 18px); }
+
+.dash-bar .bar-label {
+  flex: 0 0 auto;
+  min-width: clamp(70px, 9vw, 190px);
+  font-weight: 800;
+  color: var(--ink);
+  font-size: clamp(10px, 1.1vw, 22px);
+}
+
+.dash-bar .bar-track {
+  flex: 1 1 auto;
+  height: clamp(10px, 1.5vh, 22px);
+  border-radius: 999px;
+  background: #E7EEFB;
+  overflow: hidden;
+}
+
+.dash-bar .bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #17C3B2, #4F8BF7);
+}
+
+.dash-bar.best .bar-track i { background: linear-gradient(90deg, #F5B301, #FFD75E); }
+
+.dash-bar .bar-value {
+  flex: 0 0 auto;
+  min-width: clamp(28px, 3vw, 64px);
+  text-align: end;
+  font-weight: 800;
+  color: var(--navy);
+  font-size: clamp(11px, 1.25vw, 26px);
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-foot {
+  flex: 0 0 auto;
+  color: #B9CCF0;
+  font-size: clamp(9px, 0.92vw, 18px);
+  font-weight: 600;
+  text-align: center;
+}
+
+.dash-dept.wide .dd-val { font-size: clamp(12px, 1.35vw, 28px); }
+
+@media (max-width: 860px) {
+  .dash-bars { padding: 8px 10px; gap: 6px; }
+  .dash-bar .bar-label { min-width: 58px; font-size: 10px; }
+  .dash-bar .bar-track { height: 9px; }
+  .dash-bar .bar-value { font-size: 11px; min-width: 20px; }
+  .dash-foot { font-size: 8px; line-height: 1.4; }
+  .dash-dept.wide .dd-val { font-size: 10px; }
+}
+
+/* علامة «بيانات تجريبية» على بطاقة لوحة الأرقام */
+.dash-example {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  align-self: flex-start;
+  padding: 0.22em 0.8em;
+  border-radius: 999px;
+  background: rgba(245, 179, 1, 0.16);
+  border: 1px solid rgba(245, 179, 1, 0.55);
+  color: #FFD75E;
+  font-weight: 800;
+  font-size: clamp(9px, 0.95vw, 19px);
+  line-height: 1.5;
+}
+
+.dash-example i { width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--gold); flex: none; }
+
+@media (max-width: 860px) {
+  .dash-example { font-size: 8px; padding: 0.18em 0.6em; }
+}
+
+/* الهاتف: لوحة الأرقام في مساحة أقل — الهيرو والحلقة جنب بعض */
+@media (max-width: 860px) {
+  .dash-card { gap: 6px; }
+  .dash-top { grid-template-columns: 1.25fr 0.75fr; grid-template-rows: auto; gap: 6px; }
+  .dash-hero, .dash-target { padding: 8px 6px; gap: 3px; }
+  .dash-amount b { font-size: clamp(26px, 8.6vw, 38px); }
+  .dash-amount span { font-size: 10px; }
+  .dash-cap { font-size: 9px; }
+  .dash-delta { font-size: 8px; padding: 0.25em 0.6em; }
+  .dash-sub { font-size: 8px; }
+  .dash-ring-wrap { width: clamp(46px, 15vw, 62px); }
+  .dash-ring-num { font-size: clamp(11px, 3.4vw, 14px); }
+  .dash-depts { grid-template-columns: repeat(2, 1fr); gap: 5px; }
+  .dash-dept { padding: 5px 4px; gap: 1px; }
+  .dd-name { font-size: 8px; }
+  .dd-val { font-size: clamp(10px, 3.2vw, 13px); }
+  .dd-star { font-size: 7px; }
+  .dash-bars { padding: 6px 8px; gap: 4px; }
+  .dash-bars > .dash-cap { font-size: 8px; }
+  .dash-bar { gap: 5px; }
+  .dash-bar .bar-label { min-width: 52px; font-size: 8px; }
+  .dash-bar .bar-track { height: 7px; }
+  .dash-bar .bar-value { font-size: 8px; min-width: 16px; }
+  .dash-bar .dd-star { font-size: 6px; padding: 0.1em 0.4em; }
+}
