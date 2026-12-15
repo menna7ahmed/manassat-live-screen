@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>شاشة منصات الحية — الخلفية الجديدة</title>
+<meta name="description" content="شاشة عرض داخلية لمنصات العقارية: مبيعات اليوم، أخبار اليوم، مشاريعنا الجديدة، موظف الأسبوع، المزاد القادم، ولوحة تحكم.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A2A7F">
+<link rel="icon" href="assets/logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/2-style.css?v=32">
+<style>
+/* ============================================================
+   شريط «من نحن» المتحرك — أسفل شاشة منصات الحيّة
+   شريط هادي، سطر واحد، يتحرك ببطء من الشمال لليمين (اتجاه القراءة العربي)
+   ============================================================ */
+
+.about-strip {
+  --strip-h: clamp(56px, 6.4vh, 92px);
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 20px);
+  height: var(--strip-h);
+  padding: 0 clamp(14px, 1.6vw, 30px);
+  background: linear-gradient(90deg, #071F55 0%, #0A2A7F 55%, #071F55 100%);
+  border-top: 1px solid rgba(23, 195, 178, 0.38);
+  box-shadow: 0 -8px 24px rgba(3, 12, 36, 0.45);
+  color: #EAF1FF;
+  overflow: hidden;
+  position: relative;
+  z-index: 5;
+}
+
+.about-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  background: radial-gradient(60% 120% at 0% 50%, rgba(23, 195, 178, 0.10), transparent 70%);
+  pointer-events: none;
+}
+
+.about-strip .about-label {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.42em 0.9em;
+  border-radius: 999px;
+  background: rgba(23, 195, 178, 0.14);
+  border: 1px solid rgba(23, 195, 178, 0.48);
+  color: #7FE7DA;
+  font-weight: 800;
+  font-size: clamp(14px, 1.1vw, 24px);
+  line-height: 1;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.about-strip .about-label svg {
+  width: 1.15em;
+  height: 1.15em;
+  stroke-width: 2;
+}
+
+.about-strip .about-marquee {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+}
+
+.about-strip .about-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: about-scroll var(--about-duration, 60s) linear infinite;
+}
+
+.about-strip .about-seq {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.about-strip .about-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.42em;
+  padding: 0 1.15em;
+  font-size: clamp(16px, 1.35vw, 30px);
+  font-weight: 500;
+  color: #DCE7FF;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+
+.about-strip .about-item b {
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.about-strip .about-item .num {
+  font-weight: 800;
+  color: #7FE7DA;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.about-strip .about-dot {
+  flex: none;
+  width: 0.42em;
+  height: 0.42em;
+  font-size: clamp(16px, 1.35vw, 30px);
+  border-radius: 2px;
+  background: #17C3B2;
+  transform: rotate(45deg);
+  opacity: 0.75;
+}
+
+/* حركة يمينية: النص يدخل من اليسار ويمشي لليمين، فأول الجملة يظهر أولًا */
+@keyframes about-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(50%); }
+}
+
+/* احترام تفضيل تقليل الحركة: يبقى الشريط ثابتًا ويظهر أول بند فقط */
+@media (prefers-reduced-motion: reduce) {
+  .about-strip .about-track { animation: none; transform: translateX(0); }
+}
+
+/* وضع الضيف: الشريط يفضل ظاهر (معلومة تعريفية، مش بيانات مبيعات) */
+
+
+/* توسيط كلام بطاقة «أخبار اليوم» رأسيًا داخل عموده (طلب منّة) */
+.news-text { justify-content: center; }
+.news-text .news-foot { margin-top: 0; }
+
+/* ترتيب الترويسة على شاشة العرض (طلب منّة): الشعار يمين، والوقت والتاريخ شمال،
+   والعبارة في النص. لا يمسّ ترتيب الهاتف. */
+@media (min-width: 861px) {
+  .hd .brand { order: 1; }
+  .hd .tagline { order: 2; }
+  .hd .when { order: 3; }
+}
+/* ============================================================
+   شريط البيانات أسفل الشاشة — بنفس لغة بطاقات لوحة الأرقام:
+   بلاطة بيضاء، تسمية صغيرة رمادية، رقم كحلي كبير،
+   وقسم اليوم بإطار ذهبي (طلب منّة: بشكل اللوحة اللي بعتتها)
+   ============================================================ */
+.about-strip .about-marquee { padding-block: 6px; }
+
+.about-strip .about-item,
+.about-strip .about-seq .about-item {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  padding: clamp(4px, .55vh, 9px) clamp(9px, .8vw, 18px);
+  background: #FFFFFF;
+  border-radius: clamp(8px, .8vw, 15px);
+  box-shadow: 0 6px 18px rgba(3, 12, 36, 0.30);
+  border-top: clamp(2px, .22vw, 5px) solid #17C3B2;
+  line-height: 1.2;
+}
+
+.about-strip .about-item b,
+.about-strip .about-seq .about-item b {
+  font-size: clamp(9px, .8vw, 15px);
+  color: #5B6B8C;
+  font-weight: 700;
+}
+
+.about-strip .about-item .num {
+  font-size: clamp(13px, 1.3vw, 26px);
+  color: #0A2A7F;
+  font-weight: 800;
+}
+
+.about-strip .about-item:last-child,
+.about-strip .about-seq .about-item:last-child {
+  border-top-color: #F5B301;
+  box-shadow: 0 6px 18px rgba(245, 179, 1, 0.35);
+}
+
+.about-strip .about-dot { opacity: .55; }
+
+/* الشاشة العريضة: الشريط أعلى شوية عشان البلاطات تبان كاملة */
+@media (min-width: 861px) {
+  .about-strip { --strip-h: clamp(78px, 9.8vh, 118px); }
+  .about-strip .about-item { padding: clamp(4px, .45vh, 7px) clamp(9px, .75vw, 16px); }
+  .about-strip .about-item .num { font-size: clamp(14px, 1.05vw, 21px); }
+  .about-strip .about-item b { font-size: clamp(10px, .66vw, 13px); }
+}
+
+/* ============================================================
+   نسخة الخلفية الجديدة: صورة منّة (أبراج سكنية عند الفجر + شعار منصات)
+   تغطي الشاشة بدون تشويه (cover)، مع طبقة كحلية خفيفة لقراءة النصوص،
+   وإخفاء الطبقات الزخرفية القديمة (الأقواس، الأفق، التدرّج المتحرك).
+   ============================================================ */
+.display {
+  background-image:
+    linear-gradient(180deg, rgba(5, 18, 47, 0.58) 0%, rgba(5, 18, 47, 0.26) 40%, rgba(5, 18, 47, 0.72) 100%),
+    url("assets/1-bg-her.jpg");
+  background-size: cover, cover;
+  background-position: center center, center center;
+  background-repeat: no-repeat, no-repeat;
+}
+
+.display::before,
+.bg-arch,
+.bg-horizon,
+.skyline { display: none !important; }
+
+@media (max-width: 860px) {
+  /* على الهاتف الصورة أعرض من الشاشة: نثبّت الأبراج على الشمال بدل قصّها في النص */
+  .display { background-position: center center, 26% center; }
+}
+
+.hd {
+  /* الترويسة شفافة عشان الصورة تبان من وراها */
+  background: linear-gradient(105deg, rgba(11, 47, 134, 0.82) 0%, rgba(20, 57, 154, 0.70) 45%, rgba(10, 42, 127, 0.86) 100%);
+  box-shadow: none;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     العرض ١: الشاشة (#display أو الصفحة الرئيسية)
+     ترويسة ثابتة + بند واحد كبير يتبدّل، والدوران داخل بعض البنود
+     ============================================================ -->
+<main id="display" class="display">
+
+  <!-- خط أفق الرياض: رسم خطي خفيف جدًا أسفل الخلفية (حركة الصفر: لا يتحرك) -->
+  <svg class="skyline" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 240V196h54v44"/>
+    <path d="M74 240v-26a30 30 0 0 1 60 0v26"/>
+    <path d="M148 240v-96M142 148h12M148 140v-8"/>
+    <path d="M170 240v-58h46v58"/>
+    <path d="M250 240V70h58v170"/>
+    <path d="M266 240V120q13-18 26 0v120"/>
+    <path d="M360 240V150l26-84 26 84v90"/>
+    <path d="M386 66v-16"/>
+    <circle cx="386" cy="44" r="4"/>
+    <path d="M440 240V110h40v130M470 240v-40h10v40"/>
+    <path d="M500 240V140h30v100"/>
+    <path d="M548 240V124h64v116M556 140h48M556 160h48M556 180h48"/>
+    <path d="M630 240V88h34v152M640 100v130M654 100v130"/>
+    <path d="M684 240V150h52v90"/>
+    <path d="M752 240V60h26v180"/>
+    <path d="M765 60V44"/>
+    <path d="M794 240V130h44v110"/>
+    <path d="M856 240V96h36v144M866 108v120M882 108v120"/>
+    <path d="M908 240V160h60v80"/>
+    <path d="M984 240V112h30v128"/>
+    <path d="M1030 240V144h48v96M1040 156h28"/>
+    <path d="M1094 240V120h34v120"/>
+    <path d="M1144 240V170h56v70"/>
+    <path d="M0 240h1200"/>
+  </svg>
+
+  <!-- أقواس منصات: خلف البطاقات تمامًا -->
+  <div class="bg-arch" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="bg-horizon" aria-hidden="true"></div>
+
+  <header class="hd">
+    <div class="brand">
+      <span class="logo"><img src="assets/logo-white.png" alt="شعار منصات"></span>
+    </div>
+    <div class="tagline">معًا.. نصنع مستقبل العقار</div>
+    <div class="when">
+      <div class="when-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        <span id="clockDate">—</span>
+      </div>
+      <div class="when-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <i class="live-dot" aria-hidden="true"></i>
+        <b id="clockTime">--:--</b>
+        <small>بتوقيت السعودية</small>
+      </div>
+      <div class="when-row prayer-row" id="prayerRow"></div>
+    </div>
+  </header>
+
+  <section class="stage">
+    <article class="slide-card" id="slide"></article>
+  </section>
+
+  <!-- شريط أرقام اليوم المتحرك: أرقام لوحة الأرقام في سطر واحد أسفل الشاشة -->
+  <footer class="about-strip" id="aboutStrip" aria-label="أرقام اليوم">
+    <span class="about-label">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+      أرقام اليوم
+    </span>
+    <div class="about-marquee">
+      <div class="about-track" id="aboutTrack"><div class="about-seq"></div></div>
+    </div>
+  </footer>
+
+  <div class="offscreen" id="offHours" hidden>
+    <div>
+      <b>الشاشة خارج ساعات العمل</b>
+      <span>تفتح الأحد إلى الخميس، من ٨:٣٠ صباحًا حتى ٤:٣٠ عصرًا</span>
+      <em id="offClock"></em>
+    </div>
+  </div>
+
+</main>
+
+<!-- ============================================================
+     العرض ٢: لوحة التحكم (#admin)
+     ============================================================ -->
+<main id="admin" class="admin" hidden></main>
+
+<script src="assets/3-app.js?v=27"></script>
+
+
+</body>
+</html>
