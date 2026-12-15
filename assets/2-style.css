@@ -3182,3 +3182,54 @@ html.no-motion .slide-card.in { animation-duration: 0.01s; }
   .dash-card { justify-content: flex-start; gap: 8px; }
   .dash-bars { flex: 1 1 auto; justify-content: space-around; }
 }
+
+/* ============================================================
+   إصلاح تجاوز العرض على الهاتف — لا سحب أفقي ولا انزياح
+   الطبقة الضوئية .display::before كانت تمتد ١٢٪ خارج الشاشة،
+   ولأن .display صار overflow: visible على الهاتف (تحت ٨٦٠px)
+   كانت الصفحة تتجاوز عرض الجهاز (~١١٢٪) فتُقص من الجانبين
+   وتُسحب يمينًا وشمالًا. الحل: الطبقة تمتد داخل الشاشة فقط،
+   وقفل التمرير الأفقي، وضبط مقاسات الشاشات الضيقة جدًا.
+   ============================================================ */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body { width: 100%; }
+
+@media (max-width: 860px) {
+  /* الطبقة الضوئية تبقى داخل حدود الشاشة، وساكنة */
+  .display::before {
+    inset: 0 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .display, .stage, .slide-card, .dash, .dash-card { max-width: 100%; }
+  .stage { padding-inline: 10px; }
+
+  /* ما في عنصر يدفع عرض الصفحة أوسع من الشاشة */
+  .dash-top, .dash-depts, .dash-bars, .dash-bar { min-width: 0; }
+  .dash-dept, .dash-bar .bar-track, .about-strip > * { min-width: 0; }
+  .dash-depts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dash-bar .bar-label { min-width: 46px; }
+  .dash-amount b { max-width: 100%; overflow-wrap: anywhere; }
+}
+
+/* شاشات ضيقة جدًا (جهاز صغير أو تكبير في المتصفح): تصغر بدل ما تخرج */
+@media (max-width: 430px) {
+  .dash-amount b { font-size: clamp(24px, 10.5vw, 40px); }
+  .dash-bar .bar-label { min-width: 40px; font-size: 9px; }
+  .dash-bar .bar-value { min-width: 14px; font-size: 9px; }
+  .dash-bar .bar-track { height: 7px; }
+  .dd-name { font-size: 8px; }
+  .dd-val { font-size: clamp(9px, 3vw, 12px); }
+  .dash-ring-wrap { width: clamp(48px, 16vw, 64px); }
+  .dash-ring-num { font-size: clamp(10px, 3vw, 13px); }
+  .dash-hero, .dash-target { padding: 8px 4px; }
+  .about-strip .about-label { font-size: 11px; }
+  .about-strip .about-item { font-size: 11px; }
+}
