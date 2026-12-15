@@ -39,16 +39,41 @@ const CEO = {
    تُعرض كصور بنود، ونصوصها لا تُعاد كتابتها. */
 const WELCOME_IMAGE = 'assets/img/welcome-card.jpg';
 const XP_KEY = 'x-post-2130651015883976934';
-const X_POST_ITEM = {
-  key: XP_KEY,
-  title: 'منشور منصات عن تل الربوة',
-  summary: 'تل الربوة.. قيمة تسكنها، ومستقبل تستثمر فيه.',
-  image: 'assets/img/x-post.jpg'
-};
+const LI_KEY = 'li-post-7535822716923371521';
+
+/* البطاقتان المعتمدتان: منشور منصات على X، ومنشور منصات على LinkedIn.
+   المصدر والرابط يظهران داخل البطاقة. */
+const APPROVED_NEWS = [
+  {
+    key: XP_KEY,
+    title: 'منشور منصات عن تل الربوة',
+    summary: 'تل الربوة.. قيمة تسكنها، ومستقبل تستثمر فيه.',
+    image: 'assets/img/x-post.jpg',
+    source: 'X · @gomenassat · ٩ ديسمبر ٢٠٢٦',
+    link: 'https://x.com/gomenassat/status/2130651015883976934'
+  },
+  {
+    key: LI_KEY,
+    title: 'قطاع الإنشاءات يسجل نمواً قوياً في نوفمبر',
+    summary: 'الرئيس التنفيذي خالد المبيض: نشاط الإنشاءات فاق التوقعات، مدفوعاً بالطلب على الأراضي البيضاء في الرياض.',
+    image: '1-linkedin-post.jpg',
+    source: 'LinkedIn · منصات العقارية · ديسمبر ٢٠٢٦',
+    link: 'https://ae.linkedin.com/posts/gomenassat_%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9business-%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-activity-7535822716923371521-nnkw'
+  }
+];
+const X_POST_ITEM = APPROVED_NEWS[0];
+
+/* نصوص أخبار البداية كما كانت في الحالة الافتراضية. تُستخدم لتمييز البند
+   الذي لم يعدّله أحد، حتى لا يُحذف أي بند كتبه المستخدم. */
+const LEGACY_NEWS = [
+  { title: 'عنوان خبر عقاري (تجريبي)', summary: 'ملخص قصير من سطرين يشرح الفكرة الأساسية للخبر، ويُكتب من لوحة التحكم.' },
+  { title: 'عنوان خبر ثانٍ (تجريبي)', summary: 'ملخص قصير للخبر الثاني، ويُكتب من لوحة التحكم.' },
+  { title: 'عنوان خبر ثالث (تجريبي)', summary: 'ملخص قصير للخبر الثالث، ويُكتب من لوحة التحكم.' }
+];
 
 /* كل الأرقام والنصوص تجريبية */
 const DEFAULTS = {
-  version: 4,
+  version: 5,
   updatedAt: null,
   guest: false,
   demoOverride: true,
@@ -76,25 +101,7 @@ const DEFAULTS = {
     { id: 'dept-5', kind: 'dept', title: 'المزادات', visible: true, hideForDate: null, duration: 5, sensitive: true, data: { index: 5 } },
     {
       id: 'news', kind: 'news', title: 'أخبار اليوم', visible: true, hideForDate: null, duration: 5, sensitive: false,
-      data: {
-        items: [
-          {
-            key: XP_KEY,
-            title: 'منشور منصات عن تل الربوة',
-            summary: 'تل الربوة.. قيمة تسكنها، ومستقبل تستثمر فيه.',
-            image: 'assets/img/x-post.jpg',
-            source: 'X · @gomenassat · ٩ ديسمبر ٢٠٢٦',
-            link: 'https://x.com/gomenassat/status/2130651015883976934'
-          },
-          {
-            title: 'قطاع الإنشاءات يسجل نمواً قوياً في نوفمبر',
-            summary: 'الرئيس التنفيذي خالد المبيض: نشاط الإنشاءات فاق التوقعات، مدفوعاً بالطلب على الأراضي البيضاء في الرياض.',
-            image: '1-linkedin-post.jpg',
-            source: 'LinkedIn · منصات العقارية · ديسمبر ٢٠٢٦',
-            link: 'https://ae.linkedin.com/posts/gomenassat_%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9business-%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-activity-7535822716923371521-nnkw'
-          }
-        ]
-      }
+      data: { items: clone(APPROVED_NEWS) }
     },
     {
       id: 'projects', kind: 'projects', title: 'مشاريعنا الجديدة', visible: true, hideForDate: null, duration: 5, sensitive: false,
@@ -406,7 +413,43 @@ function normalize(raw) {
     });
   }
 
-  s.version = 4;
+  /* نسخة ٥: بطاقتا X وLinkedIn تحلّان مكان أخبار البداية التي لم تُعدَّل.
+     أي بند كتبه المستخدم أو عدّله يبقى كما هو، وكذلك الترتيب والمُدد والإعدادات. */
+  const newsSlide = s.slides.find(x => x.kind === 'news');
+  if (newsSlide) {
+    const items = Array.isArray(newsSlide.data.items) ? newsSlide.data.items : (newsSlide.data.items = []);
+    const isSeed = it => {
+      if (!it || typeof it !== 'object') return true;
+      if (it.key || it.source || it.link) return false;
+      const t = String(it.title || '').trim();
+      const m = String(it.summary || '').trim();
+      if (LEGACY_NEWS.some(x => x.title === t && x.summary === m)) return true;
+      return t.indexOf('(تجريبي)') !== -1 && m.indexOf('ملخص قصير') === 0;
+    };
+    let insertAt = -1;
+    const kept = [];
+    items.forEach(it => {
+      if (isSeed(it)) { if (insertAt === -1) insertAt = kept.length; return; }
+      kept.push(it);
+    });
+    APPROVED_NEWS.forEach(a => {
+      const same = kept.find(it => it && it.key === a.key);
+      if (same) {
+        if (!same.source) same.source = a.source;
+        if (!same.link) same.link = a.link;
+        if (!same.image) same.image = a.image;
+        if (!same.title) same.title = a.title;
+        if (!same.summary) same.summary = a.summary;
+        return;
+      }
+      if (insertAt < 0) insertAt = 0;
+      kept.splice(Math.min(insertAt, kept.length), 0, clone(a));
+      insertAt += 1;
+    });
+    if (kept.length) newsSlide.data.items = kept;
+  }
+
+  s.version = 5;
   return s;
 }
 
