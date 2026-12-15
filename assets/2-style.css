@@ -3168,3 +3168,17 @@ html.no-motion .slide-card.in { animation-duration: 0.01s; }
   .dash-bar .bar-value { font-size: 8px; min-width: 16px; }
   .dash-bar .dd-star { font-size: 6px; padding: 0.1em 0.4em; }
 }
+
+/* الهاتف: بطاقة لوحة الأرقام تملأ الشاشة بلا فراغ أبيض تحت الرقم أو الحلقة */
+@media (max-width: 860px) {
+  .dash-card { justify-content: space-between; gap: 8px; }
+  .dash-top { flex: 0 0 auto; }
+  .dash-hero, .dash-target { justify-content: center; padding: 10px 6px; }
+  .dash-depts { flex: 0 0 auto; }
+  .dash-bars { flex: 0 0 auto; }
+}
+
+@media (max-width: 860px) {
+  .dash-card { justify-content: flex-start; gap: 8px; }
+  .dash-bars { flex: 1 1 auto; justify-content: space-around; }
+}
