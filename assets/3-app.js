@@ -137,7 +137,6 @@ const DEFAULTS = {
         eyebrow: 'مؤشر السوق',
         title: 'البورصة العقارية',
         label: 'الصفقات المباشرة والمؤشرات العقارية الرسمية',
-        embed: '',
         qr: 'bourse',
         note: 'امسح الرمز لفتح البورصة العقارية'
       }
@@ -1435,19 +1434,6 @@ function occasionBody(slide) {
 function marketBody(slide) {
   const d = slide.data || {};
   const code = d.qr ? qrNode(d.qr, 'qr-code market-fallback-code', 'رمز QR يفتح البورصة العقارية') : null;
-  /* الإطار المدمج يتفعّل فقط لو الصفحة سمحت بالعرض جوه إطار (embed) — غير كده كارت رمز QR */
-  if (d.embed) {
-    return el('div', { class: 's-body' },
-      el('div', { class: 'market-card market-embed' },
-        el('div', { class: 'market-top' },
-          el('span', { class: 'market-eyebrow', text: d.eyebrow || 'مؤشر السوق' }),
-          d.title ? el('span', { class: 'market-city', text: d.title }) : null
-        ),
-        el('iframe', { class: 'market-frame', src: d.embed, title: d.title || 'البورصة العقارية', loading: 'lazy', referrerpolicy: 'no-referrer' }),
-        el('div', { class: 'market-fallback' }, code, el('span', { class: 'qr-note', text: d.note || 'إن لم تظهر الصفحة، امسح الرمز' }))
-      )
-    );
-  }
   return el('div', { class: 's-body' },
     el('div', { class: 'market-card' },
       el('div', { class: 'market-top' },
