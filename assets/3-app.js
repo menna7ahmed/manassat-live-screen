@@ -82,11 +82,17 @@ const DEFAULTS = {
             key: XP_KEY,
             title: 'منشور منصات عن تل الربوة',
             summary: 'تل الربوة.. قيمة تسكنها، ومستقبل تستثمر فيه.',
-            image: 'assets/img/x-post.jpg'
+            image: 'assets/img/x-post.jpg',
+            source: 'X · @gomenassat · ٩ ديسمبر ٢٠٢٦',
+            link: 'https://x.com/gomenassat/status/2130651015883976934'
           },
-          { title: 'عنوان خبر عقاري (تجريبي)', summary: 'ملخص قصير من سطرين يشرح الفكرة الأساسية للخبر، ويُكتب من لوحة التحكم.' },
-          { title: 'عنوان خبر ثانٍ (تجريبي)', summary: 'ملخص قصير للخبر الثاني، ويُكتب من لوحة التحكم.' },
-          { title: 'عنوان خبر ثالث (تجريبي)', summary: 'ملخص قصير للخبر الثالث، ويُكتب من لوحة التحكم.' }
+          {
+            title: 'قطاع الإنشاءات يسجل نمواً قوياً في نوفمبر',
+            summary: 'الرئيس التنفيذي خالد المبيض: نشاط الإنشاءات فاق التوقعات، مدفوعاً بالطلب على الأراضي البيضاء في الرياض.',
+            image: '1-linkedin-post.jpg',
+            source: 'LinkedIn · منصات العقارية · ديسمبر ٢٠٢٦',
+            link: 'https://ae.linkedin.com/posts/gomenassat_%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9business-%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-activity-7535822716923371521-nnkw'
+          }
         ]
       }
     },
@@ -593,15 +599,28 @@ function newsBody(slide, index) {
   const dots = el('div', { class: 'dots' });
   items.forEach((_, i) => dots.append(el('i', { class: i === at ? 'on' : '' })));
 
+  const srcStyle = 'display:flex;align-items:center;gap:.6em;font-size:clamp(12px,1.05vw,20px);color:#7A89A8;font-weight:500;flex-wrap:wrap';
+  const linkStyle = 'color:#0E9E90;text-decoration:none;font-weight:700;border-bottom:1px solid rgba(14,158,144,.35)';
+
+  const src = item.source
+    ? el('div', { class: 'news-src', style: srcStyle },
+        el('b', { text: 'المصدر:', style: 'color:#0A2A7F;font-weight:800' }),
+        document.createTextNode(' ' + item.source),
+        item.link ? el('a', { href: item.link, target: '_blank', rel: 'noopener', text: 'المنشور الأصلي', style: linkStyle }) : null
+      )
+    : null;
+
+  const more = item.link
+    ? el('a', { class: 'more', href: item.link, target: '_blank', rel: 'noopener', style: 'text-decoration:none;color:inherit' }, document.createTextNode('المزيد'), svgIcon('arrow'))
+    : el('span', { class: 'more' }, document.createTextNode('المزيد'), svgIcon('arrow'));
+
   return el('div', { class: 's-body' },
     el('div', { class: 'news-layout' + (item.summary ? '' : ' solo') },
       el('div', { class: 'news-text' },
         el('h3', { text: item.title || '' }),
         item.summary ? el('p', { text: item.summary }) : null,
-        el('div', { class: 'news-foot' },
-          dots,
-          el('span', { class: 'more' }, document.createTextNode('المزيد'), svgIcon('arrow'))
-        )
+        src,
+        el('div', { class: 'news-foot' }, dots, more)
       ),
       photoBlock('news', item.image || PHOTOS.hero)
     )
