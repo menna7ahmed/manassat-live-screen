@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>اختبار عرض صفحة البورصة داخل الشاشة</title>
+<style>
+  :root { --navy:#0A2A7F; --bg1:#0E2E86; --bg2:#06183F; --teal:#17C3B2; --gold:#F5B301; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body {
+    font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    background: linear-gradient(160deg, var(--bg1), var(--bg2));
+    color:#fff; min-height:100vh; display:flex; flex-direction:column; gap:14px; padding:14px;
+  }
+  h1 { font-size: clamp(18px, 4.4vw, 34px); margin:0; text-align:center; font-weight:800; }
+  .frame-wrap { flex:1 1 auto; min-height:52vh; background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 18px 44px rgba(0,0,0,.35); }
+  iframe { width:100%; height:100%; min-height:52vh; border:0; display:block; background:#fff; }
+  .notes { display:flex; flex-direction:column; gap:10px; }
+  .note { display:flex; align-items:flex-start; gap:10px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:12px 14px; font-size: clamp(14px, 3.6vw, 22px); font-weight:700; line-height:1.55; }
+  .dot { flex:0 0 auto; width:14px; height:14px; border-radius:50%; margin-top:.45em; }
+  .ok .dot { background: var(--teal); }
+  .bad .dot { background: var(--gold); }
+</style>
+</head>
+<body>
+  <h1>اختبار: هل صفحة البورصة تظهر داخل الشاشة؟</h1>
+  <div class="frame-wrap">
+    <iframe src="https://srem.moj.gov.sa/" title="البورصة العقارية" referrerpolicy="no-referrer"></iframe>
+  </div>
+  <div class="notes">
+    <div class="note ok"><span class="dot"></span><span>لو ظهرت صفحة البورصة فوق: العرض جوه الشاشة شغّال — قولّي وأنا أخلّي كارت مؤشر السوق يعرض الصفحة نفسها.</span></div>
+    <div class="note bad"><span class="dot"></span><span>لو المساحة فاضية أو ظهرت رسالة رفض: الموقع بيرفض يظهر جوه إطار — ونفضل على كارت الكود (QR) زي ما هو.</span></div>
+  </div>
+</body>
+</html>
