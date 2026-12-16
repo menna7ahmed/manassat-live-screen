@@ -243,7 +243,6 @@ const DEFAULTS = {
         head: 'ملف منصات التعريفي',
         text: 'امسح الرمز لفتح موقع منصات وملف الشركة على جوالك.',
         image: 'assets/img/16-profile-cover.jpg',
-        qr: 'assets/img/17-qr-site.png',
         url: 'gomenassat.com'
       }
     },
